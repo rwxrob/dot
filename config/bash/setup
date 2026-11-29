@@ -9,6 +9,7 @@ ln -sf "$src/profile" "$HOME/.profile"
 ln -sf "$src/profile" "$HOME/.bash_profile"
 ln -sf "$src/inputrc" "$HOME/.inputrc"
 ln -sf "$src/dircolors" "$HOME/.dircolors"
+ln -sf "$src/hushlogin" "$HOME/.hushlogin" # no login messages
 
 # Record who I am on GitHub and where this repo lives, once, so bashrc
 # never has to assume the login name matches the GitHub user or that the

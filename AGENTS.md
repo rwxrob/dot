@@ -9,6 +9,10 @@
 - `bin/ask` (and the `?` alias) always runs from `~/.local/share/ask` so there is one ongoing session
 - The standing rules for that session live in `config/opencode/ask/AGENTS.md`, symlinked there by `config/opencode/setup`; edit the repo copy, never the symlink target
 
+## Quiet terminals
+
+- New terminal sessions print no login messages: `config/bash/setup` links `config/bash/hushlogin` to `~/.hushlogin`, and startup files should add no chatter of their own
+
 ## OpenCode windows in tmux
 
 - In the tmux `w` list, 🤖 marks an OpenCode window and 🔔 one waiting on a response; the 🔔 is tmux's bell flag, rung by the `config/opencode/plugins/tmux-bell` CLI plugin (linked by `config/opencode/setup`)

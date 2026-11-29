@@ -1,0 +1,2 @@
+# Only has to exist: as ~/.hushlogin it silences the login messages (message
+# of the day, last login) in new terminal sessions. Nothing reads this text.
