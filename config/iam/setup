@@ -1,4 +1,0 @@
-#!/bin/bash
-here=$(cd -- "$(dirname -- "$0")" && { realpath . 2>/dev/null || pwd; })
-mkdir -p ~/.config/iam
-ln -fs "$here/config.yaml" ~/.config/iam/config.yaml

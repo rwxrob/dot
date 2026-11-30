@@ -273,9 +273,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[userdir](userdir)| Print the real downloads or pictures folder (on the Windows side under WSL2) |
 |[v](v)| Name the TMUX window after the files and open them in `$EDITOR` |
 |[vic](vic)| Edit a command found in PATH (names the tmux window when inside tmux) |
-|[vidoffset](vidoffset)| Print a timestamped YouTube link to the current moment of a recording |
-|[vidoffsetsec](vidoffsetsec)| Print the seconds since the newest recording was created |
-|[vids](vids)| Print a search URL for `rwxrob` YouTube videos |
 |[vimcheat](vimcheat)| Print a short Vim text object cheat sheet |
 |[vimpluginstall](vimpluginstall)| Install Vim plugins, then quit |
 |[watchcow](watchcow)| Show a new fortune from a cow every 10 seconds |
@@ -291,4 +288,3 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[yqdiff](yqdiff)| This script reliably compares the differences between two YAML files |
 |[yt-transcribe](yt-transcribe)| Download English auto-subtitles for a video into `~/Downloads` |
 |[yyy](yyy)| Copy input to `/tmp/buf` and the clipboard (if `pbcopy` exists) while printing it |
-|[zet4mkv](zet4mkv)| Broken: only calls itself, endlessly |
