@@ -4,24 +4,57 @@ readonly CHA=$'\033[38;2;128;255;0m'
 readonly RED=$'\033[38;2;255;0;0m'
 readonly RESET=$'\033[0m'
 
-newest () {
-  local IFS=$'\n'
-  local -a f=($(ls -1 --color=never -trd ${1:-.}/*))
-  echo "${f[-1]}"
+die () {
+  echo "mvlast: $*" >&2
+  exit 1
 }
 
-lastdown () {
-  if [[ -z "$DOWNLOADS" ]];then
-    echo "DOWNLOADS env variable not set"
-    exit 1
+newest () {
+  local IFS=$'\n'
+  local -a f=($(ls -1 --color=never -trd "${1:-.}"/* 2>/dev/null))
+  local i
+  for ((i = ${#f[@]} - 1; i >= 0; i--)); do
+    # Windows keeps this in its folders; it is never a download
+    [[ "${f[i]##*/}" == desktop.ini ]] && continue
+    echo "${f[i]}"
+    return
+  done
+  return 1
+}
+
+# asks Windows, because the folder may have been moved (to another drive or
+# OneDrive) and the Windows user name need not match the Linux one
+windows_downloads () {
+  local powershell dir
+  powershell=$(command -v powershell.exe ||
+    echo "$(wslpath -u 'C:\Windows')/System32/WindowsPowerShell/v1.0/powershell.exe")
+  # run from a Windows drive so that Windows never sees a WSL path as its
+  # current directory
+  dir=$(cd "$(dirname -- "$powershell")" &&
+    "$powershell" -NoProfile -NonInteractive -Command \
+      '[Console]::OutputEncoding = [Text.Encoding]::UTF8; (New-Object -ComObject Shell.Application).NameSpace("shell:Downloads").Self.Path' \
+      </dev/null | tr -d '\r') && [[ -n "$dir" ]] || return 1
+  wslpath -u "$dir"
+}
+
+downloads () {
+  # on WSL2 downloads land on the Windows side; a DOWNLOADS set to anything
+  # but the default is deliberate and still wins
+  if grep -qs WSL2 /proc/sys/kernel/osrelease &&
+    [[ -z "$DOWNLOADS" || "$DOWNLOADS" == "$HOME/Downloads" ]]; then
+    windows_downloads ||
+      die "cannot ask Windows for the Downloads folder; is WSL interop enabled?"
+    return
   fi
-  echo "$(newest $DOWNLOADS)"
+  [[ -n "$DOWNLOADS" ]] || die "DOWNLOADS env variable not set"
+  echo "$DOWNLOADS"
 }
 
 main () {
-  local from=$(lastdown)
-  local to="$PWD/$1"
-  mv "${from}" "${to}"
+  local dir from to="$PWD/$1"
+  dir=$(downloads) || exit
+  from=$(newest "$dir") || die "nothing to move in $dir"
+  mv "${from}" "${to}" || exit
   echo "${RED}From: ${from}"
   echo "${CHA}To:   ${to}${RESET}"
 }
