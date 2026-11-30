@@ -49,6 +49,12 @@
 - OneDrive pictures only count when OneDrive is installed (its program exists, not merely a leftover folder or setting); without it `userdir` takes a Pictures folder that actually has pictures
 - Lint and format Markdown with `rumdl` (config in `config/vim/rumdl.toml`)
 
+## Vim
+
+- `vimrc` downloads missing plugins at startup (vim-plug), except when Git starts the editor (`$GIT_EXEC_PATH`), so Git's variables cannot leak into the clones; `init.lua` must still load cleanly before its plugins exist
+- When Neovim is missing, Vim asks once whether to install it and keeps the answer in `~/.config/dot/neovim-answer` (machine-local, never committed); a failed install forgets the answer, and nothing installs without a yes
+- Neovim and its dependencies are installed only by `install/{ubuntu,mac}/install-nvim` (which that prompt runs); add new editor dependencies there. On Ubuntu, Neovim and `tree-sitter-cli` come from official releases, never apt, because `nvim-treesitter` needs newer versions
+
 ## WSL
 
 - `config/wsl/setup` acts only on WSL2 (`WSL2` in `/proc/sys/kernel/osrelease`) and silently does nothing elsewhere, including WSL1; do not loosen this to a `microsoft` match

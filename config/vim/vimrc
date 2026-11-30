@@ -203,6 +203,43 @@ augroup VimrcColors
   autocmd ColorScheme * call s:Colors()
 augroup END
 
+" offer, once per machine, to install Neovim; this stays above the plugin
+" block so that the question comes before any plugin download
+if has('eval') && !has('nvim')
+  " the repo, found through the ~/.vimrc link
+  let s:repo = fnamemodify(resolve(expand('<sfile>:p')), ':h:h:h')
+
+  function! s:OfferNeovim()
+    let answer = expand('~/.config/dot/neovim-answer')
+    if executable('nvim') || filereadable(answer) || !empty($GIT_EXEC_PATH)
+          \ || !has('ttyin') || !has('ttyout')
+      return
+    endif
+    let os = has('mac') || has('macunix') ? 'mac' : 'ubuntu'
+    let installer = s:repo . '/install/' . os . '/install-nvim'
+    if !executable(installer) || !executable(os ==# 'mac' ? 'brew' : 'apt-get')
+      return
+    endif
+    let choice = confirm("Neovim is not installed. Install it now?", "&Yes\n&No", 2)
+    if choice == 0 " dismissed without answering, so ask again next time
+      return
+    endif
+    call mkdir(fnamemodify(answer, ':h'), 'p')
+    call writefile([choice == 1 ? 'yes' : 'no'], answer)
+    if choice == 1
+      execute '!' . shellescape(installer, 1)
+      if v:shell_error
+        " only a no, or an install that worked, is worth remembering
+        call delete(answer)
+        echomsg 'Neovim was not installed; you will be asked again'
+      else
+        echomsg 'Neovim installed; start a new shell to make it your editor'
+      endif
+    endif
+  endfunction
+  autocmd vimrc VimEnter * call s:OfferNeovim()
+endif
+
 " only load plugins if Plug detected
 if filereadable(expand('~/.vim/autoload/plug.vim'))
 
@@ -228,6 +265,14 @@ if filereadable(expand('~/.vim/autoload/plug.vim'))
     endif
     "Plug 'dahu/vim-asciidoc'
   call plug#end()
+
+  " download any missing plugins at startup, then reload so they take effect;
+  " not when git started the editor, because the GIT_* variables it sets
+  " would leak into the clones
+  if executable('git') && empty($GIT_EXEC_PATH)
+        \ && !empty(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
+    autocmd vimrc VimEnter * nested PlugInstall --sync | source $MYVIMRC
+  endif
 
   let g:vim_asciidoc_initial_foldlevel=1
 

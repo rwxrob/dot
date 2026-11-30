@@ -54,17 +54,20 @@ if ok then
 end
 
 
--- requires >0.11
-require("nvim-treesitter-textobjects").setup({
-  select = {
-    lookahead = true,
-  },
-})
+-- requires >0.11; skipped until vimrc has downloaded the plugins
+local has_textobjects, textobjects = pcall(require, "nvim-treesitter-textobjects")
+if has_textobjects then
+  textobjects.setup({
+    select = {
+      lookahead = true,
+    },
+  })
 
-vim.keymap.set({ "x", "o" }, "af", function()
-  require("nvim-treesitter-textobjects.select").select_textobject("@function.outer", "textobjects")
-end)
+  vim.keymap.set({ "x", "o" }, "af", function()
+    require("nvim-treesitter-textobjects.select").select_textobject("@function.outer", "textobjects")
+  end)
 
-vim.keymap.set({ "x", "o" }, "if", function()
-  require("nvim-treesitter-textobjects.select").select_textobject("@function.inner", "textobjects")
-end)
+  vim.keymap.set({ "x", "o" }, "if", function()
+    require("nvim-treesitter-textobjects.select").select_textobject("@function.inner", "textobjects")
+  end)
+end

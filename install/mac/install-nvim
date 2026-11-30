@@ -1,0 +1,21 @@
+#!/bin/sh
+set -e
+
+# Neovim and everything config/vim expects of it
+
+brew install neovim tree-sitter-cli node lua-language-server \
+	bash-language-server luacheck shellcheck shfmt rumdl ruff black go gopls \
+	staticcheck perltidy vint cpanminus
+
+# the compiler for tree-sitter parsers comes with Apple's command line tools
+xcode-select -p >/dev/null 2>&1 || xcode-select --install
+
+# Homebrew has no Perl::Critic; it goes into ~/perl5 so CPAN never needs root,
+# with a wrapper so that it is on PATH and finds its modules
+cpanm --local-lib "$HOME/perl5" Perl::Critic
+mkdir -p "$HOME/.local/bin"
+cat >"$HOME/.local/bin/perlcritic" <<'EOF'
+#!/bin/sh
+PERL5LIB="$HOME/perl5/lib/perl5" exec "$HOME/perl5/bin/perlcritic" "$@"
+EOF
+chmod +x "$HOME/.local/bin/perlcritic"
