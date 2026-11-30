@@ -6,7 +6,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 | Script | Description |
 | - | - |
 |[255color](255color)| Print 255 color samples as numbers |
-|[afk](afk)| TMUX AFK screen with random banner |
 |[ageof](ageof)| Prints seconds since first argument was last modified |
 |[allcow](allcow)| Cycle through display of all different cows |
 |[allfigl](allfigl)| Cycle through display of all different figlet fonts |
@@ -27,289 +26,269 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[checkurls](checkurls)| Check for broken URLs in web sites |
 |[close](close)| Close GitHub issue with `gh` |
 |[cmdhtitles](cmdhtitles)| Filter to add htitles to Bonzai `*Cmds` |
-|[coffee](coffee)| |
 |[colortest](colortest)| Print gradian RGB color test strip |
 |[comment](comment)| Same as `gh issue comment "$@"` |
 |[commentthis](commentthis)| Filter to add comment to any function using AI |
-|[countincol](countincol)| |
-|[countmin](countmin)| |
-|[countmin.tdy](countmin.tdy)| |
-|[countweeks](countweeks)| |
-|[coworking](coworking)| |
-|[cozycoding](cozycoding)| |
-|[crnd](crnd)| |
-|[cronoji](cronoji)| |
-|[currently](currently)| |
-|[d](d)| |
-|[dancing](dancing)| |
-|[dangerln](dangerln)| |
-|[datepath](datepath)| Prints the current date as a path for use when creating content within |
-|[ddd](ddd)| |
+|[countincol](countincol)| Print lines, then the sum of their second column |
+|[countmin](countmin)| Print lines, then the total of their `(Nm)` minutes |
+|[countmin.tdy](countmin.tdy)| Leftover `perltidy` copy of `countmin` that does no counting |
+|[countweeks](countweeks)| Print lines, then the total of their `(N weeks)` notes |
+|[crnd](crnd)| Set the terminal text to a random RGB color |
+|[cronoji](cronoji)| Print the clock emoji nearest the current time |
+|[d](d)| Shortcut for `docker` |
+|[dangerln](dangerln)| Call `danger` and add a newline (needs `danger`, not in this repo) |
+|[datepath](datepath)| Print a date (anything `date -d` accepts) as a `YYYY/MM/DD` path |
+|[ddd](ddd)| Save standard input to `/tmp/buf` (see `ppp`) |
 |[defmain](defmain)| Uses a custom gh defmain alias to rename simple repos with no open PRs |
-|[distro](distro)| Will detect one of the following OS family and distro combinations: |
-|[dockerclean](dockerclean)| |
-|[document](document)| |
-|[doh](doh)| |
-|[dprune](dprune)| |
-|[dquote](dquote)| |
-|[dstopall](dstopall)| |
-|[duck](duck)| exec w3m "duckduckgo.com/lite?kd=-1&kp=-1&q=$*" |
-|[echon](echon)| |
-|[eject](eject)| |
-|[emoji-map](emoji-map)| |
-|[emoji2unicode](emoji2unicode)| |
-|[ending](ending)| |
-|[enhancement](enhancement)| |
-|[ex](ex)| |
+|[distro](distro)| Detect the OS family and distro |
+|[dockerclean](dockerclean)| Remove all stopped Docker containers (uses `sudo`) |
+|[document](document)| Create a GitHub documentation issue |
+|[doh](doh)| Print Homer Simpson ASCII art with "DOH!" |
+|[dprune](dprune)| Remove all unused Docker data and images without asking |
+|[dquote](dquote)| Wrap each input line in double quotes and add a comma |
+|[dstopall](dstopall)| Stop all running Docker containers |
+|[duck](duck)| Search DuckDuckGo in `lynx` and name the TMUX window after the query |
+|[echon](echon)| Print a string N times without a newline |
+|[eject](eject)| Unmount the first volume under `/media/$USER` (needs `tell`, not in this repo) |
+|[emoji-map](emoji-map)| List GitHub emoji names with their characters |
+|[emoji2unicode](emoji2unicode)| Print the character for a GitHub emoji name |
+|[enhancement](enhancement)| Create a GitHub enhancement issue with the given title |
+|[ex](ex)| Extract a compressed file based on its suffix |
 |[fields](fields)| Split lines of input into fields (`1..3,5`) |
-|[figl](figl)| Set the figlet default font, font directory, and centering as well as |
-|[fiocheck](fiocheck)| |
-|[fishies](fishies)| `which keyoff` and `keyoff`; |
-|[fixapost](fixapost)| |
-|[fmttable](fmttable)| Originally written by https://github.com/deyloop/dot |
-|[frombase2](frombase2)| |
-|[funcsin](funcsin)| |
-|[ghc](ghc)| |
-|[ghtable](ghtable)| |
-|[gidof](gidof)| |
-|[giveperl](giveperl)| |
-|[giveraw](giveraw)| Get the repository remote URL |
-|[gl](gl)| |
-|[gmi](gmi)| |
-|[gobadges](gobadges)| |
-|[goc](goc)| |
-|[goclean](goclean)| |
-|[gocopyright](gocopyright)| SPDX-License-Identifier: Apache-2.0 |
+|[figl](figl)| `figlet` with a default font and centering through `lolcat`; offers to clone missing fonts |
+|[fiocheck](fiocheck)| Benchmark random disk reads with `fio` (uses `sudo`) |
+|[fishies](fishies)| Aquarium animation in ASCII art (Asciiquarium with a transparent background) |
+|[fixapost](fixapost)| Replace curly quotes and apostrophes with straight ones |
+|[fmttable](fmttable)| Filter that formats Markdown tables to be readable as text |
+|[frombase2](frombase2)| Decode binary digits from standard input |
+|[funcsin](funcsin)| List the shell function names in a file |
+|[ghc](ghc)| Start GitHub Copilot CLI, giving it `AGENTS.md` if present |
+|[ghtable](ghtable)| Turn pipe-separated lines into a Markdown table with centered columns |
+|[gidof](gidof)| Print the group ID that owns a file |
+|[giveperl](giveperl)| Fetch `pae`, `pie` and `map` with `give` (not in this repo) |
+|[giveraw](giveraw)| Print the raw GitHub URL of a file in the current repo |
+|[gl](gl)| Manage GitLab projects through its API (needs `auth`, not in this repo) |
+|[gmi](gmi)| Run `go mod init` using the `github.com` path of the current directory, then tidy |
+|[gobadges](gobadges)| Print Markdown badges for a Go module |
+|[goc](goc)| Show Go test coverage in `lynx` |
+|[goclean](goclean)| Clear Go build and module caches (also runs `go clean -i -r`) |
+|[gocopyright](gocopyright)| Add an Apache-2.0 copyright header to files |
 |[godistbuild](godistbuild)| Builds the passed Go package or command for every supported operating system and architecture into directories named for such and logs. |
-|[godocs](godocs)| |
-|[goduckyourself](goduckyourself)| |
-|[goentrtest](goentrtest)| |
-|[goerrgen](goerrgen)| |
-|[goi](goi)| |
-|[goimethods](goimethods)| |
-|[gologtestoutput](gologtestoutput)| adjust log output for testing |
-|[gomethods](gomethods)| |
-|[goodfirst](goodfirst)| |
+|[godocs](godocs)| Serve Go docs on localhost port 8080 and open them |
+|[goduckyourself](goduckyourself)| Print a DuckDuckGo search URL for the arguments |
+|[goentrtest](goentrtest)| Rerun `go test` with `entr` when files change |
+|[goerrgen](goerrgen)| Generate Go error types from `Name field` lines on input |
+|[goi](goi)| Run `go install` on a file or the current directory |
+|[goimethods](goimethods)| Generate empty Go methods from interface signatures on input |
+|[gologtestoutput](gologtestoutput)| Print Go code that redirects log output in tests |
+|[gomethods](gomethods)| Generate Go string getters and setters for field names on input |
+|[goodfirst](goodfirst)| Create a "good first issue" on GitHub |
 |[google](google)| Search Google in lynx |
-|[goprintasjson](goprintasjson)| |
-|[gor](gor)| |
-|[gosetget](gosetget)| |
-|[got](got)| |
-|[gotestoutput](gotestoutput)| |
+|[goprintasjson](goprintasjson)| Generate Go JSON, String, Print and Log methods for a type named on input |
+|[gor](gor)| Run `main.go`, `generate.go` or the arguments with `go run` |
+|[gosetget](gosetget)| Generate Go getter and setter interface signatures from names on input |
+|[got](got)| Clear the screen and run `go test -race` |
+|[gotestoutput](gotestoutput)| Turn test output on input into indented Go comments |
 |[gotests](gotests)| Extracts the names of the functions in the target file or from STDIN |
-|[gott](gott)| Can be run from TMUX pane to simply watch the tests without having to |
+|[gott](gott)| Watch Go tests: rerun them on every change and name the TMUX window |
 |[gpt](gpt)| Submit ChatGPT API query through `mods` |
-|[grep-repo-names](grep-repo-names)| |
-|[grepall](grepall)| |
-|[haschanged](haschanged)| |
-|[hasissue](hasissue)| |
-|[hboostdates](hboostdates)| |
-|[headerlist](headerlist)| |
-|[heightwidth](heightwidth)| |
-|[helm-app-version-for-chart-version](helm-app-version-for-chart-version)| |
-|[helm-chart-version-for-app-version](helm-chart-version-for-app-version)| |
-|[hex2rgb](hex2rgb)| |
-|[hlog](hlog)| |
-|[hnow](hnow)| |
-|[hrule](hrule)| |
-|[hsep](hsep)| Produces a centered title in the middle of a horizontal rule of text. |
-|[htbtasks](htbtasks)| |
-|[htitle](htitle)| Produces a centered title in the middle of a horizontal rule of text. |
-|[humm](humm)| |
-|[indent](indent)| |
-|[inow](inow)| |
+|[grep-repo-names](grep-repo-names)| Search the names of your GitHub repos |
+|[grepall](grepall)| Search all files below here, ignoring case and skipping `.git` |
+|[haschanged](haschanged)| Exit with the number of files that `changed` reports |
+|[hasissue](hasissue)| List GitHub issues whose lines start with the argument |
+|[hboostdates](hboostdates)| Print weekly Markdown headings from `boostdates` (not in this repo) |
+|[headerlist](headerlist)| Add a list of level 2 headings above Markdown input |
+|[heightwidth](heightwidth)| Print the width and height of a video |
+|[helm-app-version-for-chart-version](helm-app-version-for-chart-version)| Print the app version for a Helm chart version |
+|[helm-chart-version-for-app-version](helm-chart-version-for-app-version)| Print the Helm chart versions for an app version |
+|[hex2rgb](hex2rgb)| Convert a hex color to `R;G;B` |
+|[hlog](hlog)| Print a Markdown log heading with a timestamp |
+|[hnow](hnow)| Print the current time as a level 2 Markdown heading |
+|[hrule](hrule)| Print a horizontal rule of `#` or another character |
+|[hsep](hsep)| Print a title centered in a `#` rule |
+|[htbtasks](htbtasks)| Print N numbered Markdown task sections |
+|[htitle](htitle)| Print a title centered in a `//` comment rule |
+|[humm](humm)| Print Homer Simpson ASCII art with "Hummm" |
+|[indent](indent)| Indent input lines by N spaces |
+|[inow](inow)| Print the current time in Markdown italics |
 |[install-go](install-go)| Install the latest Go into `~/.local` on macOS and Linux |
-|[ips](ips)| complete -W "$(ips)" ips |
-|[isosec](isosec)| |
-|[isosec2plain](isosec2plain)| |
-|[issue](issue)| |
-|[issuedev](issuedev)| |
-|[issues](issues)| |
-|[istext](istext)| |
-|[jsonesc](jsonesc)| note, unicode is passed as is (as it should be, imho) |
-|[justhelm](justhelm)| |
-|[k](k)| |
-|[k8sapp](k8sapp)| |
-|[k8sroot](k8sroot)| |
-|[keyoff](keyoff)| |
-|[keyon](keyon)| |
-|[kgetall](kgetall)| |
-|[kgp](kgp)| |
-|[kn](kn)| |
-|[krap](krap)| |
-|[kubectl-betalogin](kubectl-betalogin)| |
-|[kubectl-login](kubectl-login)| |
-|[kubfree](kubfree)| This script reproduces what the kubelet does to calculate |
-|[kurl](kurl)| let's ping to make sure the VPN is up and the IP/host is good |
-|[kwait](kwait)| |
-|[label](label)| |
-|[labstream](labstream)| ffmpeg -f flv -listen 1 -i rtmp://localhost:8889/live/app -c copy -f flv -listen 1 rtmp://localhost:1935/live/app |
-|[landscape](landscape)| |
-|[lastbookmark](lastbookmark)| |
-|[lastdown](lastdown)|Print the latest download|
-|[lastpic](lastpic)|Print the latest picture, including screenshots|
-|[latest](latest)| |
-|[latest-gh-release](latest-gh-release)| |
-|[lh](lh)| |
+|[ips](ips)| List network interfaces, or print the IPv4 address of one |
+|[isosec](isosec)| Print the UTC time as `YYYYMMDDHHMMSS` |
+|[isosec2plain](isosec2plain)| Convert an `isosec` stamp to a readable date and time |
+|[issue](issue)| View a GitHub issue with comments, or create one |
+|[issuedev](issuedev)| Create and check out a branch for an issue, then call `retitle` (not in this repo) |
+|[issues](issues)| List GitHub issues |
+|[istext](istext)| Print the main MIME type of a file, such as `text` |
+|[jsonesc](jsonesc)| Escape standard input for use in a JSON string, leaving Unicode as is |
+|[justhelm](justhelm)| Show environment variables containing `helm` |
+|[k](k)| Shortcut for `kubectl` |
+|[k8sapp](k8sapp)| Run `./k8sapp` from the current directory |
+|[k8sroot](k8sroot)| Copy the Kubernetes admin config to `~/.kube/config` (uses `sudo`) |
+|[keyoff](keyoff)| Stop the on-screen key display (KeyCastr or `screenkey`) |
+|[keyon](keyon)| Start the on-screen key display (KeyCastr or `screenkey`) |
+|[kgetall](kgetall)| Save `kubectl get all` for each namespace to a `.yaml` file |
+|[kgp](kgp)| List Kubernetes pods |
+|[kn](kn)| Run `keg` on the `zet` repo |
+|[krap](krap)| Run `./krap` from the current directory |
+|[kubectl-betalogin](kubectl-betalogin)| Placeholder `kubectl` plugin that only prints what it would do |
+|[kubectl-login](kubectl-login)| Placeholder `kubectl` plugin that only prints what it would do |
+|[kubfree](kubfree)| Calculate available memory the way the kubelet does (reads cgroup v1) |
+|[kurl](kurl)| Fetch a URL verbosely with `curl`, saving the output and paging it |
+|[kwait](kwait)| Wait for all pods to be ready |
+|[label](label)| Add a label to a GitHub issue: `label LABEL ISSUE` |
+|[landscape](landscape)| Open the CNCF landscape |
+|[lastbookmark](lastbookmark)| Print the end of the `lynx` bookmarks file as Markdown |
+|[lastdown](lastdown)| Print the latest download |
+|[lastpic](lastpic)| Print the latest picture, including screenshots |
+|[latest](latest)| Print the latest version tag in the repo |
+|[latest-gh-release](latest-gh-release)| Print the tag of a GitHub repo's latest listed release |
+|[lh](lh)| List the level 2 and deeper headings of a Markdown file |
 |[lights](lights)| Blinking holiday lights in the terminal |
-|[listening](listening)| |
-|[livecal](livecal)| |
-|[liveicon](liveicon)| |
-|[lorem](lorem)| |
-|[lslinks](lslinks)| |
-|[lynx](lynx)| be sure to install the ca-certificates package |
+|[listening](listening)| List listening network ports |
+|[livecal](livecal)| Open Google Calendar |
+|[lorem](lorem)| Fetch N paragraphs of placeholder text |
+|[lslinks](lslinks)| List symbolic links below the current directory |
+|[lynx](lynx)| Run `lynx` with a custom user agent and your config |
 |[lynxa](lynxa)| Print the last N lynx bookmarks as a Markdown list |
 |[lynxar](lynxar)| Print the last N lynx bookmarks as Markdown reference links |
-|[m](m)| |
-|[mark](mark)| |
-|[marquee](marquee)| |
-|[md](md)| |
-|[mentor](mentor)| |
-|[mimetype](mimetype)| |
-|[mk](mk)| |
-|[mkv2isosec](mkv2isosec)| Note that the current timezone and daylight savings time are assumed |
-|[mkv2mp4](mkv2mp4)| |
-|[mkvlast](mkvlast)| |
-|[mode2yaml](mode2yaml)| echo mode: $mode |
-|[monthstable](monthstable)| |
-|[muted](muted)| |
-|[mvlast](mvlast)|Move the latest download here|
-|[mvlastpic](mvlastpic)|Move the latest picture here|
-|[mvmkv2isosec](mvmkv2isosec)| Note that the current timezone and daylight savings time are assumed |
+|[m](m)| Run a command and page its output with `less` |
+|[mark](mark)| Render simple Markdown with terminal colors |
+|[md](md)| Render `README.md` in `lynx` using `pandoc` |
+|[mimetype](mimetype)| Print the MIME type of a file |
+|[mk](mk)| Shortcut for `minikube` |
+|[mkv2isosec](mkv2isosec)| Print an OBS file name converted to a UTC `isosec` name (assumes the current time zone) |
+|[mkv2mp4](mkv2mp4)| Copy an MKV video into an MP4 file without re-encoding |
+|[mkvlast](mkvlast)| Print the newest file in `$YOUTUBE_RECORDINGS` |
+|[mode2yaml](mode2yaml)| Convert `emoji name - status` lines to YAML |
+|[monthstable](monthstable)| Print an empty Markdown table of months |
+|[mvlast](mvlast)| Move the latest download here |
+|[mvlastpic](mvlastpic)| Move the latest picture here |
+|[mvmkv2isosec](mvmkv2isosec)| Rename OBS recordings to UTC `isosec` names (assumes the current time zone) |
 |[myip](myip)| Pulls down the external IP address used by this system or local area |
-|[mytrace](mytrace)| |
-|[namespace](namespace)| |
-|[netshoot](netshoot)| |
-|[newest](newest)|Print what changed last in a directory|
+|[mytrace](mytrace)| Trace a program's system calls into `strace.out` |
+|[namespace](namespace)| Set the current Kubernetes namespace |
+|[netshoot](netshoot)| Start a temporary network troubleshooting pod |
+|[newest](newest)| Print what changed last in a directory |
 |[newx](newx)| Create a new script next to this one, so it lands in the same directory |
-|[nopath](nopath)| |
-|[now](now)| |
-|[nowshort](nowshort)| |
-|[ns](ns)| |
-|[numweek](numweek)| |
-|[oci-chart-version-tags](oci-chart-version-tags)| |
-|[off](off)| |
-|[onchange](onchange)| |
-|[opacity](opacity)| |
+|[nopath](nopath)| Run a command with an empty `PATH` |
+|[now](now)| Print the current date and time in words |
+|[nowshort](nowshort)| Print a short date and time |
+|[ns](ns)| Print the current Kubernetes namespace |
+|[numweek](numweek)| Prefix input lines with week numbers and dates |
+|[oci-chart-version-tags](oci-chart-version-tags)| List a chart's version tags in an OCI registry |
+|[onchange](onchange)| Run a command repeatedly while `changed` reports changes |
+|[opacity](opacity)| Set the Alacritty background opacity |
 |[open](open)| Drop-in for the system `open`: passes options and paths through, adds `https://` to bare URLs |
-|[openlastvid](openlastvid)| |
-|[origins](origins)| |
-|[outline1](outline1)| |
-|[pae](pae)| |
-|[path](path)| |
-|[pb](pb)| curl -X POST -d "api_dev_key=$(<~/.local/config/pastbinapikey)" \ |
-|[pdf](pdf)| |
-|[pdgit](pdgit)| |
-|[pdhas](pdhas)| |
-|[phone](phone)| |
-|[pkghas](pkghas)| |
-|[powerzones](powerzones)| maintained in <https://github.com/rwxrob/skilstak/> in |
-|[ppae](ppae)| |
-|[ppie](ppie)| |
-|[ppp](ppp)| |
-|[ppplast](ppplast)| |
-|[pr](pr)| |
+|[openlastvid](openlastvid)| Open an MKV found in `~/Movies` (the last listed, not necessarily the newest) |
+|[origins](origins)| List the URLs of the `origin` remote |
+|[outline1](outline1)| Keep only input lines that start with `*` |
+|[pae](pae)| Shortcut for `perl -aE` |
+|[path](path)| Print each `PATH` entry on its own line |
+|[pb](pb)| Print a Pastebin paste by its ID |
+|[pdf](pdf)| List or open PDFs in `$PDFS` |
+|[pdgit](pdgit)| Print the directory at or above here that contains `.git` |
+|[pdhas](pdhas)| Search this and parent directories for a file and print its path |
+|[pkghas](pkghas)| Find which Debian package owns a file |
+|[powerzones](powerzones)| Print cycling power zones from your FTP, weight and height |
+|[ppae](ppae)| Shortcut for `perl -paE` |
+|[ppie](ppie)| Edit files in place with `perl -pi -E` |
+|[ppp](ppp)| Print `/tmp/buf` (see `ddd` and `yyy`) |
+|[ppplast](ppplast)| Print the contents of the latest download |
+|[pr](pr)| Replace the body of a GitHub pull request |
 |[pre](pre)| Add a prefix (default: #) |
-|[prepend](prepend)| |
-|[preview](preview)| |
-|[printfargs](printfargs)| |
-|[protonum](protonum)| |
-|[pubkey](pubkey)| |
-|[push](push)| |
-|[pwdname](pwdname)| |
-|[qreview](qreview)| |
-|[question](question)| |
+|[prepend](prepend)| Add a line to the top of a file |
+|[preview](preview)| Serve `./docs` or the current directory with `browser-sync` |
+|[printfargs](printfargs)| Print numbered shell parameter names for the arguments given |
+|[protonum](protonum)| Renumber Protocol Buffers fields on input |
+|[pubkey](pubkey)| Print your Ed25519 SSH public key |
+|[push](push)| Run `git push` and report failure |
+|[pwdname](pwdname)| Print the name of the current directory |
+|[qreview](qreview)| Number question lines and add a matching list for review |
+|[question](question)| Create a GitHub question issue |
 |[quotes](quotes)| Opens the default quotes file with vim. Prompts to commit. |
-|[randcol](randcol)| |
-|[recording](recording)| |
-|[regrepos](regrepos)| |
-|[remotetags](remotetags)| |
-|[resolvtog](resolvtog)| assumes only two NET: entries and toggles with comments |
-|[rndcolor](rndcolor)| |
-|[roll20](roll20)| |
-|[rot13](rot13)| |
-|[run](run)| |
-|[rund](rund)| |
-|[rwxrob](rwxrob)| |
-|[save](save)| |
-|[savedot](savedot)| |
-|[scan](scan)| |
-|[scentr](scentr)| This script will monitor the passed script (by path, default is |
-|[sched](sched)| |
-|[screenkey](screenkey)| best for 79 cols, and cam |
-|[searx](searx)| |
-|[sec2dur](sec2dur)| |
-|[semispace2nl](semispace2nl)| |
+|[randcol](randcol)| Print a random basic terminal color code |
+|[regrepos](regrepos)| List repositories in a local container registry |
+|[remotetags](remotetags)| List tags on the `origin` remote |
+|[resolvtog](resolvtog)| Toggle commented `NET:` blocks in `/etc/resolv.conf` (uses `sudo`) |
+|[rndcolor](rndcolor)| Print a random RGB terminal color code and a newline |
+|[roll20](roll20)| Roll a 20-sided die |
+|[rot13](rot13)| Encode or decode ROT13 |
+|[run](run)| Run `./run`, or start the named Docker image in a privileged container |
+|[rund](rund)| Start the named Docker image in the background |
+|[rwxrob](rwxrob)| Print a search URL for the `rwxrob/rwxrob` repo |
+|[save](save)| Pull, add everything, commit and push the current repo |
+|[savedot](savedot)| Add, commit and push the `dot` directory below here |
+|[scan](scan)| Scan every port on an IP with `nmap`, then probe the open ones |
+|[scentr](scentr)| Run `shellcheck` on a script (default `build`) each time it changes |
+|[sched](sched)| Print scheduled activities from `schedule/data.yml` |
+|[screenkey](screenkey)| Start `screenkey` positioned for streaming |
+|[searx](searx)| Search a SearX instance in `lynx` |
+|[sec2dur](sec2dur)| Convert seconds to `days.hours.minutes.seconds` |
+|[semispace2nl](semispace2nl)| Split input at semicolons into separate lines |
 |[semver-sort](semver-sort)| Sorts simple semantic versions. |
-|[sentencecase](sentencecase)| |
-|[shit](shit)| force-window=immediate \ |
-|[showcursor](showcursor)| |
-|[skeys](skeys)| |
+|[sentencecase](sentencecase)| Sentence-case what follows the first word on lines containing `=` |
+|[shit](shit)| Play a clip full screen with `mpv` (macOS) |
+|[showcursor](showcursor)| Show the terminal cursor again |
+|[skeys](skeys)| Toggle the on-screen key display |
 |[slugify](slugify)| Convert arguments or stdin lines to slugs |
-|[snodes](snodes)| |
-|[song](song)| |
-|[songnext](songnext)| |
-|[ssection](ssection)| This script replaces a section of text in a file marked by the bash |
-|[sshkey](sshkey)| |
-|[sshspeedtest](sshspeedtest)| |
-|[starting](starting)| |
-|[startminikube](startminikube)| |
-|[startvms](startvms)| |
+|[snodes](snodes)| List Slurm node names separated by commas |
+|[song](song)| Show what Spotify is playing |
+|[songnext](songnext)| Skip to the next Spotify song |
+|[ssection](ssection)| Replace the section between two regex-matched lines with new text |
+|[sshkey](sshkey)| Generate, list and print SSH keys |
+|[sshspeedtest](sshspeedtest)| Measure upload speed to a host over SSH |
+|[startminikube](startminikube)| Start Minikube with the QEMU driver |
+|[startvms](startvms)| Start three headless VirtualBox VMs |
 |[stripesc](stripesc)| Strip all ANSI terminal escape sequences |
-|[sunset](sunset)| |
-|[swag](swag)| |
-|[symlink](symlink)| |
-|[sysderrors](sysderrors)| |
-|[syserrors](syserrors)| |
-|[tags](tags)| |
-|[tbanner](tbanner)| |
-|[tclip](tclip)| |
-|[telln](telln)| |
+|[swag](swag)| Play the `swag` cutscene full screen |
+|[symlink](symlink)| Force a symbolic link: `symlink LINK TARGET` |
+|[sysderrors](sysderrors)| List failed systemd units (uses `sudo`) |
+|[syserrors](syserrors)| Show errors from this boot's journal (uses `sudo`) |
+|[tags](tags)| List local and remote version tags |
+|[telln](telln)| Call `tell` and add a newline (needs `tell`, not in this repo) |
 |[termstuff](termstuff)| Dump variables for terminal ANSI escapes |
-|[tf](tf)| |
-|[title](title)| |
-|[tmatrix](tmatrix)| exec /usr/local/bin/tmatrix -s 15 --fade -c default -C red |
-|[tmuxin](tmuxin)| |
-|[tmuxinplain](tmuxinplain)| |
-|[tobase2](tobase2)| |
-|[toduck](toduck)| |
-|[toemoji](toemoji)| |
-|[tohd](tohd)| |
-|[tolower](tolower)| |
+|[tf](tf)| Shortcut for `terraform` |
+|[tmatrix](tmatrix)| Run `~/.local/bin/tmatrix` in magenta |
+|[tmuxin](tmuxin)| Start TMUX nested inside TMUX |
+|[tmuxinplain](tmuxinplain)| Start nested TMUX with the plain config |
+|[tobase2](tobase2)| Encode standard input as binary digits |
+|[toduck](toduck)| Fill empty Markdown links with DuckDuckGo searches |
+|[toemoji](toemoji)| Replace `:name:` codes with emoji |
+|[tohd](tohd)| Scale a video to 1920x1080 |
+|[tolower](tolower)| Lowercase standard input |
 |[topdu](topdu)| Display fattest files in current directory. |
-|[topegntokfilter](topegntokfilter)| |
-|[topics](topics)| |
-|[topicx](topicx)| |
-|[tot](tot)| |
-|[trapterm](trapterm)| |
+|[topegntokfilter](topegntokfilter)| Generate Go token matching functions from names on input |
+|[topicx](topicx)| Empty placeholder that does nothing |
+|[tot](tot)| Total the first `\|`-separated column and add a `TOTAL` line |
+|[trapterm](trapterm)| Set a handler for Ctrl-C and termination (only affects its own process) |
 |[trimfirst](trimfirst)| Remove first line of all files given as arguments |
 |[trimlast](trimlast)| Remove last line of all files given as arguments |
 |[txt](txt)| Render standard input Markdown as plain text with pandoc |
 |[uidof](uidof)| Print owner UID of file |
-|[unbase](unbase)| |
+|[unbase](unbase)| Base64-decode the value in `key: value` lines |
 |[untag](untag)| Remove a git tag locally and remotely |
 |[upre](upre)| Remove a prefix (default: #) |
-|[urlencode](urlencode)| yeah, i totally stole this from stack exchange, no shame |
-|[usageln](usageln)| |
-|[userdir](userdir)|Print the real downloads or pictures folder (on the Windows side under WSL2)|
-|[v](v)| |
+|[urlencode](urlencode)| URL-encode arguments or input lines |
+|[usageln](usageln)| Print a usage line (needs `tell`, not in this repo) |
+|[userdir](userdir)| Print the real downloads or pictures folder (on the Windows side under WSL2) |
+|[v](v)| Name the TMUX window after the files and open them in `$EDITOR` |
 |[vic](vic)| Edit a command found in PATH (names the tmux window when inside tmux) |
-|[vidoffset](vidoffset)| local vids="$HOME/Videos/Recordings" |
-|[vidoffsetsec](vidoffsetsec)| |
-|[vids](vids)| |
-|[vimcheat](vimcheat)| |
-|[vimpluginstall](vimpluginstall)| |
-|[watchcow](watchcow)| |
-|[wd](wd)| |
-|[weather](weather)| |
-|[wiki](wiki)| |
-|[win2nixpath](win2nixpath)| |
-|[ws](ws)| This is an unoptimized prototype with lots of subshells in preparation |
-|[x](x)| |
-|[x_cmds](x_cmds)| |
+|[vidoffset](vidoffset)| Print a timestamped YouTube link to the current moment of a recording |
+|[vidoffsetsec](vidoffsetsec)| Print the seconds since the newest recording was created |
+|[vids](vids)| Print a search URL for `rwxrob` YouTube videos |
+|[vimcheat](vimcheat)| Print a short Vim text object cheat sheet |
+|[vimpluginstall](vimpluginstall)| Install Vim plugins, then quit |
+|[watchcow](watchcow)| Show a new fortune from a cow every 10 seconds |
+|[wd](wd)| Print the current and parent directory names |
+|[weather](weather)| Show the weather from `wttr.in` |
+|[wiki](wiki)| Search Wikipedia in `lynx` |
+|[win2nixpath](win2nixpath)| Convert Windows paths on input to WSL `/mnt` paths |
+|[ws](ws)| Manage workspace containers (prototype; docs are at the end of the script) |
+|[x](x)| Shortcut for `clip` (not in this repo) |
+|[x_cmds](x_cmds)| List the `x_` command names at the start of input lines |
 |[xmas](xmas)| Random, colorful ASCII Christmas animations |
-|[youtube-dl-audio](youtube-dl-audio)| ignore-errors --output "%(title)s.%(ext)s" \ |
+|[youtube-dl-audio](youtube-dl-audio)| Download audio as MP3 with `youtube-dl` |
 |[yqdiff](yqdiff)| This script reliably compares the differences between two YAML files |
-|[yt-transcribe](yt-transcribe)| |
-|[yyy](yyy)| |
-|[zet4mkv](zet4mkv)| |
+|[yt-transcribe](yt-transcribe)| Download English auto-subtitles for a video into `~/Downloads` |
+|[yyy](yyy)| Copy input to `/tmp/buf` and the clipboard (if `pbcopy` exists) while printing it |
+|[zet4mkv](zet4mkv)| Broken: only calls itself, endlessly |

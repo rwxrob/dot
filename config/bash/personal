@@ -26,7 +26,6 @@ alias todo='vi ~/.todo'
 alias sshh='sshpass -f $HOME/.sshpass ssh '
 alias km="kimono"
 alias x=clip
-alias t=topic
 alias gp="git push"
 alias gptags="git push origin --tags"
 alias oc='opencode -c'
