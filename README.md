@@ -10,7 +10,7 @@ Don't forget to install [fonts](https://github.com/rwxrob/fonts) as well if you 
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`config/`](config)   | Configuration, one directory per tool ([`bash`](config/bash), [`vim`](config/vim), [`tmux`](config/tmux), [`git`](config/git), ...), most with a `setup` |
 | [`install/`](install) | `install-*` scripts that install tools ([`mac`](install/mac), [`ubuntu`](install/ubuntu), [`redhat`](install/redhat), [`windows`](install/windows))     |
-| [`bin/`](bin)         | Small standalone commands that go on your `PATH`, indexed in [`bin/README.md`](bin/README.md)                                                           |
+| [`bin/`](bin)         | Small standalone commands, indexed in [`bin/README.md`](bin/README.md); the `bashrc` setup adds them to your `PATH` automatically                       |
 
 Nothing in the repo is a hidden file. Files like [`config/bash/bashrc`](config/bash/bashrc) are plain names so they show up in `ls`, and each tool's `setup` script creates the dotted symlink in `$HOME` (`~/.bashrc`, `~/.tmux.conf`, ...).
 
@@ -76,4 +76,4 @@ Run [`./check`](check) before committing. It changes nothing and checks shell sy
 
 ## More info
 
-Check out my [FAQ](https://github.com/rwxrob/faq) for more answers about my work style, preferences, and dependencies.
+Have questions about any of this? Come ask them on my [Twitch live stream](https://twitch.tv/rwxrob), or watch my videos, which you can search in my [videos repo](https://github.com/rwxrob/videos).
