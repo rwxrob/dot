@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# usage: userdir downloads|pictures
+#
+# Prints where downloads or pictures really are: $DOWNLOADS or $PICTURES,
+# except under WSL2, where they land on the Windows side. OneDrive pictures
+# only count when OneDrive is installed.
+
+die() {
+	echo "userdir: $*" >&2
+	exit 1
+}
+
+# runs PowerShell on the Windows host and prints what it prints
+windows() {
+	local powershell
+	powershell=$(command -v powershell.exe ||
+		echo "$(wslpath -u 'C:\Windows')/System32/WindowsPowerShell/v1.0/powershell.exe")
+	# run from a Windows drive so that Windows never sees a WSL path as its
+	# current directory
+	(cd "$(dirname -- "$powershell")" &&
+		"$powershell" -NoProfile -NonInteractive -Command \
+			"[Console]::OutputEncoding = [Text.Encoding]::UTF8; $1" \
+			</dev/null | tr -d '\r')
+}
+
+# asks Windows where one of its folders is, because it may have been moved and
+# the Windows user name need not match the Linux one
+folder() {
+	echo "(New-Object -ComObject Shell.Application).NameSpace('$1').Self.Path"
+}
+
+has_pictures() (
+	shopt -s nullglob nocaseglob
+	for f in "$1"/*.{png,jpg,jpeg,gif,webp,bmp,heic,tif,tiff,svg} \
+		"$1"/*/*.{png,jpg,jpeg,gif,webp,bmp,heic,tif,tiff,svg}; do
+		[[ -f "$f" ]] && exit 0
+	done
+	exit 1
+)
+
+# in_onedrive WINDOWS_PATH [ONEDRIVE_FOLDER...]; an uninstall can leave both
+# the folder and the setting that points to it behind, with or without the
+# variables that name it, so the usual folder names count too
+in_onedrive() {
+	local path="${1,,}\\" root
+	shift
+	[[ "$path" == *'\onedrive\'* || "$path" == *'\onedrive - '* ]] && return 0
+	for root; do
+		[[ -n "$root" && "$path" == "${root,,}\\"* ]] && return 0
+	done
+	return 1
+}
+
+windows_pictures() {
+	local out candidate dir fallback=""
+	local -a info
+	# the configured folder, the plain one in the profile, whether OneDrive is
+	# installed, then wherever OneDrive keeps its files
+	out=$(windows "$(folder 'shell:My Pictures')"'
+		"$env:USERPROFILE\Pictures"
+		$exe = foreach ($r in $env:LOCALAPPDATA, $env:ProgramFiles, ${env:ProgramFiles(x86)}) {
+			foreach ($s in "Microsoft\OneDrive\OneDrive.exe", "Microsoft OneDrive\OneDrive.exe") {
+				if ($r -and (Test-Path "$r\$s")) { 1 } } }
+		if ($exe) { "yes" } else { "no" }
+		$env:OneDrive; $env:OneDriveConsumer; $env:OneDriveCommercial') || return
+	mapfile -t info <<<"$out"
+	[[ -n "${info[0]}" && -n "${info[1]}" ]] || return
+
+	# with OneDrive installed, Windows' own setting is right
+	if [[ "${info[2]}" == yes ]]; then
+		wslpath -u "${info[0]}"
+		return
+	fi
+
+	# otherwise take whichever other folder actually has pictures
+	for candidate in "${info[0]}" "${info[1]}"; do
+		in_onedrive "$candidate" "${info[@]:3}" && continue
+		dir=$(wslpath -u "$candidate") || continue
+		if has_pictures "$dir"; then
+			echo "$dir"
+			return
+		fi
+		[[ -z "$fallback" && -d "$dir" ]] && fallback=$dir
+	done
+	[[ -n "$fallback" ]] || fallback=$(wslpath -u "${info[1]}") || return
+	echo "$fallback"
+}
+
+windows_downloads() {
+	local out
+	out=$(windows "$(folder 'shell:Downloads')") && [[ -n "$out" ]] &&
+		wslpath -u "$out"
+}
+
+case "$1" in
+downloads) var=DOWNLOADS default="$HOME/Downloads" ;;
+pictures) var=PICTURES default="$HOME/Pictures" ;;
+*) die "usage: userdir downloads|pictures" ;;
+esac
+dir=${!var}
+
+# a variable set to anything but the default is deliberate and still wins
+if grep -qs WSL2 /proc/sys/kernel/osrelease &&
+	[[ -z "$dir" || "$dir" == "$default" ]]; then
+	dir=$("windows_$1") ||
+		die "cannot ask Windows for the $1 folder; is WSL interop enabled?"
+fi
+
+[[ -n "$dir" ]] || die "$var env variable not set"
+echo "$dir"

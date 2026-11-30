@@ -1,2 +1,17 @@
-#!/bin/sh
-echo "$(newest $PICTURES)"
+#!/usr/bin/env bash
+# Prints the image modified last in the pictures folder or one folder down,
+# where screenshots usually land. Never prints a directory.
+
+dir=$(userdir pictures) || exit
+shopt -s nullglob nocaseglob
+last=
+for f in "$dir"/*.{png,jpg,jpeg,gif,webp,bmp,heic,tif,tiff,svg} \
+	"$dir"/*/*.{png,jpg,jpeg,gif,webp,bmp,heic,tif,tiff,svg}; do
+	[[ -f "$f" ]] || continue
+	[[ -z "$last" || "$f" -nt "$last" ]] && last=$f
+done
+if [[ -z "$last" ]]; then
+	echo "lastpic: no pictures in $dir" >&2
+	exit 1
+fi
+echo "$last"

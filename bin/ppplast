@@ -1,2 +1,3 @@
 #!/usr/bin/env bash
-cat "$(lastdown)"
+file=$(lastdown) || exit
+cat "$file"

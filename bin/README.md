@@ -146,8 +146,8 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[labstream](labstream)| ffmpeg -f flv -listen 1 -i rtmp://localhost:8889/live/app -c copy -f flv -listen 1 rtmp://localhost:1935/live/app |
 |[landscape](landscape)| |
 |[lastbookmark](lastbookmark)| |
-|[lastdown](lastdown)| |
-|[lastpic](lastpic)| |
+|[lastdown](lastdown)|Print the latest download|
+|[lastpic](lastpic)|Print the latest picture, including screenshots|
 |[latest](latest)| |
 |[latest-gh-release](latest-gh-release)| |
 |[lh](lh)| |
@@ -173,14 +173,14 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[mode2yaml](mode2yaml)| echo mode: $mode |
 |[monthstable](monthstable)| |
 |[muted](muted)| |
-|[mvlast](mvlast)| |
-|[mvlastpic](mvlastpic)| |
+|[mvlast](mvlast)|Move the latest download here|
+|[mvlastpic](mvlastpic)|Move the latest picture here|
 |[mvmkv2isosec](mvmkv2isosec)| Note that the current timezone and daylight savings time are assumed |
 |[myip](myip)| Pulls down the external IP address used by this system or local area |
 |[mytrace](mytrace)| |
 |[namespace](namespace)| |
 |[netshoot](netshoot)| |
-|[newest](newest)| |
+|[newest](newest)|Print what changed last in a directory|
 |[newx](newx)| Create a new script next to this one, so it lands in the same directory |
 |[nopath](nopath)| |
 |[now](now)| |
@@ -291,6 +291,7 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[upre](upre)| Remove a prefix (default: #) |
 |[urlencode](urlencode)| yeah, i totally stole this from stack exchange, no shame |
 |[usageln](usageln)| |
+|[userdir](userdir)|Print the real downloads or pictures folder (on the Windows side under WSL2)|
 |[v](v)| |
 |[vic](vic)| Edit a command found in PATH (names the tmux window when inside tmux) |
 |[vidoffset](vidoffset)| local vids="$HOME/Videos/Recordings" |

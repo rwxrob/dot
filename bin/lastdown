@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
 
-if [ -z "$DOWNLOADS" ];then
-  echo "DOWNLOADS env variable not set"
-  exit 1
-fi
-
-newest "$DOWNLOADS"
+dir=$(userdir downloads) || exit
+newest "$dir"

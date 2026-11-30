@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+# usage: newest [DIR]
+# Prints whatever was modified last in DIR; fails if there is nothing.
 IFS=$'\n'
-f=($(ls -1 --color=never -trd ${1:-.}/*))
-echo "${f[-1]}"
+f=($(ls -1trd "${1:-.}"/* 2>/dev/null))
+for ((i = ${#f[@]} - 1; i >= 0; i--)); do
+	# Windows keeps this in its folders; nobody is ever looking for it
+	[[ "${f[i]##*/}" == desktop.ini ]] && continue
+	[[ -e "${f[i]}" || -L "${f[i]}" ]] || continue
+	echo "${f[i]}"
+	exit
+done
+echo "newest: nothing in ${1:-.}" >&2
+exit 1
