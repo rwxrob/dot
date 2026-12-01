@@ -14,7 +14,9 @@
 set -u
 
 opener=
-if [[ -x /usr/bin/open ]]; then
+# only on macOS: Linux has a /usr/bin/open too (run-mailcap), which cannot
+# open URLs
+if [[ "$OSTYPE" == darwin* && -x /usr/bin/open ]]; then
 	opener=/usr/bin/open
 elif type xdg-open &>/dev/null; then
 	opener=xdg-open
@@ -29,8 +31,28 @@ if [[ -z "$opener" ]]; then
 	exit 1
 fi
 
+# hands existing paths and URLs to the opener
+launch() {
+	[[ "$opener" == explorer.exe ]] || exec "$opener" "$@"
+	# under WSL without a Linux opener: explorer.exe takes one thing at a
+	# time, needs Windows paths, and can mangle URLs containing ? or &, so
+	# URLs go to the Windows URL handler instead
+	local arg status=0
+	for arg in "$@"; do
+		if [[ -e "$arg" ]]; then
+			# explorer.exe reports failure even when it works
+			explorer.exe "$(wslpath -w "$arg")" || true
+		elif type rundll32.exe &>/dev/null; then
+			rundll32.exe url.dll,FileProtocolHandler "$arg" || status=$?
+		else
+			explorer.exe "$arg" || true
+		fi
+	done
+	exit "$status"
+}
+
 # nothing given: the current directory
-((${#} == 0)) && exec "$opener" .
+((${#} == 0)) && launch .
 
 # options belong to the real opener
 [[ "$1" == -* ]] && exec "$opener" "$@"
@@ -49,7 +71,7 @@ all=1
 for arg in "$@"; do
 	[[ -e "$arg" || "$arg" =~ ^[A-Za-z][A-Za-z0-9+.-]*: ]] || all=0
 done
-((all)) && exec "$opener" "$@"
+((all)) && launch "$@"
 
 # anything else is a bare URL
 urls=()
@@ -60,4 +82,4 @@ for arg in "$@"; do
 		urls+=("https://$arg")
 	fi
 done
-exec "$opener" "${urls[@]}"
+launch "${urls[@]}"
