@@ -23,6 +23,36 @@ if [ -z "$profile" ]; then
 	exit 1
 fi
 
+# bashrc leaves the Windows folders out of PATH, because searching them is slow,
+# so link each Windows program worth having by name (see README.md)
+windows=$(wslpath -u 'C:\Windows')
+programs=$(wslpath -u 'C:\Program Files')
+local_app=$(wslpath -u "$profile")/AppData/Local
+mkdir -p "$HOME/.local/bin"
+
+# expose NAME TARGET; never replaces anything but a broken link
+expose() {
+	link="$HOME/.local/bin/$1"
+	if [ ! -e "$2" ]; then
+		echo "not linking $1: $2 not found"
+	elif [ ! -e "$link" ]; then
+		ln -sfn "$2" "$link"
+		echo "linked $link"
+	fi
+}
+
+expose explorer.exe "$windows/explorer.exe"
+expose clip.exe "$windows/System32/clip.exe"
+expose cmd.exe "$windows/System32/cmd.exe"
+expose rundll32.exe "$windows/System32/rundll32.exe"
+expose wsl.exe "$windows/System32/wsl.exe"
+expose powershell.exe "$windows/System32/WindowsPowerShell/v1.0/powershell.exe"
+expose winget.exe "$local_app/Microsoft/WindowsApps/winget.exe"
+expose wezterm.exe "$programs/WezTerm/wezterm.exe"
+code="$local_app/Programs/Microsoft VS Code/bin/code"
+[ -e "$code" ] || code="$programs/Microsoft VS Code/bin/code"
+expose code "$code"
+
 # a copy, because Windows reads this before any distribution is running
 dest="$(wslpath -u "$profile")/.wslconfig"
 if cmp -s "$src/wslconfig" "$dest"; then

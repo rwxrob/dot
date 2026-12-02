@@ -11,16 +11,26 @@ esac
 _have() { type "$1" &>/dev/null; }
 _source_if() { [[ -r "$1" ]] && source "$1"; }
 
+# ------------------------ windows under wsl2 ------------------------
+
+# Searching the Windows folders that WSL2 adds to PATH is so slow that they
+# are dropped, before anything looks for a command. The Windows programs worth
+# having by name are linked into ~/.local/bin by config/wsl/setup.
+_drop_windows_path() {
+	local d keep='' IFS=:
+	for d in $PATH; do
+		[[ "$d" == /mnt/[a-z]/* ]] || keep+=":$d"
+	done
+	PATH=${keep#:}
+}
+[[ -r /proc/sys/kernel/osrelease ]] &&
+	[[ $(</proc/sys/kernel/osrelease) == *WSL2* ]] && _drop_windows_path
+
 # ----------------------- environment variables ----------------------
 
 export LANG=en_US.UTF-8
 
 _have w3m && export HELP_BROWSER=w3m
-
-# under WSL with no Linux opener, gh and others need the Windows one for URLs
-# (not explorer.exe, which can report failure even when it works)
-[[ -z "$BROWSER" ]] && ! _have xdg-open && _have rundll32.exe &&
-	export BROWSER='rundll32.exe url.dll,FileProtocolHandler'
 
 export USER="${USER:-$(whoami)}"
 
@@ -132,8 +142,6 @@ pathprepend \
 
 pathappend \
 	/usr/local/opt/coreutils/libexec/gnubin \
-	'/mnt/c/Windows' \
-	'/mnt/c/Program Files (x86)/VMware/VMware Workstation' \
 	/mingw64/bin \
 	/usr/local/bin \
 	/usr/local/sbin \
@@ -144,6 +152,11 @@ pathappend \
 	/snap/bin \
 	/sbin \
 	/bin
+
+# under WSL with no Linux opener, gh and others need the Windows one for URLs
+# (not explorer.exe, which can report failure even when it works)
+[[ -z "$BROWSER" ]] && ! _have xdg-open && _have rundll32.exe &&
+	export BROWSER='rundll32.exe url.dll,FileProtocolHandler'
 
 # ------------------------ bash shell options ------------------------
 

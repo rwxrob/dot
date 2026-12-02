@@ -59,6 +59,7 @@
 
 - `config/wsl/setup` acts only on WSL2 (`WSL2` in `/proc/sys/kernel/osrelease`) and silently does nothing elsewhere, including WSL1; do not loosen this to a `microsoft` match
 - `config/wsl/wslconfig` is the source for `%USERPROFILE%\.wslconfig`; `config/wsl/setup` copies it (never a link; a differing file is backed up first), so keep any host settings worth keeping in the repo copy
+- `bashrc` drops the Windows folders from `PATH` under WSL2 for speed; never add them back. Add a Windows program with an `expose` line in `config/wsl/setup` (a link in `~/.local/bin`)
 - Setup never runs `wsl --shutdown`; it stops every running distribution, so leave that to the person at the keyboard
 
 ## WezTerm

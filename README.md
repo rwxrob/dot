@@ -21,6 +21,7 @@ These are not part of [`./setup`](setup): [`cowsay`](config/cowsay), [`fortunes`
 ## Where things live
 
 - [`bashrc`](config/bash/bashrc) finds this repo through `$DOTFILES` and puts [`$DOTFILES/bin`](bin) on your `PATH`. Nothing depends on a `~/Scripts` directory or a `$SCRIPTS` variable.
+- Under WSL2, `bashrc` drops the Windows folders from `PATH`, because searching them made shells and prompts slow. Windows commands are rarely needed here, so each one is added explicitly by [`config/wsl/setup`](config/wsl/setup). See [why](config/wsl/README.md#windows-commands-are-added-one-at-a-time).
 - Machine-specific values (`GITUSER`, `DOTFILES`, `TZ`) are written once by [`config/bash/setup`](config/bash/setup) to `~/.config/dot/env`, which is never committed. Git identity and signing keys are set by [`config/git/setup`](config/git/setup) into your untracked `~/.gitconfig`.
 - Author-specific bash settings live in [`config/bash/personal`](config/bash/personal). Fork the repo and edit that file to make it yours; [`bashrc`](config/bash/bashrc) stays generic.
 - Repositories are expected under lowercase `~/repos` (`~/repos/github.com/<user>/dot`), and `CDPATH` is never used anywhere.

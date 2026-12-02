@@ -2,6 +2,16 @@
 
 [`setup`](setup) copies [`wslconfig`](wslconfig) to `%USERPROFILE%\.wslconfig` on the Windows host. It does nothing unless the kernel release name includes `WSL2`. An existing file that differs is backed up next to it and then replaced, not merged, so add any settings you want to keep to [`wslconfig`](wslconfig) first.
 
+It also links a few Windows programs into `~/.local/bin`, as explained next.
+
+## Windows commands are added one at a time
+
+WSL normally appends every Windows `PATH` folder to the Linux one. [`bashrc`](../bash/bashrc) removes them under WSL2. They live on a Windows drive, where each search is slow, and `bashrc` also had moved `/usr/bin` and friends behind them. In tests, an interactive shell took about 217 ms to start with them and 14 ms without, and preparing the prompt fell from 54 ms to 3 ms.
+
+Windows commands are rarely needed from WSL here, so each one worth having is added explicitly: `setup` links `explorer.exe`, `rundll32.exe`, `clip.exe`, `powershell.exe`, `cmd.exe`, `wsl.exe`, `winget.exe`, `wezterm.exe` and `code` (VS Code) into `~/.local/bin`. Adding `.exe` to any other name is not enough to find it. For an occasional command, type its full path, such as `/mnt/c/Windows/System32/ipconfig.exe`. For a regular one, add an `expose` line to [`setup`](setup) and run it again.
+
+## Networking
+
 The one setting so far turns on mirrored networking, which needs Windows 11 22H2 or later. WSL then shares the Windows network, so `localhost` works in both directions. In the default mode (NAT), `localhost` inside WSL does not reach servers running on Windows.
 
 ## Why `wsl --shutdown`
