@@ -21,7 +21,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[bug](bug)| Create new GitHub bug issue with `gh` |
 |[buildadoc](buildadoc)| Build adoc stuff in `.` or `./docs/` |
 |[bullets](bullets)| Joins all fields of line with bullets |
-|[cal](cal)| Three month calendar with current date |
 |[changed](changed)| Print full path to all changed files in directory |
 |[checkurls](checkurls)| Check for broken URLs in web sites |
 |[close](close)| Close GitHub issue with `gh` |
