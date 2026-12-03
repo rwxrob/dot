@@ -1,3 +1,4 @@
 #!/usr/bin/env bash
-cd ~/Downloads || exit
+dir=$(userdir downloads) || exit
+cd "$dir" || exit
 yt-dlp --write-auto-sub --sub-lang en --skip-download "$1" -o "yt-transcription.%(ext)s"

@@ -287,5 +287,5 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[xmas](xmas)| Random, colorful ASCII Christmas animations |
 |[youtube-dl-audio](youtube-dl-audio)| Download audio as MP3 with `youtube-dl` |
 |[yqdiff](yqdiff)| This script reliably compares the differences between two YAML files |
-|[yt-transcribe](yt-transcribe)| Download English auto-subtitles for a video into `~/Downloads` |
+|[yt-transcribe](yt-transcribe)| Download English auto-subtitles for a video into the downloads folder |
 |[yyy](yyy)| Copy input to `/tmp/buf` and the clipboard (if `pbcopy` exists) while printing it |

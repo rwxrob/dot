@@ -55,7 +55,7 @@
 - `figl` (used by `banner`) needs the fonts in `$REPOS/github.com/rwxrob/fonts`; the `install-fishies` scripts clone it if missing, and `figl` asks before cloning it at a terminal; scripts that use those fonts run `figl </dev/null` first, before drawing anything
 - `pbcopy` and `pbpaste` are scripts in `bin/` (not aliases, so scripts can use them) for macOS, WSL2, Wayland and X11; on macOS they pass straight through to the system ones
 - Every script in `bin/` is executable and has exactly one row in `bin/README.md`
-- Scripts that need the Downloads or Pictures folder ask `userdir`, because under WSL2 they are on the Windows side (possibly in OneDrive) while `$DOWNLOADS` and `$PICTURES` hold the Linux defaults
+- Scripts that need the Downloads or Pictures folder ask `userdir`, because under WSL2 they are on the Windows side (possibly in OneDrive) while `$DOWNLOADS` and `$PICTURES` hold the Linux defaults (`config/wsl/setup` links `~/Downloads` to the Windows folder; never replace a real `~/Downloads`)
 - OneDrive pictures only count when OneDrive is installed (its program exists, not merely a leftover folder or setting); without it `userdir` takes a Pictures folder that actually has pictures
 - Lint and format Markdown with `rumdl` (config in `config/vim/rumdl.toml`)
 

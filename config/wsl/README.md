@@ -10,6 +10,10 @@ WSL normally appends every Windows `PATH` folder to the Linux one. [`bashrc`](..
 
 Windows commands are rarely needed from WSL here, so each one worth having is added explicitly: `setup` links `explorer.exe`, `rundll32.exe`, `clip.exe`, `powershell.exe`, `cmd.exe`, `wsl.exe`, `winget.exe`, `wezterm.exe` and `code` (VS Code) into `~/.local/bin`. Adding `.exe` to any other name is not enough to find it. For an occasional command, type its full path, such as `/mnt/c/Windows/System32/ipconfig.exe`. For a regular one, add an `expose` line to [`setup`](setup) and run it again.
 
+## Downloads
+
+Downloads arrive on the Windows side, so `setup` makes `~/Downloads` a link to the Windows folder. `cd "$DOWNLOADS"` then works, and looking the folder up once costs new shells nothing. A real `~/Downloads` is left alone. Run `setup` again if you move the Windows folder. Scripts still ask [`userdir`](../../bin/userdir).
+
 ## Networking
 
 The one setting so far turns on mirrored networking, which needs Windows 11 22H2 or later. WSL then shares the Windows network, so `localhost` works in both directions. In the default mode (NAT), `localhost` inside WSL does not reach servers running on Windows.

@@ -53,6 +53,25 @@ code="$local_app/Programs/Microsoft VS Code/bin/code"
 [ -e "$code" ] || code="$programs/Microsoft VS Code/bin/code"
 expose code "$code"
 
+# make ~/Downloads (and so $DOWNLOADS) the Windows folder, which is looked up
+# here once so that no new shell has to ask Windows; a real ~/Downloads is
+# never touched, and an existing link follows the folder if it has moved
+link="$HOME/Downloads"
+if [ -L "$link" ] || [ ! -e "$link" ]; then
+	# empty, so that userdir asks Windows rather than trusting the variable
+	if downloads=$(DOWNLOADS='' "$src/../../bin/userdir" downloads) &&
+		[ -d "$downloads" ]; then
+		if [ "$(readlink "$link")" != "$downloads" ]; then
+			ln -sfn "$downloads" "$link"
+			echo "linked $link to $downloads"
+		fi
+	else
+		echo "not linking $link: Windows Downloads folder not found"
+	fi
+else
+	echo "leaving $link alone: it is not a link"
+fi
+
 # a copy, because Windows reads this before any distribution is running
 dest="$(wslpath -u "$profile")/.wslconfig"
 if cmp -s "$src/wslconfig" "$dest"; then
