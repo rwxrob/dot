@@ -28,10 +28,11 @@ sub lookup_file {
 }
 
 sub downloads {
-    my $downloads = $ENV{DOWNLOADS} || '/tmp';
-    my $homedown  = $ENV{HOME} . "/Downloads";
-    $downloads = $homedown if -d $homedown;
-    return $downloads;
+    # DOWNLOADS may name a folder that does not exist, as on WSL
+    for my $dir ( "$ENV{HOME}/Downloads", $ENV{DOWNLOADS} ) {
+        return $dir if $dir and -d $dir;
+    }
+    return '/tmp';
 }
 
 my $file = lookup_file();
