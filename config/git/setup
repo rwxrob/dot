@@ -147,6 +147,10 @@ else
 			fi
 			;;
 		esac
+	elif command -v gh >/dev/null 2>&1 &&
+		confirm "Cannot check GitHub signing keys. Grant gh that permission and add this key?" y; then
+		gh auth refresh -h github.com -s admin:ssh_signing_key &&
+			gh ssh-key add "$key" --type signing --title "$(hostname -s) signing"
 	else
 		echo "signing: cannot check GitHub; to register: gh auth refresh -h github.com -s admin:ssh_signing_key && gh ssh-key add $key --type signing" >&2
 	fi
