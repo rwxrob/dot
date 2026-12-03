@@ -32,6 +32,12 @@
 - GitHub shortcuts are `gh` aliases in `config/gh/config.yml` (`gh new`, `gh ls`, `gh del`, `gh ai`, `gh mood`), not shell aliases; a shell function only where the directory must change. `gh del` must always ask for confirmation, and an alias must not reuse a built-in command name
 - Scripts and `gh` aliases that need the GitHub owner should ask `gh api user -q .login` or use `$GITUSER`, not `$USER`
 
+## Cryptography
+
+- Assume post-quantum algorithms are needed for everything: choose a post-quantum or hybrid option (such as `mlkem768x25519-sha256` or `ssh-mldsa44-ed25519`) wherever the tools and services in use support it, never generate RSA keys, and never turn a post-quantum default off
+- The preferred key exchange is the ML-KEM-768 + X25519 hybrid (`mlkem768x25519-sha256` in SSH, `X25519MLKEM768` in TLS)
+- Where there is no usable post-quantum option yet, use the best classical one (Ed25519) and say plainly that it is not quantum-safe
+
 ## Pruning
 
 - Prune conservatively: move retired scripts to `bin/deprecated/` (off `PATH`) instead of deleting them, and remove their rows from `bin/README.md`
