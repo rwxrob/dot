@@ -28,8 +28,13 @@ alias km="kimono"
 alias x=clip
 alias gp="git push"
 alias gptags="git push origin --tags"
-alias ghlist='gh repo list -L 5000'
-alias ghnew='gh repo new --private --clone' # ghnew NAME
+# ghnew NAME: gh new (see config/gh/config.yml), then cd into the clone; a
+# function, because nothing run by gh can change your directory
+ghnew() {
+	[[ -n "$1" && "$1" != -* ]] || { echo "usage: ghnew NAME [gh flags]" >&2; return 2; }
+	gh new "$@" || return
+	cd -- "${1##*/}" || return
+}
 alias oc='opencode -c'
 alias cusage='claude -p "/usage"'
 _have neo && alias neo="neo -D -c gold"

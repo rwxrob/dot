@@ -28,7 +28,8 @@
 - Commit signing is SSH-based and configured per machine by `config/git/setup` (finds `~/.ssh/id_*.pub`, writes `user.signingkey`, `gpg.format`, `commit.gpgsign` and an `allowed_signers` file); it merges into an existing `~/.gitconfig` and only fills in missing keys, so working signing and deliberate choices are never overwritten; never hardcode a key path in the repo or commit a private key. Anything that changes keys or GitHub (create key, add passphrase, register signing key) only happens after a yes at a terminal
 - If `gh` lacks `admin:ssh_signing_key`, `config/git/setup` offers to request it and register the key
 - There is no `SCRIPTS` variable: `bashrc` puts `$DOTFILES/bin` on `PATH`, and scripts that need their own directory (like `newx`) find it with `realpath "$0"`; never reintroduce `$SCRIPTS` or depend on `~/Scripts`
-- New repos start on `main` (`config/git/setup` sets `init.defaultBranch`), and `ghnew NAME` makes them private and clones them, without a README
+- New repos start on `main` (`config/git/setup` sets `init.defaultBranch`), and `gh new NAME` makes them private and clones them, without a README (`ghnew` in bash also changes into the clone)
+- GitHub shortcuts are `gh` aliases in `config/gh/config.yml` (`gh new`, `gh ls`, `gh del`, `gh ai`, `gh mood`), not shell aliases; a shell function only where the directory must change. `gh del` must always ask for confirmation, and an alias must not reuse a built-in command name
 - Scripts and `gh` aliases that need the GitHub owner should ask `gh api user -q .login` or use `$GITUSER`, not `$USER`
 
 ## Pruning

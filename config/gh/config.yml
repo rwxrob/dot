@@ -4,13 +4,18 @@ prompt: enabled
 pager: less
 aliases:
     co: pr checkout
-    del: |
-        !gh api -X DELETE "repos/$(gh api user -q .login)/$1"
+    # gh new NAME [flags]: a private repo, cloned here (ghnew in bash also cds)
+    new: repo create --private --clone
+    ls: repo list -L 5000
+    # asks you to type the name; never add --yes or go back to calling the API
+    del: repo delete
+    # Copilot with AGENTS.md as context (bin/ghc)
+    ai: '!ghc'
     priv: |
         !gh api -X PATCH "repos/$(gh api user -q .login)/$1" -f private="true" | jq .private
     pub: |
         !gh api -X PATCH "repos/$(gh api user -q .login)/$1" -f private="false" | jq .private
-    status: |
+    mood: |
         !gh api graphql -f emoji="${1%% *}" -f msg="${1#* }" -f query='mutation ($msg: String!, $emoji: String) {changeUserStatus(input:{message:$msg,emoji:$emoji}) {status { message, emoji }}}'
     repos: |
         !gh api --paginate graphql -f owner="$1" -f query='
