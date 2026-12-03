@@ -27,6 +27,7 @@
 - Git `user.name` and `user.email` are personal: `config/git/setup` asks for them (defaults: previous answer, then GitHub via `gh`) and writes them to the untracked `~/.gitconfig`; never commit an identity to the repo. `gh`'s `config.yml` has no identity settings
 - Commit signing is SSH-based and configured per machine by `config/git/setup` (finds `~/.ssh/id_*.pub`, writes `user.signingkey`, `gpg.format`, `commit.gpgsign` and an `allowed_signers` file); it merges into an existing `~/.gitconfig` and only fills in missing keys, so working signing and deliberate choices are never overwritten; never hardcode a key path in the repo or commit a private key. Anything that changes keys or GitHub (create key, add passphrase, register signing key) only happens after a yes at a terminal
 - There is no `SCRIPTS` variable: `bashrc` puts `$DOTFILES/bin` on `PATH`, and scripts that need their own directory (like `newx`) find it with `realpath "$0"`; never reintroduce `$SCRIPTS` or depend on `~/Scripts`
+- New repos start on `main` (`config/git/setup` sets `init.defaultBranch`), and `ghnew NAME` makes them private and clones them, without a README
 - Scripts and `gh` aliases that need the GitHub owner should ask `gh api user -q .login` or use `$GITUSER`, not `$USER`
 
 ## Pruning
