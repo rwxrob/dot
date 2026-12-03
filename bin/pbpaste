@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Prints the clipboard, as on macOS, also on WSL2 and desktop Linux. This
+# shadows /usr/bin/pbpaste on macOS, so it passes straight through there.
+
+[[ "$OSTYPE" == darwin* ]] && exec /usr/bin/pbpaste "$@"
+
+if grep -qs WSL2 /proc/sys/kernel/osrelease; then
+	powershell=$(command -v powershell.exe ||
+		echo "$(wslpath -u 'C:\Windows')/System32/WindowsPowerShell/v1.0/powershell.exe")
+	# as UTF-8 and without an added newline; Windows line ends become Unix ones
+	set -o pipefail
+	"$powershell" -NoProfile -NonInteractive -Command \
+		'[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false); [Console]::Out.Write((Get-Clipboard -Raw))' \
+		</dev/null | tr -d '\r'
+	exit
+fi
+
+if [[ -n "$WAYLAND_DISPLAY" ]] && type wl-paste &>/dev/null; then
+	exec wl-paste --no-newline
+fi
+if [[ -n "$DISPLAY" ]] && type xclip &>/dev/null; then
+	exec xclip -selection clipboard -o
+fi
+
+echo "pbpaste: needs wl-clipboard (Wayland) or xclip (X11) in a desktop session" >&2
+exit 1

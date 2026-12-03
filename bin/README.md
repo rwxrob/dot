@@ -185,6 +185,8 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[pae](pae)| Shortcut for `perl -aE` |
 |[path](path)| Print each `PATH` entry on its own line |
 |[pb](pb)| Print a Pastebin paste by its ID |
+|[pbcopy](pbcopy)| Copy standard input to the clipboard on macOS, WSL2 and desktop Linux |
+|[pbpaste](pbpaste)| Print the clipboard on macOS, WSL2 and desktop Linux |
 |[pdf](pdf)| List or open PDFs in `$PDFS` |
 |[pdgit](pdgit)| Print the directory at or above here that contains `.git` |
 |[pdhas](pdhas)| Search this and parent directories for a file and print its path |

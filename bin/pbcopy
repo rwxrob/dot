@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Copies standard input to the clipboard, as on macOS, also on WSL2 and
+# desktop Linux. This shadows /usr/bin/pbcopy on macOS, so it passes straight
+# through there.
+
+[[ "$OSTYPE" == darwin* ]] && exec /usr/bin/pbcopy "$@"
+
+if grep -qs WSL2 /proc/sys/kernel/osrelease; then
+	clip=$(command -v clip.exe || echo "$(wslpath -u 'C:\Windows')/System32/clip.exe")
+	# clip.exe needs UTF-16 or it mangles anything but ASCII
+	set -o pipefail
+	iconv -f utf-8 -t utf-16le | "$clip"
+	exit
+fi
+
+# the Linux tools stay running to serve the clipboard, so they must not hold on
+# to our output
+if [[ -n "$WAYLAND_DISPLAY" ]] && type wl-copy &>/dev/null; then
+	exec wl-copy >/dev/null
+fi
+if [[ -n "$DISPLAY" ]] && type xclip &>/dev/null; then
+	exec xclip -selection clipboard >/dev/null
+fi
+
+echo "pbcopy: needs wl-clipboard (Wayland) or xclip (X11) in a desktop session" >&2
+exit 1
