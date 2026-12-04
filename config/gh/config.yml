@@ -13,18 +13,25 @@ aliases:
     ai: '!ghc'
     squash: pr merge --squash --delete-branch
     # gh protect [OWNER/REPO]: squash-only merging and a ruleset requiring PRs
-    # on the default branch (current repo if none given); run after first push
+    # and signed commits on the default branch (current repo if none given);
+    # run after first push, and again to update an existing ruleset
     protect: |
         !set -e
         repo=${1:-$(gh repo view --json nameWithOwner -q .nameWithOwner)}
         gh repo edit "$repo" --enable-squash-merge --enable-merge-commit=false \
           --enable-rebase-merge=false --delete-branch-on-merge
-        gh api "repos/$repo/rulesets" --silent --input - <<'EOF'
+        id=$(gh api "repos/$repo/rulesets?includes_parents=false" \
+          --jq '.[] | select(.name == "protect-default") | .id')
+        method=POST
+        [ -z "$id" ] || method=PUT
+        gh api -X "$method" "repos/$repo/rulesets${id:+/$id}" \
+          --silent --input - <<'EOF'
         {"name": "protect-default", "target": "branch", "enforcement": "active",
          "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH"], "exclude": []}},
          "rules": [
            {"type": "deletion"},
            {"type": "non_fast_forward"},
+           {"type": "required_signatures"},
            {"type": "pull_request", "parameters": {
              "required_approving_review_count": 0,
              "dismiss_stale_reviews_on_push": false,
