@@ -8,7 +8,9 @@ src=$(cd -- "$(dirname -- "$0")" && { realpath . 2>/dev/null || pwd; })
 mkdir -p "$config_dir"
 ln -sf "$src/cli.json" "$config_dir/cli.json"
 ln -sf "$src/opencode.jsonc" "$config_dir/opencode.jsonc"
-ls -l "$config_dir/cli.json" "$config_dir/opencode.jsonc"
+# rules for every session on this machine
+ln -sf "$src/AGENTS.md" "$config_dir/AGENTS.md"
+ls -l "$config_dir/cli.json" "$config_dir/opencode.jsonc" "$config_dir/AGENTS.md"
 
 # local plugins, which OpenCode finds on its own (-n replaces an old link
 # instead of creating another one inside the directory it points to)
