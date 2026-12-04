@@ -12,8 +12,9 @@ aliases:
     # Copilot with AGENTS.md as context (bin/ghc)
     ai: '!ghc'
     squash: pr merge --squash --delete-branch
-    # gh protect [OWNER/REPO]: squash-only merging and a ruleset requiring PRs
-    # and signed commits on the default branch (current repo if none given);
+    # gh protect [OWNER/REPO]: squash-only merging and a ruleset requiring PRs,
+    # signed commits and linear history on the default branch (current repo if
+    # none given);
     # run after first push, and again to update an existing ruleset
     protect: |
         !set -e
@@ -32,6 +33,7 @@ aliases:
            {"type": "deletion"},
            {"type": "non_fast_forward"},
            {"type": "required_signatures"},
+           {"type": "required_linear_history"},
            {"type": "pull_request", "parameters": {
              "required_approving_review_count": 0,
              "dismiss_stale_reviews_on_push": false,

@@ -14,6 +14,6 @@ dot repo at `config/opencode/AGENTS.md` and is symlinked into place by
   (`gh pr merge --squash --delete-branch`), and only when asked to.
 - When creating a repo, run `gh protect OWNER/REPO` after the first push to
   enable squash-only merging and protect the default branch, including required
-  signed commits.
+  signed commits and linear history.
 - If an existing repo lacks these settings, say so. Do not change them without
   asking.
