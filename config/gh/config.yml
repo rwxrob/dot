@@ -11,6 +11,29 @@ aliases:
     del: repo delete
     # Copilot with AGENTS.md as context (bin/ghc)
     ai: '!ghc'
+    squash: pr merge --squash --delete-branch
+    # gh protect [OWNER/REPO]: squash-only merging and a ruleset requiring PRs
+    # on the default branch (current repo if none given); run after first push
+    protect: |
+        !set -e
+        repo=${1:-$(gh repo view --json nameWithOwner -q .nameWithOwner)}
+        gh repo edit "$repo" --enable-squash-merge --enable-merge-commit=false \
+          --enable-rebase-merge=false --delete-branch-on-merge
+        gh api "repos/$repo/rulesets" --silent --input - <<'EOF'
+        {"name": "protect-default", "target": "branch", "enforcement": "active",
+         "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH"], "exclude": []}},
+         "rules": [
+           {"type": "deletion"},
+           {"type": "non_fast_forward"},
+           {"type": "pull_request", "parameters": {
+             "required_approving_review_count": 0,
+             "dismiss_stale_reviews_on_push": false,
+             "require_code_owner_review": false,
+             "require_last_push_approval": false,
+             "required_review_thread_resolution": false,
+             "allowed_merge_methods": ["squash"]}}
+         ]}
+        EOF
     priv: |
         !gh api -X PATCH "repos/$(gh api user -q .login)/$1" -f private="true" | jq .private
     pub: |

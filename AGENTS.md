@@ -4,6 +4,10 @@
 
 - Automatically update this AGENTS.md file when new preferences, conventions, or context are established for this repo
 
+## OpenCode global rules
+
+- Rules for every OpenCode session live in `config/opencode/AGENTS.md`, symlinked to `~/.config/opencode/AGENTS.md` by `config/opencode/setup`; keep them generic to all repos, since this root file covers only this one
+
 ## OpenCode generic queries
 
 - `bin/ask` (and the `?` alias) always runs from `~/.local/share/ask` so there is one ongoing session
@@ -29,7 +33,7 @@
 - If `gh` lacks `admin:ssh_signing_key`, `config/git/setup` offers to request it and register the key
 - There is no `SCRIPTS` variable: `bashrc` puts `$DOTFILES/bin` on `PATH`, and scripts that need their own directory (like `newx`) find it with `realpath "$0"`; never reintroduce `$SCRIPTS` or depend on `~/Scripts`
 - New repos start on `main` (`config/git/setup` sets `init.defaultBranch`), and `gh new NAME` makes them private and clones them, without a README (`ghnew` in bash also changes into the clone)
-- GitHub shortcuts are `gh` aliases in `config/gh/config.yml` (`gh new`, `gh ls`, `gh del`, `gh ai`, `gh mood`), not shell aliases; a shell function only where the directory must change. `gh del` must always ask for confirmation, and an alias must not reuse a built-in command name
+- GitHub shortcuts are `gh` aliases in `config/gh/config.yml` (`gh new`, `gh ls`, `gh del`, `gh ai`, `gh mood`, `gh squash`, `gh protect`), not shell aliases; a shell function only where the directory must change. `gh del` must always ask for confirmation, and an alias must not reuse a built-in command name
 - Scripts and `gh` aliases that need the GitHub owner should ask `gh api user -q .login` or use `$GITUSER`, not `$USER`
 
 ## Cryptography
