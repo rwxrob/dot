@@ -11,6 +11,7 @@ case $(uname -s) in
 Darwin)
 	"$here/mac/install-most-stuff-with-brew"
 	"$here/mac/install-nvim"
+	"$here/mac/install-jira-cli"
 	;;
 Linux)
 	command -v apt-get >/dev/null ||
