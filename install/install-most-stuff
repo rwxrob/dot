@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+
+# Everything the config expects, on whatever this is: the system's package
+# manager first, then the tools it lacks or has too old, each from its own
+# installer. Safe to run again.
+
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+
+case $(uname -s) in
+Darwin)
+	"$here/mac/install-most-stuff-with-brew"
+	"$here/mac/install-nvim"
+	;;
+Linux)
+	command -v apt-get >/dev/null ||
+		{ echo "install-most-stuff: only apt systems (Ubuntu, Debian) are supported" >&2; exit 1; }
+	"$here/ubuntu/install-most-stuff-with-apt"
+	# rumdl is not in Ubuntu's apt repos
+	"$here/ubuntu/install-rumdl"
+	# Neovim and what its config needs (the apt version is too old)
+	"$here/ubuntu/install-nvim"
+	# bat, under the name the dotfiles expect (Ubuntu calls it batcat)
+	"$here/ubuntu/install-bat"
+	;;
+*)
+	echo "install-most-stuff: unsupported system: $(uname -s)" >&2
+	exit 1
+	;;
+esac

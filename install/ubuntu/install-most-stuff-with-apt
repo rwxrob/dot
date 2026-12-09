@@ -1,7 +1,7 @@
 #!/bin/sh
 
-# Only what apt provides; install-most-stuff runs this first and then the
-# installers for what apt lacks or has too old.
+# Only what apt provides; install/install-most-stuff runs this first and then
+# the installers for what apt lacks or has too old.
 
 sudo apt-get update
 sudo apt-get -y install nmap jq yq pcregrep lynx make uidmap ruby python-is-python3 libcurses-perl build-essential libncurses-dev autoconf entr pip curl bash-completion skopeo buildah postgresql-client-common apt-transport-https ca-certificates curl shellcheck shfmt tree fio tmux locales wl-clipboard xclip

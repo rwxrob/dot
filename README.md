@@ -59,7 +59,7 @@ In true Unix fashion, many of the scripts in [`bin/`](bin) depend on one another
 
 ## Installing tools
 
-On macOS, [`install/mac/install-most-stuff-with-brew`](install/mac/install-most-stuff-with-brew) installs most of what the config expects with Homebrew. On Ubuntu, [`install/ubuntu/install-most-stuff`](install/ubuntu/install-most-stuff) does the same: it runs [`install-most-stuff-with-apt`](install/ubuntu/install-most-stuff-with-apt) for what apt provides, then the installers for `rumdl`, Neovim and `bat`, and the other [`install-*`](install/ubuntu) scripts there install a single tool from its latest official release, usually by way of `gh release download` or `go install`.
+[`install/install-most-stuff`](install/install-most-stuff) installs most of what the config expects, choosing the route for the system: on macOS it runs [`install/mac/install-most-stuff-with-brew`](install/mac/install-most-stuff-with-brew) and then the Neovim installer; on Ubuntu it runs [`install/ubuntu/install-most-stuff-with-apt`](install/ubuntu/install-most-stuff-with-apt) for what apt provides, then the installers for `rumdl`, Neovim and `bat`. The other [`install-*`](install/ubuntu) scripts there install a single tool from its latest official release, usually by way of `gh release download` or `go install`.
 
 ## Scripts over functions and aliases
 
