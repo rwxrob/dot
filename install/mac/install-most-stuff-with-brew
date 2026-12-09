@@ -1,8 +1,12 @@
 #!/bin/sh
+set -e
 
-exec brew install coreutils binutils diffutils ed findutils gawk gnu-indent gnu-sed gnu-tar gnu-which gnutls grep gzip screen tmux watch wdiff curl wget bash m4 make file-formula git less openssh python rsync unzip vim jq lynx golang gpg kubectl gh pandoc nmap utm shellcheck shfmt rumdl helm entr mods bash-completion@2 minikube yt-dlp lolcat figlet yq qemu skopeo buildah bat tree neovim font-ubuntu-mono-nerd-font tree-sitter-cli lua-language-server bash-language-server luacheck opencode
+brew install coreutils binutils diffutils ed findutils gawk gnu-indent gnu-sed gnu-tar gnu-which gnutls grep gzip screen tmux watch wdiff curl wget bash m4 make file-formula git less openssh python rsync unzip vim jq lynx golang gpg kubectl gh pandoc nmap utm shellcheck shfmt rumdl helm entr mods bash-completion@2 minikube yt-dlp lolcat figlet yq qemu skopeo buildah bat tree neovim font-ubuntu-mono-nerd-font tree-sitter-cli lua-language-server bash-language-server luacheck opencode
+
+# Homebrew lives under /opt/homebrew on Apple Silicon and /usr/local on Intel
+bash="$(brew --prefix)/bin/bash"
 
 echo "Now don't forget:"
-echo "  Add /usr/local/bin/bash to /etc/shells"
-echo "  Run chsh -s /usr/local/bin/bash"
+echo "  Add $bash to /etc/shells"
+echo "  Run chsh -s $bash"
 echo "  Use #!/usr/bin/env bash as shebang line"
