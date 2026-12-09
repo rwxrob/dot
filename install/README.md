@@ -18,4 +18,6 @@ The only things that ask you anything are the `sudo` password, **once, at the ve
 | [`ubuntu/install-terminal-fun`](ubuntu/install-terminal-fun) | `cowsay`, `fortune`, the fishies aquarium and `neo` |
 | [`ubuntu/install-media`](ubuntu/install-media) | `mpv` and `ffmpeg` |
 
+On macOS, run [`mac/install-jira-cli`](mac/install-jira-cli) for `jira` (Homebrew); the other groups are Ubuntu only so far.
+
 Not part of `install-all`, because they are rare or one-off: Chrome, Discord, Docker, Firebase, ngrok, mkdocs, twurl, avahi, conftest, goreleaser, kompose and hyperfine. Run their `ubuntu/install-*` scripts yourself if you want them. The `ubuntu/homelab` folder is separate, and older.

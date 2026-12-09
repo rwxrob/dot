@@ -26,7 +26,7 @@ aarch64 | arm64) arch=arm64 ;;
 esac
 case $(uname -s) in
 Linux) os=linux ;;
-*) die "unsupported system: $(uname -s) (on macOS: brew install ankitpokhrel/jira-cli/jira-cli)" ;;
+*) die "unsupported system: $(uname -s) (on macOS use install/mac/install-jira-cli)" ;;
 esac
 
 api=https://api.github.com/repos/ankitpokhrel/jira-cli/releases/latest

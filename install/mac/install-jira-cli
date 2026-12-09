@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+# Installs jira-cli (https://github.com/ankitpokhrel/jira-cli), a Jira client
+# for the terminal, as `jira` with Homebrew. Safe to run again to upgrade.
+#
+# Then run `jira init` once. Atlassian Cloud needs an API token from
+# https://id.atlassian.com/manage-profile/security/api-tokens, given to jira
+# as JIRA_API_TOKEN; keep it out of this repo.
+
+command -v brew >/dev/null || {
+	echo "install-jira-cli: Homebrew is required (https://brew.sh)" >&2
+	exit 1
+}
+
+brew install ankitpokhrel/jira-cli/jira-cli
+jira version
