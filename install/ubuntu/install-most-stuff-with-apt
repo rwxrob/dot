@@ -1,5 +1,8 @@
 #!/bin/sh
 
+# Only what apt provides; install-most-stuff runs this first and then the
+# installers for what apt lacks or has too old.
+
 sudo apt-get update
 sudo apt-get -y install nmap jq yq pcregrep lynx make uidmap ruby python-is-python3 libcurses-perl build-essential libncurses-dev autoconf entr pip curl bash-completion skopeo buildah postgresql-client-common apt-transport-https ca-certificates curl shellcheck shfmt tree fio tmux locales wl-clipboard xclip
 
@@ -7,12 +10,3 @@ sudo apt-get -y install nmap jq yq pcregrep lynx make uidmap ruby python-is-pyth
 sudo locale-gen en_US.UTF-8
 
 # yq is missing because the apt version is the shitty python version
-
-# rumdl is not in Ubuntu's apt repos; this fetches the community .deb
-"$(dirname -- "$0")/install-rumdl"
-
-# Neovim and what its config needs (the apt version is too old)
-"$(dirname -- "$0")/install-nvim"
-
-# bat, under the name the dotfiles expect
-"$(dirname -- "$0")/install-bat"

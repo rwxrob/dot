@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+
+# Everything the config expects on Ubuntu: what apt provides, then the tools
+# apt lacks or has too old, each from its own installer. Safe to run again.
+
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+
+"$here/install-most-stuff-with-apt"
+
+# rumdl is not in Ubuntu's apt repos
+"$here/install-rumdl"
+
+# Neovim and what its config needs (the apt version is too old)
+"$here/install-nvim"
+
+# bat, under the name the dotfiles expect (Ubuntu calls it batcat)
+"$here/install-bat"
