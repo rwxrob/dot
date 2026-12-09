@@ -73,6 +73,11 @@ export XDG_CONFIG_HOME="$HOME/.config"
 
 # ------------------------------- pager ------------------------------
 
+# newer groff colors man pages itself, which bypasses the LESS_TERMCAP colors
+# below, and leaves stray codes for col to mangle on the way to bat, unless told
+# to use the old bold and underline form
+export GROFF_NO_SGR=1
+
 if _have bat; then
 	export BAT_THEME=gruvbox-dark
 	export MANPAGER="sh -c 'col -bx | bat -l man -p'"

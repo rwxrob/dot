@@ -13,3 +13,6 @@ sudo locale-gen en_US.UTF-8
 
 # Neovim and what its config needs (the apt version is too old)
 "$(dirname -- "$0")/install-nvim"
+
+# bat, under the name the dotfiles expect
+"$(dirname -- "$0")/install-bat"

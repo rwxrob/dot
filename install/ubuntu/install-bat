@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+# bat colors ask answers and man pages. Ubuntu calls the command batcat, so
+# link it to the name that bashrc and the scripts look for.
+
+sudo apt-get -y install bat
+
+mkdir -p "$HOME/.local/bin"
+[ -e "$HOME/.local/bin/bat" ] || ln -sfn /usr/bin/batcat "$HOME/.local/bin/bat"
+bat --version 2>/dev/null || "$HOME/.local/bin/bat" --version
