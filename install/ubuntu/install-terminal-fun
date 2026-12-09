@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+# What the banners and screen savers need: cowsay and fortune for watchcow,
+# the fishies aquarium, and neo (which builds from source).
+
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+
+sudo apt-get -y install cowsay fortune-mod
+"$here/install-fishies"
+"$here/install-neo"

@@ -1,0 +1,37 @@
+#!/bin/sh
+set -e
+
+# kubectl from the official Kubernetes release, as kubectl in ~/.local/bin,
+# after checking its checksum. Safe to run again to upgrade.
+
+die() {
+	echo "install-kubectl: $*" >&2
+	exit 1
+}
+
+for c in curl sha256sum; do
+	command -v "$c" >/dev/null || die "$c is required"
+done
+
+case $(uname -m) in
+x86_64) arch=amd64 ;;
+aarch64 | arm64) arch=arm64 ;;
+*) die "unsupported architecture: $(uname -m)" ;;
+esac
+[ "$(uname -s)" = Linux ] || die "unsupported system: $(uname -s) (on macOS: brew install kubectl)"
+
+ver=$(curl -fsSL https://dl.k8s.io/release/stable.txt) || die "cannot find the latest release"
+base="https://dl.k8s.io/release/$ver/bin/linux/$arch"
+
+dir=$(mktemp -d)
+trap 'rm -rf "$dir"' EXIT
+cd "$dir"
+
+curl -fsSLO "$base/kubectl" || die "download failed: $base/kubectl"
+curl -fsSL "$base/kubectl.sha256" -o sum || die "cannot download the checksum"
+echo "$(cat sum)  kubectl" | sha256sum -c >/dev/null || die "checksum does not match"
+
+dest=${KUBECTL_DEST:-$HOME/.local/bin}
+mkdir -p "$dest"
+install -m 755 kubectl "$dest/kubectl"
+"$dest/kubectl" version --client

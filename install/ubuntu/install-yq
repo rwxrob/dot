@@ -1,18 +1,51 @@
 #!/bin/sh
+set -e
 
-url="https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64"
-dir=$(mktemp -d)
+# The real yq (https://github.com/mikefarah/yq), as yq in ~/.local/bin, after
+# checking the release checksum. Ubuntu's apt "yq" is a different program (a
+# wrapper around jq), so this does not come from apt. Safe to run again to
+# upgrade.
 
-cleanup () {
-  rm -rf "$dir"
+die() {
+	echo "install-yq: $*" >&2
+	exit 1
 }
-trap cleanup EXIT
 
-curl -L "$url"  -o "$dir/yq"
-chmod +x "$dir/yq"
+for c in curl jq sha256sum awk; do
+	command -v "$c" >/dev/null || die "$c is required"
+done
 
-# mkdir -p is not POSIX compliant
-[ ! -d ~/.local ] && mkdir ~/.local
-[ ! -d ~/.local/bin ] && mkdir ~/.local/bin
+case $(uname -m) in
+x86_64) arch=amd64 ;;
+aarch64 | arm64) arch=arm64 ;;
+*) die "unsupported architecture: $(uname -m)" ;;
+esac
+[ "$(uname -s)" = Linux ] || die "unsupported system: $(uname -s) (on macOS: brew install yq)"
 
-cp "$dir/yq" ~/.local/bin
+base=https://github.com/mikefarah/yq/releases/latest/download
+file="yq_linux_$arch"
+
+dir=$(mktemp -d)
+trap 'rm -rf "$dir"' EXIT
+cd "$dir"
+
+curl -fsSLo yq "$base/$file" || die "download failed: $base/$file"
+curl -fsSLO "$base/checksums" || die "cannot download the checksums"
+curl -fsSLO "$base/checksums_hashes_order" || die "cannot download the checksum order"
+
+# the checksums file has one column per hash type, listed in the order file
+col=$(grep -n -x 'SHA-256' checksums_hashes_order | cut -d: -f1)
+[ -n "$col" ] || die "no SHA-256 column listed"
+want=$(awk -v f="$file" -v c="$((col + 1))" '$1 == f { print $c }' checksums)
+[ -n "$want" ] || die "no checksum listed for $file"
+echo "$want  yq" | sha256sum -c >/dev/null || die "checksum does not match for $file"
+
+dest=${YQ_DEST:-$HOME/.local/bin}
+mkdir -p "$dest"
+install -m 755 yq "$dest/yq"
+"$dest/yq" --version
+
+# apt's yq, if present, would hide this one on some PATHs
+if command -v dpkg >/dev/null && dpkg -s yq >/dev/null 2>&1; then
+	echo "install-yq: warning: apt's yq is installed; remove it with: sudo apt remove yq" >&2
+fi

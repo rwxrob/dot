@@ -1,16 +1,31 @@
 #!/bin/sh
+set -e
 
-sudo apt install autoconf build-essential ncurses-base libncurses-dev
+# neo (https://github.com/st3w/neo), built from its latest release source and
+# installed with make install. Needs sudo for the build packages and the install.
 
-[ -z "$(command -v gh)" ] && echo "gh required" && exit
-latest=$( 
-	curl -sSL "https://api.github.com/repos/st3w/neo/releases/latest" \
-		| jq -r .tag_name
-	)
-gh release download --repo st3w/neo "$latest"
+die() {
+	echo "install-neo: $*" >&2
+	exit 1
+}
 
-tar xzf neo*.tar.gz
-cd neo-* || exit
+for c in curl jq tar; do
+	command -v "$c" >/dev/null || die "$c is required"
+done
+
+sudo apt-get -y install autoconf build-essential ncurses-base libncurses-dev
+
+tag=$(curl -fsSL https://api.github.com/repos/st3w/neo/releases/latest | jq -r .tag_name)
+[ -n "$tag" ] && [ "$tag" != null ] || die "cannot find the latest release"
+
+dir=$(mktemp -d)
+trap 'rm -rf "$dir"' EXIT
+cd "$dir"
+
+file="neo-${tag#v}.tar.gz"
+curl -fsSLO "https://github.com/st3w/neo/releases/download/$tag/$file" || die "download failed: $file"
+tar xzf "$file"
+cd neo-*/
 ./configure
 make
 sudo make install

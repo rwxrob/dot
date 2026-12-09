@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+# Kubernetes tools. podman, buildah and skopeo come with install-core.
+
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+
+"$here/install-kubectl"
+"$here/install-helm"
+"$here/install-k9s"
