@@ -1,12 +1,13 @@
 #!/bin/sh
 
-# Only what apt provides; install/install-most-stuff runs this first and then
-# the installers for what apt lacks or has too old.
+# Only what apt provides; install/install-core runs this first and then the
+# installers for what apt lacks or has too old.
 
 sudo apt-get update
-sudo apt-get -y install nmap jq yq pcregrep lynx make uidmap ruby python-is-python3 libcurses-perl build-essential libncurses-dev autoconf entr pip curl bash-completion skopeo buildah postgresql-client-common apt-transport-https ca-certificates curl shellcheck shfmt tree fio tmux locales wl-clipboard xclip
+sudo apt-get -y install nmap jq pcregrep lynx make uidmap ruby python-is-python3 libcurses-perl build-essential libncurses-dev autoconf entr pip curl bash-completion skopeo buildah postgresql-client-common apt-transport-https ca-certificates curl shellcheck shfmt tree fio tmux locales wl-clipboard xclip podman w3m
 
 # bashrc sets LANG=en_US.UTF-8, which a new Ubuntu (as under WSL) may lack
 sudo locale-gen en_US.UTF-8
 
-# yq is missing because the apt version is the shitty python version
+# yq is not here on purpose: apt's is a different program, so install-yq
+# installs the real one

@@ -27,7 +27,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[cmdhtitles](cmdhtitles)| Filter to add htitles to Bonzai `*Cmds` |
 |[colortest](colortest)| Print gradian RGB color test strip |
 |[comment](comment)| Same as `gh issue comment "$@"` |
-|[commentthis](commentthis)| Filter to add comment to any function using AI |
 |[countincol](countincol)| Print lines, then the sum of their second column |
 |[countmin](countmin)| Print lines, then the total of their `(Nm)` minutes |
 |[countmin.tdy](countmin.tdy)| Leftover `perltidy` copy of `countmin` that does no counting |
@@ -90,7 +89,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[gotestoutput](gotestoutput)| Turn test output on input into indented Go comments |
 |[gotests](gotests)| Extracts the names of the functions in the target file or from STDIN |
 |[gott](gott)| Watch Go tests: rerun them on every change and name the TMUX window |
-|[gpt](gpt)| Submit ChatGPT API query through `mods` |
 |[grep-repo-names](grep-repo-names)| Search the names of your GitHub repos |
 |[grepall](grepall)| Search all files below here, ignoring case and skipping `.git` |
 |[haschanged](haschanged)| Exit with the number of files that `changed` reports |
@@ -110,7 +108,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[humm](humm)| Print Homer Simpson ASCII art with "Hummm" |
 |[indent](indent)| Indent input lines by N spaces |
 |[inow](inow)| Print the current time in Markdown italics |
-|[install-go](install-go)| Install the latest Go into `~/.local` on macOS and Linux |
 |[ips](ips)| List network interfaces, or print the IPv4 address of one |
 |[isosec](isosec)| Print the UTC time as `YYYYMMDDHHMMSS` |
 |[isosec2plain](isosec2plain)| Convert an `isosec` stamp to a readable date and time |
@@ -127,7 +124,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[keyon](keyon)| Start the on-screen key display (KeyCastr or `screenkey`) |
 |[kgetall](kgetall)| Save `kubectl get all` for each namespace to a `.yaml` file |
 |[kgp](kgp)| List Kubernetes pods |
-|[kn](kn)| Run `keg` on the `zet` repo |
 |[krap](krap)| Run `./krap` from the current directory |
 |[kubectl-betalogin](kubectl-betalogin)| Placeholder `kubectl` plugin that only prints what it would do |
 |[kubectl-login](kubectl-login)| Placeholder `kubectl` plugin that only prints what it would do |

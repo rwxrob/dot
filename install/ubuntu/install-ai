@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+# OpenCode, and Claude Agent, which lets it use a Claude plan. The second step
+# signs in through a browser, so run this from a terminal.
+
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+
+"$here/install-opencode"
+"$here/install-claude-agent"

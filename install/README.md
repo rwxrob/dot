@@ -2,3 +2,18 @@
 
 Here are some installer scripts I've collected and use to build my
 workspace images, vms, and such. I often use this as a cheaters way to get common scripts onto Kubernetes nodes and such (in addition to Kubespray, etc.)
+
+## Where to start
+
+Run [`install-core`](install-core) for the base environment, or [`install-all`](install-all) for that plus every group below (Ubuntu only so far). Each step stops the run if it fails, and everything is safe to run again.
+
+| Script | What it installs |
+| --- | --- |
+| [`install-core`](install-core) | apt packages (including `podman`, `buildah`, `skopeo`), then `yq`, `rumdl`, the latest Go, Neovim and what its config needs, and `bat` |
+| [`ubuntu/install-ai`](ubuntu/install-ai) | OpenCode and Claude Agent (signs in through a browser) |
+| [`ubuntu/install-tools`](ubuntu/install-tools) | `gh`, `jira`, `pandoc` and `pomo` |
+| [`ubuntu/install-containers`](ubuntu/install-containers) | `kubectl`, `helm` and `k9s` |
+| [`ubuntu/install-terminal-fun`](ubuntu/install-terminal-fun) | `cowsay`, `fortune`, the fishies aquarium and `neo` |
+| [`ubuntu/install-media`](ubuntu/install-media) | `mpv` and `ffmpeg` |
+
+Not part of `install-all`, because they are rare or one-off: Chrome, Discord, Docker, Firebase, ngrok, mkdocs, twurl, avahi, conftest, goreleaser, kompose and hyperfine. Run their `ubuntu/install-*` scripts yourself if you want them. The `ubuntu/homelab` folder is separate, and older.

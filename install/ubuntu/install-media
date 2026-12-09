@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+
+# Video and audio tools the clip and recording scripts call.
+
+sudo apt-get -y install mpv ffmpeg

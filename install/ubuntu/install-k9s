@@ -1,13 +1,41 @@
 #!/bin/sh
+set -e
 
-version=0.27.4
-file=/tmp/k9s.tar.gz
-url="https://github.com/derailed/k9s/releases/download/v${version}/k9s_Linux_amd64.tar.gz"
+# The latest k9s (https://github.com/derailed/k9s), as k9s in ~/.local/bin,
+# after checking the release checksum. Safe to run again to upgrade.
 
-cleanup () {
-  rm -rf "$file"
+die() {
+	echo "install-k9s: $*" >&2
+	exit 1
 }
-trap cleanup EXIT
 
-mkdir -p ~/.local/bin
-curl -Lo "$file" "$url" && tar xzf "$file" -C ~/.local/bin k9s
+for c in curl jq tar sha256sum; do
+	command -v "$c" >/dev/null || die "$c is required"
+done
+
+case $(uname -m) in
+x86_64) arch=amd64 ;;
+aarch64 | arm64) arch=arm64 ;;
+*) die "unsupported architecture: $(uname -m)" ;;
+esac
+[ "$(uname -s)" = Linux ] || die "unsupported system: $(uname -s) (on macOS: brew install k9s)"
+
+tag=$(curl -fsSL https://api.github.com/repos/derailed/k9s/releases/latest | jq -r .tag_name)
+[ -n "$tag" ] && [ "$tag" != null ] || die "cannot find the latest release"
+file="k9s_Linux_$arch.tar.gz"
+base="https://github.com/derailed/k9s/releases/download/$tag"
+
+dir=$(mktemp -d)
+trap 'rm -rf "$dir"' EXIT
+cd "$dir"
+
+curl -fsSLO "$base/$file" || die "download failed: $base/$file"
+curl -fsSLO "$base/checksums.sha256" || die "cannot download the checksums"
+grep " $file\$" checksums.sha256 >want || die "no checksum listed for $file"
+sha256sum -c want >/dev/null || die "checksum does not match for $file"
+
+tar -xzf "$file" k9s
+dest=${K9S_DEST:-$HOME/.local/bin}
+mkdir -p "$dest"
+install -m 755 k9s "$dest/k9s"
+"$dest/k9s" version -s

@@ -1,0 +1,36 @@
+#!/bin/sh
+set -e
+
+# The base environment the config expects, on whatever this is: the system's
+# package manager first, then the tools it lacks or has too old, each from
+# its own installer. Safe to run again. install-all adds the optional groups.
+
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+
+case $(uname -s) in
+Darwin)
+	"$here/mac/install-most-stuff-with-brew"
+	"$here/mac/install-nvim"
+	;;
+Linux)
+	command -v apt-get >/dev/null ||
+		{ echo "install-core: only apt systems (Ubuntu, Debian) are supported" >&2; exit 1; }
+	"$here/ubuntu/install-most-stuff-with-apt"
+	# the real yq (apt's is a different program)
+	"$here/ubuntu/install-yq"
+	# rumdl is not in Ubuntu's apt repos
+	"$here/ubuntu/install-rumdl"
+	# the latest Go; the steps below then use it rather than apt's
+	"$here/install-go"
+	PATH="$HOME/.local/go/bin:$PATH"
+	export PATH
+	# Neovim and what its config needs (the apt version is too old)
+	"$here/ubuntu/install-nvim"
+	# bat, under the name the dotfiles expect (Ubuntu calls it batcat)
+	"$here/ubuntu/install-bat"
+	;;
+*)
+	echo "install-core: unsupported system: $(uname -s)" >&2
+	exit 1
+	;;
+esac

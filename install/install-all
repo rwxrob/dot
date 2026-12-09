@@ -1,0 +1,21 @@
+#!/bin/sh
+set -e
+
+# install-core and then every optional group. Rare one-off tools (Chrome,
+# Discord, Docker, ngrok and so on) are not included; see README.md.
+
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+
+"$here/install-core"
+
+if [ "$(uname -s)" != Linux ]; then
+	echo "install-all: the optional groups are only written for Ubuntu so far" >&2
+	exit 0
+fi
+
+PATH="$HOME/.local/bin:$HOME/.local/go/bin:$PATH"
+export PATH
+for group in ai tools containers terminal-fun media; do
+	echo "== install-$group"
+	"$here/ubuntu/install-$group"
+done
