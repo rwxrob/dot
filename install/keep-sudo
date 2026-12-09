@@ -1,0 +1,19 @@
+#!/bin/sh
+# Source this (". keep-sudo") at the top of a long install: it asks for the sudo
+# password once, up front, and keeps it fresh until the script that sourced it
+# exits, so nothing stops to ask again halfway. Does nothing when already root,
+# when an outer script has already done it, or when sudo needs no password.
+
+if [ -z "${KEEP_SUDO:-}" ] && [ "$(id -u)" != 0 ]; then
+	sudo -v || {
+		echo "this install needs sudo; run it from a terminal, or set up passwordless sudo" >&2
+		exit 1
+	}
+	KEEP_SUDO=1
+	export KEEP_SUDO
+	# ends on its own once the installing script's process is gone
+	(while kill -0 "$$" 2>/dev/null; do
+		sudo -n true 2>/dev/null
+		sleep 50
+	done) &
+fi

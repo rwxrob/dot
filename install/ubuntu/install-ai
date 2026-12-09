@@ -7,4 +7,5 @@ set -e
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 
 "$here/install-opencode"
-"$here/install-claude-agent"
+# install-all sets this and signs in once everything else is done
+[ -n "${INSTALL_SKIP_LOGIN:-}" ] || "$here/install-claude-agent"

@@ -6,6 +6,12 @@ set -e
 
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 
+if [ "$(uname -s)" = Linux ]; then
+	# ask for the sudo password once, now, before anything else runs
+	# shellcheck source=install/keep-sudo
+	. "$here/keep-sudo"
+fi
+
 "$here/install-core"
 
 if [ "$(uname -s)" != Linux ]; then
@@ -15,7 +21,17 @@ fi
 
 PATH="$HOME/.local/bin:$HOME/.local/go/bin:$PATH"
 export PATH
+# the Claude sign-in needs you at the keyboard, so it waits until the end
+INSTALL_SKIP_LOGIN=1
+export INSTALL_SKIP_LOGIN
 for group in ai tools containers terminal-fun media; do
 	echo "== install-$group"
 	"$here/ubuntu/install-$group"
 done
+
+if [ -t 0 ] && [ -t 1 ]; then
+	echo "== Claude Agent sign-in"
+	"$here/ubuntu/install-claude-agent"
+else
+	echo "Not run (needs a terminal): $here/ubuntu/install-claude-agent"
+fi

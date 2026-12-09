@@ -15,6 +15,9 @@ Darwin)
 Linux)
 	command -v apt-get >/dev/null ||
 		{ echo "install-core: only apt systems (Ubuntu, Debian) are supported" >&2; exit 1; }
+	# ask for the sudo password once, now
+	# shellcheck source=install/keep-sudo
+	. "$here/keep-sudo"
 	"$here/ubuntu/install-most-stuff-with-apt"
 	# the real yq (apt's is a different program)
 	"$here/ubuntu/install-yq"

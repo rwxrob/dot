@@ -2,8 +2,7 @@
 set -e
 
 # What the banners and screen savers need: cowsay and fortune for watchcow,
-# the fishies aquarium, and neo (which builds from source and fetches its
-# release with gh, so run install-tools first).
+# the fishies aquarium, and neo (which builds from source).
 
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 

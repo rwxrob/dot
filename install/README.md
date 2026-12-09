@@ -7,6 +7,8 @@ workspace images, vms, and such. I often use this as a cheaters way to get commo
 
 Run [`install-core`](install-core) for the base environment, or [`install-all`](install-all) for that plus every group below (Ubuntu only so far). Each step stops the run if it fails, and everything is safe to run again.
 
+The only things that ask you anything are the `sudo` password, **once, at the very start** (it is kept fresh, so a long run never asks again), and the Claude Agent sign-in, which `install-all` saves for last and skips with a note when there is no terminal. Everything else runs unattended. With passwordless `sudo` or a root shell, nothing is asked at all.
+
 | Script | What it installs |
 | --- | --- |
 | [`install-core`](install-core) | apt packages (including `podman`, `buildah`, `skopeo`), then `yq`, `rumdl`, the latest Go, Neovim and what its config needs, and `bat` |
