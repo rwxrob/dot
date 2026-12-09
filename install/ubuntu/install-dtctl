@@ -1,0 +1,51 @@
+#!/bin/sh
+set -e
+
+# Installs the latest dtctl (https://github.com/Dynatrace/dtctl), the Dynatrace
+# command line client, as `dtctl` in ~/.local/bin. No root needed, and the
+# download is checked against the project's published checksums. Safe to run
+# again to upgrade.
+#
+# Then run `dtctl auth login` (it signs in through a browser) and check the
+# result with `dtctl doctor`. Keep any tokens out of this repo.
+
+die() {
+	echo "install-dtctl: $*" >&2
+	exit 1
+}
+
+for c in curl jq tar sha256sum; do
+	command -v "$c" >/dev/null || die "$c is required"
+done
+
+case $(uname -m) in
+x86_64) arch=amd64 ;;
+aarch64 | arm64) arch=arm64 ;;
+*) die "unsupported architecture: $(uname -m)" ;;
+esac
+[ "$(uname -s)" = Linux ] || die "unsupported system: $(uname -s) (see the dtctl releases page)"
+
+tag=$(curl -fsSL https://api.github.com/repos/Dynatrace/dtctl/releases/latest | jq -r .tag_name)
+[ -n "$tag" ] && [ "$tag" != null ] || die "cannot find the latest release"
+ver=${tag#v}
+file="dtctl_${ver}_linux_${arch}.tar.gz"
+base="https://github.com/Dynatrace/dtctl/releases/download/$tag"
+
+dir=$(mktemp -d)
+trap 'rm -rf "$dir"' EXIT
+cd "$dir"
+
+echo "Installing dtctl $ver"
+curl -fsSLO "$base/$file" || die "download failed: $base/$file"
+curl -fsSLO "$base/checksums.txt" || die "cannot download the checksums"
+grep " $file\$" checksums.txt >want || die "no checksum listed for $file"
+sha256sum -c want >/dev/null || die "checksum does not match for $file"
+
+tar -xzf "$file"
+bin=$(find . -type f -name dtctl -perm -u+x | head -n 1)
+[ -n "$bin" ] || die "no dtctl program found in $file"
+
+dest=${DTCTL_DEST:-$HOME/.local/bin}
+mkdir -p "$dest"
+install -m 755 "$bin" "$dest/dtctl"
+"$dest/dtctl" version

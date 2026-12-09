@@ -1,12 +1,13 @@
 #!/bin/sh
 set -e
 
-# GitHub and project tools: gh, jira, pandoc and pomo (which needs Go, so run
-# install-core first).
+# GitHub and project tools: gh, jira, dtctl (Dynatrace), pandoc and pomo (which
+# needs Go, so run install-core first).
 
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 
 "$here/install-gh"
 "$here/install-jira-cli"
+"$here/install-dtctl"
 "$here/install-pandoc"
 "$here/install-pomo"
