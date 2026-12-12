@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+
+# Installs sshpass, which gives ssh a password from a file or the environment
+# (the `sshh` alias uses it). Homebrew's main repository refuses it, so it
+# comes from the hudochenkov/sshpass tap. Safe to run again to upgrade. Ubuntu
+# gets it from apt in install-most-stuff-with-apt.
+#
+# Prefer ssh keys; keep any password file (like ~/.sshpass) out of this repo
+# and readable only by you (chmod 600).
+
+command -v brew >/dev/null || {
+	echo "install-sshpass: Homebrew is required (https://brew.sh)" >&2
+	exit 1
+}
+
+brew install hudochenkov/sshpass/sshpass
+sshpass -V | head -n 1

@@ -12,6 +12,7 @@ Darwin)
 	"$here/mac/install-most-stuff-with-brew"
 	"$here/mac/install-nvim"
 	"$here/mac/install-jira-cli"
+	"$here/mac/install-sshpass"
 	;;
 Linux)
 	command -v apt-get >/dev/null ||
