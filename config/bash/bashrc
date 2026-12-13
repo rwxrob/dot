@@ -461,6 +461,7 @@ alias more="less -R"
 alias gitl="git log -n 5 --graph --decorate --oneline"
 alias reload='exec $SHELL -l'
 alias tunap='netstat -tunap'
+alias tulnp='ss -tulnp'
 
 # python/pip default to python3/pip3 except inside an activated venv,
 # where the venv's own tools must win (uv venvs have no pip3 at all)
