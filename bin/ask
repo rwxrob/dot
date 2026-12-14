@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
 # Always run from one fixed directory so every invocation continues the
 # same ongoing session (sessions are per directory). Put a standing
@@ -11,8 +11,8 @@ mkdir -p "$dir" && cd "$dir" || exit 1
 # move the cursor, set a title, or otherwise drive the terminal.
 sanitize() {
 	# sed -u keeps the output streaming; the C locale makes it work on bytes
-	esc=$(printf '\033') bel=$(printf '\007')
-	ctl=$(printf '\001-\010\013-\037\177')
+	esc=$'\033' bel=$'\007'
+	ctl=$'\001-\010\013-\037\177'
 	LC_ALL=C sed -u -E \
 		-e "s#${esc}\][^${bel}${esc}]*(${bel}|${esc}\\\\)##g" \
 		-e "s#${esc}\[[0-9;?]*[ -/]*[@-~]##g" \
@@ -24,29 +24,29 @@ sanitize() {
 # prompt; if standard input is also piped or redirected it is the data
 # the prompt applies to. With only standard input, that is the prompt.
 # With neither (a terminal and no arguments) start the interactive UI.
-if [ $# -gt 0 ]; then
+if [[ $# -gt 0 ]]; then
 	prompt="$*"
 	# only a pipe or file, never a tty or /dev/null, so this can't hang
-	if [ ! -t 0 ] && { [ -p /dev/stdin ] || [ -f /dev/stdin ]; }; then
+	if [[ ! -t 0 ]] && { [[ -p /dev/stdin ]] || [[ -f /dev/stdin ]]; }; then
 		data=$(cat)
-		[ -z "$data" ] || prompt="$prompt
+		[[ -z "$data" ]] || prompt="$prompt
 
 $data"
 	fi
-elif [ ! -t 0 ]; then
+elif [[ ! -t 0 ]]; then
 	prompt=$(cat)
 else
 	exec opencode -c
 fi
 
-if [ -z "$prompt" ]; then
+if [[ -z "$prompt" ]]; then
 	echo "ask: empty prompt" >&2
 	exit 1
 fi
 
 # Color the markdown answer, but only for a person at a terminal so
 # pipes and redirects still get plain text.
-if [ -t 1 ] && command -v bat >/dev/null 2>&1; then
+if [[ -t 1 ]] && command -v bat >/dev/null 2>&1; then
 	opencode run -c "$prompt" | sanitize | bat -l md -p --paging=never
 	exit
 fi
@@ -57,7 +57,7 @@ err=$(mktemp) || exit 1
 trap 'rm -f "$err"' EXIT
 out=$(opencode run -c "$prompt" 2>"$err")
 rc=$?
-if [ "$rc" -ne 0 ]; then
+if [[ "$rc" -ne 0 ]]; then
 	sanitize <"$err" >&2
 	exit "$rc"
 fi
