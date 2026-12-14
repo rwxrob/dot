@@ -1,28 +1,42 @@
-#!/usr/bin/perl
-use v5.26;
-my $os = $^O;
+#!/usr/bin/env bash
 
-if    ( $os eq 'darwin' ) { get_mac_battery() }
-elsif ( $os eq 'linux' )  { get_linux_battery() }
-else                      { die "Unsupported OS: $os" }
+# Prints the battery charge and state on macOS or Linux.
 
-sub get_mac_battery {
-    `pmset -g batt 2>/dev/null` =~ /(\d+%)\;\s*(\w+)/
-      ? say "$1 ($2)"
-      : die "Unable to fetch macOS battery status.";
+die() {
+	echo "$*" >&2
+	exit 1
 }
 
-sub get_linux_battery {
-    if (`which upower`) {
-        my $out = `upower -i \$(upower -e | grep 'BAT') 2>/dev/null`;
-        $out =~ /state:\s*(\w+)/   && $out =~ /percentage:\s*(\d+%)/
-          ? say "Battery: $2 ($1)" && return
-          : die "Unable to fetch power with upower";
-    }
-    if (`which acpi`) {
-        `acpi -b 2>/dev/null` =~ /(\d+%)\,\s*(\w+)/
-          and say "Battery: $1 ($2)"
-          and return;
-    }
-    die "No battery tools found (upower/acpi).";
-}
+case $(uname -s) in
+Darwin)
+	out=$(pmset -g batt 2>/dev/null)
+	[[ $out =~ ([0-9]+%)\;[[:space:]]*([[:alnum:]_]+) ]] ||
+		die "Unable to fetch macOS battery status."
+	echo "${BASH_REMATCH[1]} (${BASH_REMATCH[2]})"
+	;;
+Linux)
+	if command -v upower >/dev/null 2>&1; then
+		# shellcheck disable=SC2046 # one argument for each battery
+		out=$(upower -i $(upower -e | grep BAT) 2>/dev/null)
+		if [[ $out =~ state:[[:space:]]*([[:alnum:]_]+) ]]; then
+			state=${BASH_REMATCH[1]}
+			if [[ $out =~ percentage:[[:space:]]*([0-9]+%) ]]; then
+				echo "Battery: ${BASH_REMATCH[1]} ($state)"
+				exit
+			fi
+		fi
+		die "Unable to fetch power with upower"
+	fi
+	if command -v acpi >/dev/null 2>&1; then
+		out=$(acpi -b 2>/dev/null)
+		if [[ $out =~ ([0-9]+%),[[:space:]]*([[:alnum:]_]+) ]]; then
+			echo "Battery: ${BASH_REMATCH[1]} (${BASH_REMATCH[2]})"
+			exit
+		fi
+	fi
+	die "No battery tools found (upower/acpi)."
+	;;
+*)
+	die "Unsupported OS: $(uname -s)"
+	;;
+esac

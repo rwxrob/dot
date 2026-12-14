@@ -1,0 +1,27 @@
+#!/bin/sh
+mark='// NEW POST HERE'
+markfound=$(grep "$mark" docs/index.adoc)
+if [ -z "$markfound" ]; then
+	echo "no docs/index.adoc with '$mark' found"
+	exit 1
+fi
+file="$(slug "$*").adoc"
+hasfile=$(grep 'include::./'"$file"'\[\]' docs/index.adoc)
+if [ -z "$hasfile" ]; then
+	# put the include under the marker, which stays for the next post
+	tmp=$(mktemp) || exit 1
+	MARK=$mark FILE=$file awk '{
+		i = index($0, ENVIRON["MARK"])
+		if (i == 0 || done) { print; next }
+		done = 1
+		end = i + length(ENVIRON["MARK"])
+		print substr($0, 1, end - 1)
+		print ""
+		print "include::./" ENVIRON["FILE"] "[]" substr($0, end)
+	}' docs/index.adoc >"$tmp" && cat "$tmp" >docs/index.adoc
+	rm -f "$tmp"
+fi
+if [ ! -e docs/"$file" ]; then
+	printf "= %s\n\n%s\n\n\n" "$*" "$(inow)" >"docs/$file"
+fi
+exec "$EDITOR" "docs/$file"

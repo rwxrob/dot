@@ -2,10 +2,11 @@
 
 [[ ! $# == 1 ]] && echo "usage: $0 NEWHOSTNAME" && exit 0
 hostname=$1
+case $hostname in *[!A-Za-z0-9.-]* | '') echo "invalid hostname: $hostname" >&2; exit 1 ;; esac
 
 set_hostname() {
 	sudo hostnamectl set-hostname "$hostname"
-	sudo perl -p -i -e "s/renameme/$hostname" /etc/hosts
+	sudo sed -i "s/renameme/$hostname/g" /etc/hosts
 	sudo systemctl restart systemd-networkd
 }
 

@@ -252,8 +252,6 @@ if filereadable(expand('~/.vim/autoload/plug.vim'))
     Plug 'sainnhe/gruvbox-material'
     Plug 'fatih/vim-go' " GoInstallBinaries separately
     "Plug 'hashivim/vim-terraform'
-    "Plug 'habamax/vim-asciidoctor'
-    "Plug 'mjakl/vim-asciidoc'
     Plug 'dense-analysis/ale'
     if has('nvim-0.8')
       Plug 'nvim-treesitter/nvim-treesitter', {'branch': 'main'}
@@ -263,7 +261,6 @@ if filereadable(expand('~/.vim/autoload/plug.vim'))
         Plug 'NStefan002/screenkey.nvim', {'branch': 'main'}
       endif
     endif
-    "Plug 'dahu/vim-asciidoc'
   call plug#end()
 
   " download any missing plugins at startup, then reload so they take effect;
@@ -274,7 +271,6 @@ if filereadable(expand('~/.vim/autoload/plug.vim'))
     autocmd vimrc VimEnter * nested PlugInstall --sync | source $MYVIMRC
   endif
 
-  let g:vim_asciidoc_initial_foldlevel=1
 
   " perl stuff needs cpan install (brew also works):
   "   Perl::Tidy
@@ -367,8 +363,8 @@ autocmd vimrc FileType yaml hi yamlBlockMappingKey ctermfg=NONE
 autocmd vimrc FileType yaml setlocal sw=2
 autocmd vimrc FileType sh,bash setlocal sw=2
 autocmd vimrc FileType c setlocal sw=8
-autocmd vimrc FileType markdown,asciidoc nnoremap <buffer> j gj
-autocmd vimrc FileType markdown,asciidoc nnoremap <buffer> k gk
+autocmd vimrc FileType markdown nnoremap <buffer> j gj
+autocmd vimrc FileType markdown nnoremap <buffer> k gk
 autocmd vimrc FileType sh,bash setlocal noet
 
 " force loclist to always close when buffer does (affects vim-go, etc.)
@@ -379,7 +375,7 @@ augroup END
 
 " TODO replace with an ALE fixer (g:ale_fixers) instead of a raw save
 " hook, which errors when toemoji is missing and stacks on re-source
-"autocmd BufWritePost *.{md,adoc} silent !toemoji %
+"autocmd BufWritePost *.md silent !toemoji %
 
 " make Y consistent with D and C (yank til end)
 nnoremap Y y$
@@ -421,7 +417,7 @@ autocmd vimrc bufnewfile,bufRead *gitconfig set filetype=gitconfig
 autocmd vimrc bufnewfile,bufRead /tmp/psql.edit.* set syntax=sql
 autocmd vimrc bufnewfile,bufRead *.go set spell spellcapcheck=0
 autocmd vimrc bufnewfile,bufRead commands.yaml set spell
-autocmd vimrc bufnewfile,bufRead *.{txt,md,adoc} set spell
+autocmd vimrc bufnewfile,bufRead *.{txt,md} set spell
 autocmd vimrc FileType sh,bash,zsh setlocal nospell
 
 " Neovim loads the file given on the command line (and plugin loading

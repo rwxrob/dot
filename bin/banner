@@ -1,40 +1,47 @@
-#!/usr/bin/perl
-use v5.26;
-use File::Basename;
+#!/usr/bin/env bash
 
-# the redirect makes Perl use a shell; "command" is a builtin, not a program
-not `command -v figl 2>/dev/null` and say 'figl not found' and exit 1;
-not `command -v lolcat 2>/dev/null` and say 'lolcat not found' and exit 1;
+# Shows the text as a rainbow banner, redrawn as the window is resized,
+# until interrupted.
+
+command -v figl >/dev/null 2>&1 || { echo 'figl not found' >&2; exit 1; }
+command -v lolcat >/dev/null 2>&1 || { echo 'lolcat not found' >&2; exit 1; }
 
 # before the screen is cleared, so that a question about missing fonts is seen
-system('figl </dev/null') == 0 or exit 1;
+figl </dev/null || exit 1
 
-my $clear  = "[2J";
-my $curoff = "[?25l";
-my $curon  = "[?25h";
-my $top    = "[H";
+clear=$'\e[2J'
+curoff=$'\e[?25l'
+curon=$'\e[?25h'
+top=$'\e[H'
 
-my $what = join ' ', @ARGV;
-if ( not $what ) {
-    print "Text: ";
-    $what = <STDIN>;
-    chomp $what;
+what=$*
+if [[ -z "$what" ]]; then
+	read -r -p "Text: " what
+fi
+
+cleanup() {
+	printf '%s%s' "$curon" "$clear"
+	exit 0
 }
+trap cleanup INT TERM
 
-sub cleanup {
-    print "$curon$clear";
-    exit 0;
-}
-$SIG{'INT'}  = \&cleanup;
-$SIG{'TERM'} = \&cleanup;
-
-print $curoff;
-my $size = '';
-while (1) {
-    # clear after a resize, or the text centered for the old width stays behind
-    my $now = `stty size 2>/dev/null </dev/tty`;
-    print $clear if $now ne $size or not $size;
-    $size = $now;
-    print $top. `echo "$what" | figl | lolcat -f`;
-    sleep 1;
-}
+printf '%s' "$curoff"
+size=
+while :; do
+	# clear after a resize, or the text centered for the old width stays behind
+	now=$({ stty size </dev/tty; } 2>/dev/null)
+	if [[ -z "$size" ]] || [[ "$now" != "$size" ]]; then
+		printf '%s' "$clear"
+	fi
+	size=$now
+	art=$(printf '%s\n' "$what" | figl)
+	height=$(printf '%s\n' "$art" | wc -l)
+	# blank lines above the text put it in the vertical center of the pane
+	rows=${now%% *}
+	pad=0
+	[[ $rows =~ ^[0-9]+$ ]] && ((rows > height)) && pad=$(((rows - height) / 2))
+	printf '%s' "$top"
+	for ((i = 0; i < pad; i++)); do echo; done
+	printf '%s\n' "$art" | lolcat -f
+	sleep 1
+done

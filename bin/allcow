@@ -1,43 +1,30 @@
-#!/usr/bin/perl
-use v5.12;
-use File::Basename;
-use Time::HiRes qw(sleep);
+#!/usr/bin/env bash
 
-my $reset  = "[0m";
-my $clear  = "[2J";
-my $curon  = "[?25h";
-my $curoff = "[?25l";
-my $top    = "[H";
-my $fontsd = "$ENV{REPOS}/github.com/rwxrob/fonts/figlet";
-my $cowdir = "/opt/homebrew/Cellar/cowsay/3.8.4/share/cowsay/cows";
+# Shows "hello" from every cowsay cow, one after the other (the Homebrew cows
+# on macOS).
 
-my $delay = $ARGV[0] || 1;
+clear=$'\e[2J'
+curon=$'\e[?25h'
+curoff=$'\e[?25l'
+top=$'\e[H'
+cowdir=/opt/homebrew/Cellar/cowsay/3.8.4/share/cowsay/cows
+delay=${1:-1}
 
-sub cleanup {
-    print "$curon$clear$top";
-    exit 0;
+cleanup() {
+	printf '%s%s%s' "$curon" "$clear" "$top"
+	exit 0
 }
-$SIG{'INT'}  = \&cleanup;
-$SIG{'TERM'} = \&cleanup;
+trap cleanup INT TERM
 
-print $curoff;
+printf '%s' "$curoff"
 
-for my $cow ( glob("$cowdir/*.cow") ) {
-    print "$clear$top";
-    my ($name) = $cow =~ m,([^/]+)\.[^.]+$,;
-    my $pid = fork();
-    if ( !defined $pid ) {
-        die "Failed to fork: $!";
-    }
-    if ( $pid == 0 ) {
-        exec "cowsay -f $cow hello | lolcat"
-          or die "Failed to exec cowsay";
-    }
-    else {
-        waitpid( $pid, 0 );
-        say `randcol`."\n$name";
-        print $curon;
-    }
-    sleep $delay;
-}
-
+for cow in "$cowdir"/*.cow; do
+	printf '%s%s' "$clear" "$top"
+	name=${cow##*/}
+	name=${name%.*}
+	cowsay -f "$cow" hello | lolcat
+	randcol
+	printf '\n%s\n' "$name"
+	printf '%s' "$curon"
+	sleep "$delay"
+done

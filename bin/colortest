@@ -1,41 +1,19 @@
-#!/usr/bin/perl
-use v5.26;
+#!/usr/bin/env bash
 
-our $reset = "\033[0m";
+# Shows the true color range of the terminal as red, green and blue bars.
 
-sub set_bg {
-    my ( $r, $g, $b ) = @_;
-    print "\x1b[48;2;$r;$g;${b}m";
+bar() { # which of r, g, b
+	local i r g b
+	for ((i = 0; i <= 255; i++)); do
+		v=$i
+		((i > 127)) && v=$((255 - (i - 128)))
+		r=0 g=0 b=0
+		case $1 in r) r=$v ;; g) g=$v ;; b) b=$v ;; esac
+		printf '\e[48;2;%d;%d;%dm ' "$r" "$g" "$b"
+	done
 }
 
-for my $i ( 0 .. 127 ) {
-    set_bg $i, 0, 0;
-    print " ";
-}
-
-for my $i ( reverse 128 .. 255 ) {
-    set_bg $i, 0, 0;
-    print " ";
-}
-
-for my $i ( 0 .. 127 ) {
-    set_bg 0, $i, 0;
-    print " ";
-}
-
-for my $i ( reverse 128 .. 255 ) {
-    set_bg 0, $i, 0;
-    print " ";
-}
-
-for my $i ( 0 .. 127 ) {
-    set_bg 0, 0, $i;
-    print " ";
-}
-
-for my $i ( reverse 128 .. 255 ) {
-    set_bg 0, 0, $i;
-    print " ";
-}
-
-say $reset;
+bar r
+bar g
+bar b
+printf '\e[0m\n'

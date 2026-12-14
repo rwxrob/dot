@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+
+# Builds the HTML, PDF and EPUB versions of docs/index.adoc, with the hours
+# totaled from it.
+
+# total the hours from the main index.adoc page
+hours_mentor=$(grep -o 'hours="[0-9]*"' ./docs/index.adoc | tr -dc '0-9\n' |
+	awk '{ sum += $1 } END { print sum + 0 }') || exit 1
+hours_self=$((hours_mentor * 2))
+hours_total=$((hours_self + hours_mentor))
+hours_week=$(awk -v t="$hours_total" 'BEGIN { printf "%.15g", t / 15 }')
+
+# set the exact date and time of the build
+date=$(date '+%Y-%m-%d %H:%M:%S')
+
+args=(
+	-D docs
+	-a date="$date"
+	-a allow-uri-read
+	-a hours_mentor="$hours_mentor"
+	-a hours_self="$hours_self"
+	-a hours_total="$hours_total"
+	-a hours_week="$hours_week"
+)
+
+parent=$(basename "$(dirname "$PWD")")
+name=$(basename "$PWD")
+
+# HTML
+asciidoctor "${args[@]}" -o index.html ./docs/index.adoc
+
+# HTML without table of contents
+asciidoctor "${args[@]}" -a 'toc!' -a notoc=true -o notoc.html ./docs/index.adoc
+
+# PDF
+asciidoctor-pdf "${args[@]}" -o "$parent-$name.pdf" ./docs/index.adoc
+
+# EPUB
+asciidoctor-epub3 "${args[@]}" -o "$parent-$name.epub" ./docs/index.adoc

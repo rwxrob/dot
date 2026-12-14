@@ -1,41 +1,29 @@
-#!/usr/bin/perl
-use v5.26;
-use File::Basename;
+#!/usr/bin/env bash
 
-# the redirect makes Perl use a shell; "command" is a builtin, not a program
-not `command -v cowsay 2>/dev/null`  and say 'cowsay not found'  and exit 1;
-not `command -v lolcat 2>/dev/null`  and say 'lolcat not found'  and exit 1;
-not `command -v fortune 2>/dev/null` and say 'fortune not found' and exit 1;
+# Shows a cow saying a fortune, in rainbow colors, every ten seconds until
+# interrupted.
 
-my $clear  = "[2J";
-my $curoff = "[?25l";
-my $curon  = "[?25h";
-my $top    = "[H";
+for cmd in cowsay lolcat fortune; do
+	command -v "$cmd" >/dev/null 2>&1 || { echo "$cmd not found" >&2; exit 1; }
+done
 
-sub cleanup {
-    print "$curon$clear";
-    exit 0;
+clear=$'\e[2J'
+curoff=$'\e[?25l'
+curon=$'\e[?25h'
+top=$'\e[H'
+cow=$REPOS/github.com/rwxrob/dot/config/cowsay/default.cow
+
+cleanup() {
+	printf '%s%s' "$curon" "$clear"
+	exit 0
 }
-$SIG{'INT'}  = \&cleanup;
-$SIG{'TERM'} = \&cleanup;
+trap cleanup INT TERM
 
-print $clear . $curoff;
+printf '%s%s' "$clear" "$curoff"
 
-while (1) {
-    my $pid = fork();
-    if ( !defined $pid ) {
-        die "Failed to fork: $!";
-    }
-    if ( $pid == 0 ) {
-        print $curoff. $clear . $top;
-        exec
-        #"fortune $ENV{REPOS}/github.com/rwxrob/dot/config/fortunes/combined | cowsay -W 50 -f '$ENV{REPOS}/github.com/rwxrob/dot/config/cowsay/default.cow' | indent 15 | lolcat -ft | cat"
-          exec "fortune | cowsay -W 50 -f '$ENV{REPOS}/github.com/rwxrob/dot/config/cowsay/default.cow' | indent 15 | lolcat -ft | cat"
-          or die "Failed to exec cowsay";
-    }
-    else {
-        waitpid( $pid, 0 );
-        sleep 10;
-    }
-}
-
+while :; do
+	printf '%s%s%s' "$curoff" "$clear" "$top"
+	fortune | cowsay -W 50 -f "$cow" | indent 15 | lolcat -ft | cat
+	sleep 10 &
+	wait $!
+done

@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/sh
 VBoxHeadless --startvm control &
 VBoxHeadless --startvm node1 &
 VBoxHeadless --startvm node2 &

@@ -1,53 +1,54 @@
-#!/usr/bin/perl
-use v5.26;
+#!/bin/sh
+set -e
 
 # Installs the latest Go release into ~/.local/go (no root needed) on macOS
 # and Linux.
 
-# the redirect makes Perl use a shell; "command" is a builtin, not a program
-not `command -v jq 2>/dev/null` and die "jq not found";
-not `command -v tar 2>/dev/null` and die "tar not found";
-not `command -v curl 2>/dev/null` and die "curl not found";
+for cmd in jq tar curl; do
+	command -v "$cmd" >/dev/null 2>&1 || {
+		echo "install-go: $cmd not found" >&2
+		exit 1
+	}
+done
 
-sub lookup_file {
-    my $os   = lc(`uname -s`);
-    my $arch = `uname -m`;
-    chomp( $arch, $os );
+os=$(uname -s | tr '[:upper:]' '[:lower:]')
+arch=$(uname -m)
 
-    # uname and Go name some architectures differently
-    my %goarch = ( x86_64 => 'amd64', aarch64 => 'arm64' );
-    $arch = $goarch{$arch} // $arch;
-    my $file = `curl -sSL "https://go.dev/dl/?mode=json" \\
-       | jq -r '.[0].files[]
-       | select(.os == "$os")
-       | select(.kind == "archive")
-       | select(.arch == "$arch")
-       | .filename'`;
-    chomp($file);
-    return $file;
+# uname and Go name some architectures differently
+case $arch in
+x86_64) arch=amd64 ;;
+aarch64) arch=arm64 ;;
+esac
+
+file=$(curl -sSL "https://go.dev/dl/?mode=json" |
+	jq -r --arg os "$os" --arg arch "$arch" '.[0].files[]
+		| select(.os == $os)
+		| select(.kind == "archive")
+		| select(.arch == $arch)
+		| .filename')
+[ -n "$file" ] || {
+	echo "install-go: no file found to fetch" >&2
+	exit 1
 }
 
-sub downloads {
-    # DOWNLOADS may name a folder that does not exist, as on WSL
-    for my $dir ( "$ENV{HOME}/Downloads", $ENV{DOWNLOADS} ) {
-        return $dir if $dir and -d $dir;
-    }
-    return '/tmp';
-}
+# DOWNLOADS may name a folder that does not exist, as on WSL
+downloads=/tmp
+for d in "$HOME/Downloads" "$DOWNLOADS"; do
+	if [ -n "$d" ] && [ -d "$d" ]; then
+		downloads=$d
+		break
+	fi
+done
 
-my $file = lookup_file();
-not $file and die "no file found to fetch";
-my $downloads = downloads();
-my $path      = $downloads . '/' . $file;
-my $dir       = $ENV{HOME} . "/.local";
+path=$downloads/$file
+dir=$HOME/.local
 
-say "Installing Go into $dir ... ";
+echo "Installing Go into $dir ... "
 
 # never remove the installed Go unless the new one has arrived
-system( 'curl', '-fL', "https://go.dev/dl/$file", '-o', $path ) == 0
-  or die "download failed";
-`mkdir -p "$dir"`;
-`rm -rf $dir/go`;
-system( 'tar', '-C', $dir, '-xzf', $path ) == 0 or die "unpacking failed";
+curl -fL "https://go.dev/dl/$file" -o "$path"
+mkdir -p "$dir"
+rm -rf "$dir/go"
+tar -C "$dir" -xzf "$path"
 
-say "Installed.";
+echo "Installed."

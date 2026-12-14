@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/sh
 exec go install sigs.k8s.io/kind@latest
 
 

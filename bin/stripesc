@@ -1,2 +1,3 @@
-#!/usr/bin/perl -p
-s/\x1B\[[0-9\?]*[a-zA-Z]//g;
+#!/bin/sh
+# Strips simple ANSI escape sequences (colors, cursor movement) from the input.
+LC_ALL=C sed "s/$(printf '\033')\[[0-9?]*[a-zA-Z]//g" "$@"

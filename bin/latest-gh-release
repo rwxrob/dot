@@ -1,9 +1,6 @@
-#!/usr/bin/perl
-use v5.26;
-my $repo = shift;
-my ($script) = $0 =~ m,([^/]+)$,;
-not $repo and die "usage: $script <REPO>\n";
-my @lines = `gh release list --repo "$repo"`;
-not @lines and die "unable to list releases for $repo";
-my @field = split /\s/, $lines[0];
-say $field[3];
+#!/bin/sh
+# Prints the tag of the latest release of a GitHub repository.
+[ -n "$1" ] || { echo "usage: ${0##*/} <REPO>" >&2; exit 1; }
+tag=$(gh release list --repo "$1" --limit 1 | cut -f3)
+[ -n "$tag" ] || { echo "unable to list releases for $1" >&2; exit 1; }
+echo "$tag"

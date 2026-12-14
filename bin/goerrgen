@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 print_error() {
 	name="$1"

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 curl -fsSL https://apt.releases.hashicorp.com/gpg \
 	| sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/hashicorp-archive-keyring.gpg

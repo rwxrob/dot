@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 docker pull vagrantlibvirt/vagrant-libvirt:latest
 echo ' 
 Now add the following function to your ~/.bashrc:

@@ -1,2 +1,2 @@
-#!/usr/bin/env bash
+#!/bin/sh
 exec cat ~/.ssh/id_ed25519.pub

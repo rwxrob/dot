@@ -1,3 +1,8 @@
-#!/usr/bin/perl -i -n
-print unless $. == 1;
-close ARGV if eof;
+#!/bin/sh
+# Removes the first line of each file in place, or of standard input.
+[ $# -eq 0 ] && exec sed 1d
+for f in "$@"; do
+	tmp=$(mktemp) || exit 1
+	sed 1d "$f" >"$tmp" && cat "$tmp" >"$f"
+	rm -f "$tmp"
+done

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 curl -sSL "https://pastebin.com/raw/$1"
 

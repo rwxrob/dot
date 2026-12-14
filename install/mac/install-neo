@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 latest=$(curl -sSL "https://api.github.com/repos/st3w/neo/releases/latest" | jq -r .name)
 gh release download "$latest"
