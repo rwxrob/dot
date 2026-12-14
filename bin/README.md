@@ -17,9 +17,7 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[bannerwatchcow](bannerwatchcow)| Banner with `watchcow` in TMUX pane |
 |[batc](batc)| Find command in PATH and send to `bat` |
 |[battery](battery)| Print battery usage on Linux or macOS |
-|[blog](blog)| Create a new adoc blog post in `./docs/` |
 |[bug](bug)| Create new GitHub bug issue with `gh` |
-|[buildadoc](buildadoc)| Build adoc stuff in `.` or `./docs/` |
 |[bullets](bullets)| Joins all fields of line with bullets |
 |[changed](changed)| Print full path to all changed files in directory |
 |[checkurls](checkurls)| Check for broken URLs in web sites |
