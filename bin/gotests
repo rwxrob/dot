@@ -1,26 +1,14 @@
-#!/usr/bin/perl
-use v5.14;
+#!/usr/bin/env bash
 
-# Extracts the names of the functions in the target file or from STDIN
-# and prints test stubs for them.
+# Prints test stubs for the functions and methods in a Go file.
 
-sub print_test {
-  my $name = shift;
-  say <<EOM;
-func Test$name(t *testing.T) {
-  t.Error("unimplemented")
-}
+arg=${1/.go/}
+[ -f "$arg.go" ] || { echo "File not found: $arg.go" >&2; exit 1; }
 
-EOM
-}
-
-my $arg = shift;
-$arg=~s/\.go//;
--f "$arg.go" or die "File not found: $arg.go";
-my $fh = *STDIN;
--f "$arg.go" and open($fh, '<', "$arg.go");
-while (<$fh>) {
-  next unless /^func +(?:\(\w+ +\*?(\w+)\))? *(\w+)/;
-  print_test $1.ucfirst($2);
-}
-
+while IFS= read -r line; do
+	[[ $line =~ ^func\ +(\([[:alnum:]_]+\ +\*?([[:alnum:]_]+)\))?\ *([[:alnum:]_]+) ]] || continue
+	name=${BASH_REMATCH[3]}
+	first=$(printf '%s' "${name%"${name#?}"}" | tr '[:lower:]' '[:upper:]')
+	printf 'func Test%s%s%s(t *testing.T) {\n  t.Error("unimplemented")\n}\n\n\n' \
+		"${BASH_REMATCH[2]}" "$first" "${name#?}"
+done <"$arg.go"

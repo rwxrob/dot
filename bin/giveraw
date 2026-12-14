@@ -5,7 +5,8 @@ remote_url=$(git remote get-url origin)
 
 # Convert SSH (git@) URL to HTTPS if needed
 if [[ "$remote_url" == git@* ]]; then
-	remote_url=$(echo "$remote_url" | perl -p -e 's#git@(.*?):#https://\1/#')
+	rest=${remote_url#git@}
+	remote_url=https://${rest%%:*}/${rest#*:}
 fi
 
 # Convert to RawGitHub URL

@@ -10,11 +10,14 @@ mkdir -p "$dir" && cd "$dir" || exit 1
 # characters except newline and tab so nothing the model says can ever
 # move the cursor, set a title, or otherwise drive the terminal.
 sanitize() {
-	perl -pe 'BEGIN { $| = 1 }
-		s/\e\][^\a\e]*(?:\a|\e\\)//g;
-		s/\e\[[0-9;?]*[ -\/]*[@-~]//g;
-		s/\e[@-Z\\-_]//g;
-		tr/\x00-\x08\x0B-\x1F\x7F//d'
+	# sed -u keeps the output streaming; the C locale makes it work on bytes
+	esc=$(printf '\033') bel=$(printf '\007')
+	ctl=$(printf '\001-\010\013-\037\177')
+	LC_ALL=C sed -u -E \
+		-e "s#${esc}\][^${bel}${esc}]*(${bel}|${esc}\\\\)##g" \
+		-e "s#${esc}\[[0-9;?]*[ -/]*[@-~]##g" \
+		-e "s#${esc}[@-Z\\-_]##g" \
+		-e "s#[${ctl}]##g"
 }
 
 # Works as a Unix filter (see _buffer in rot13). Arguments are the

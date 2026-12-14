@@ -1,31 +1,33 @@
-#!/usr/bin/perl
-use v5.12;
-use File::Basename;
-use Time::HiRes qw(sleep);
+#!/usr/bin/env bash
 
-my $reset  = "[0m";
-my $clear  = "[2J";
-my $curon  = "[?25h";
-my $curoff = "[?25l";
-my $top    = "[H";
-my $fontsd = "$ENV{REPOS}/github.com/rwxrob/fonts/figlet";
-my $delay  = $ARGV[0] || 1;
+# Shows "hello" in every figlet font, one after the other.
 
-sub cleanup {
-    print "$curon$clear$top";
-    exit 0;
+reset=$'\e[0m'
+clear=$'\e[2J'
+curon=$'\e[?25h'
+curoff=$'\e[?25l'
+top=$'\e[H'
+fontsd=$REPOS/github.com/rwxrob/fonts/figlet
+delay=${1:-1}
+
+cleanup() {
+	printf '%s%s%s' "$curon" "$clear" "$top"
+	exit 0
 }
-$SIG{'INT'}  = \&cleanup;
-$SIG{'TERM'} = \&cleanup;
+trap cleanup INT TERM
 
 # offers to clone the fonts if they are missing
-system('figl </dev/null') == 0 or exit 1;
+figl </dev/null || exit 1
 
-print $curoff;
+printf '%s' "$curoff"
 
-for my $font ( glob("$fontsd/*.flf") ) {
-    print "$clear$top" . `randcol`;
-    my ($name) = $font =~ m,([^/]+)\.[^.]+$,;
-    say "$name\n\n" . `figlet -d "$fontsd" -f "$font" "hello"`;
-    sleep $delay;
-}
+for font in "$fontsd"/*.flf; do
+	printf '%s%s' "$clear" "$top"
+	randcol
+	name=${font##*/}
+	name=${name%.*}
+	printf '%s\n\n' "$name"
+	figlet -d "$fontsd" -f "$font" "hello"
+	echo
+	sleep "$delay"
+done

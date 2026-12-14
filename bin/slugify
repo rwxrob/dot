@@ -1,21 +1,11 @@
-#!/usr/bin/perl
-use v5.26;
-
-sub slugify {
-    $_ = lc;
-    s/[^a-z0-9\s-]+/-/g;
-    s/\s+/-/g;
-    s/^-+|-+$//g;
+#!/bin/sh
+# Turns the arguments (or each line of standard input) into a slug.
+slugify() {
+	LC_ALL=C tr '[:upper:]' '[:lower:]' |
+		LC_ALL=C sed -E 's/[^a-z0-9[:space:]-]+/-/g; s/[[:space:]]+/-/g; s/^-+//; s/-+$//'
 }
-
-if ( scalar(@ARGV) > 0 ) {
-    $_ = join( ' ', @ARGV );
-    slugify;
-    say;
-    exit;
-}
-
-while (<STDIN>) {
-    slugify;
-    say;
-}
+if [ $# -gt 0 ]; then
+	echo "$*" | slugify
+else
+	slugify
+fi

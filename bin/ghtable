@@ -1,6 +1,8 @@
-#!/usr/bin/perl -F\|
-use v5.14;
-<STDIN>;
-chomp;
-say;
-say '|:-:' x ($#F+1) . '|';
+#!/bin/sh
+# Follows a header line (of | separated fields) with the GitHub Markdown
+# table separator row for it. Every second input line is dropped.
+awk -F '|' 'NR % 2 == 1 {
+	print
+	for (i = 0; i < NF; i++) printf "|:-:"
+	print "|"
+}' "$@"

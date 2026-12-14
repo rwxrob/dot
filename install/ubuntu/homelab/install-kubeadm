@@ -22,7 +22,7 @@ install_pkg() {
 
 disable_swap() {
 	sudo swapoff -a
-	sudo perl -p -i -e  's,^/swap,#/swap,' /etc/fstab
+	sudo sed -i 's,^/swap,#/swap,' /etc/fstab
 	sudo swapon --show
 	echo "Don't forget to reboot to have swap disabled"
 }

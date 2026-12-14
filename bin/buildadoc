@@ -1,77 +1,39 @@
-#!/usr/bin/perl
-use v5.26;
+#!/usr/bin/env bash
+
+# Builds the HTML, PDF and EPUB versions of docs/index.adoc, with the hours
+# totaled from it.
 
 # total the hours from the main index.adoc page
-open my $fh, '<', './docs/index.adoc' or die "Could not open file: $!";
-local $/;
-my $buf          = <$fh>;
-my $hours_mentor = 0;
-map { $hours_mentor += $_ } $buf =~ /hours="(\d+)"/g;
-my $hours_self  = $hours_mentor * 2;
-my $hours_total = $hours_self + $hours_mentor;
-my $hours_week  = $hours_total / 15;
+hours_mentor=$(grep -o 'hours="[0-9]*"' ./docs/index.adoc | tr -dc '0-9\n' |
+	awk '{ sum += $1 } END { print sum + 0 }') || exit 1
+hours_self=$((hours_mentor * 2))
+hours_total=$((hours_self + hours_mentor))
+hours_week=$(awk -v t="$hours_total" 'BEGIN { printf "%.15g", t / 15 }')
 
 # set the exact date and time of the build
-my ( $sec, $min, $hour, $mday, $mon, $year ) = localtime();
-$year += 1900;
-$mon  += 1;
-my $date = sprintf "%04d-%02d-%02d %02d:%02d:%02d",
-  $year, $mon, $mday, $hour, $min, $sec;
+date=$(date '+%Y-%m-%d %H:%M:%S')
+
+args=(
+	-D docs
+	-a date="$date"
+	-a allow-uri-read
+	-a hours_mentor="$hours_mentor"
+	-a hours_self="$hours_self"
+	-a hours_total="$hours_total"
+	-a hours_week="$hours_week"
+)
+
+parent=$(basename "$(dirname "$PWD")")
+name=$(basename "$PWD")
 
 # HTML
-qx{ asciidoctor \\
-  -D docs \\
-  -a date="$date" \\
-  -a allow-uri-read \\
-  -a hours_mentor="$hours_mentor" \\
-  -a hours_self="$hours_self" \\
-  -a hours_total="$hours_total" \\
-  -a hours_week="$hours_week" \\
-  -o index.html \\
-  ./docs/index.adoc
-};
+asciidoctor "${args[@]}" -o index.html ./docs/index.adoc
 
 # HTML without table of contents
-qx{ asciidoctor \\
-  -D docs \\
-  -a date="$date" \\
-  -a toc! \\
-  -a notoc=true \\
-  -a allow-uri-read \\
-  -a hours_mentor="$hours_mentor" \\
-  -a hours_self="$hours_self" \\
-  -a hours_total="$hours_total" \\
-  -a hours_week="$hours_week" \\
-  -o notoc.html \\
-  ./docs/index.adoc
-};
-
-my $pwd = `pwd`;
-$pwd =~ s/\R$//;
-my ( $parent, $name ) = $pwd =~ m,/([^/]+)/([^/]+)$,m;
+asciidoctor "${args[@]}" -a 'toc!' -a notoc=true -o notoc.html ./docs/index.adoc
 
 # PDF
-qx{ asciidoctor-pdf \\
-  -D docs \\
-  -a date="$date" \\
-  -a allow-uri-read \\
-  -a hours_mentor="$hours_mentor" \\
-  -a hours_self="$hours_self" \\
-  -a hours_total="$hours_total" \\
-  -a hours_week="$hours_week" \\
-  -o "$parent-$name.pdf" \\
-  ./docs/index.adoc
-};
+asciidoctor-pdf "${args[@]}" -o "$parent-$name.pdf" ./docs/index.adoc
 
-#EPUB
-qx{ asciidoctor-epub3 \\
-  -D docs \\
-  -a date="$date" \\
-  -a allow-uri-read \\
-  -a hours_mentor="$hours_mentor" \\
-  -a hours_self="$hours_self" \\
-  -a hours_total="$hours_total" \\
-  -a hours_week="$hours_week" \\
-  -o "$parent-$name.epub" \\
-  ./docs/index.adoc
-};
+# EPUB
+asciidoctor-epub3 "${args[@]}" -o "$parent-$name.epub" ./docs/index.adoc

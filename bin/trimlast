@@ -1,2 +1,8 @@
-#!/usr/bin/perl -i -n
-print if !eof;
+#!/bin/sh
+# Removes the last line of each file in place, or of standard input.
+[ $# -eq 0 ] && exec sed '$d'
+for f in "$@"; do
+	tmp=$(mktemp) || exit 1
+	sed '$d' "$f" >"$tmp" && cat "$tmp" >"$f"
+	rm -f "$tmp"
+done

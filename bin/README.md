@@ -29,7 +29,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[comment](comment)| Same as `gh issue comment "$@"` |
 |[countincol](countincol)| Print lines, then the sum of their second column |
 |[countmin](countmin)| Print lines, then the total of their `(Nm)` minutes |
-|[countmin.tdy](countmin.tdy)| Leftover `perltidy` copy of `countmin` that does no counting |
 |[countweeks](countweeks)| Print lines, then the total of their `(N weeks)` notes |
 |[crnd](crnd)| Set the terminal text to a random RGB color |
 |[cronoji](cronoji)| Print the clock emoji nearest the current time |
@@ -277,7 +276,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[weather](weather)| Show the weather from `wttr.in` |
 |[wiki](wiki)| Search Wikipedia in `lynx` |
 |[win2nixpath](win2nixpath)| Convert Windows paths on input to WSL `/mnt` paths |
-|[ws](ws)| Manage workspace containers (prototype; docs are at the end of the script) |
 |[x](x)| Shortcut for `clip` (not in this repo) |
 |[x_cmds](x_cmds)| List the `x_` command names at the start of input lines |
 |[xmas](xmas)| Random, colorful ASCII Christmas animations |

@@ -1,29 +1,20 @@
-#!/usr/bin/perl
-use v5.26;
-use File::Basename;
-use Cwd;
+#!/usr/bin/env bash
 
-sub get_file {
-}
+# Lists the files in a directory (default: the current one) that changed
+# since the last time this was run for that directory.
 
-my $statedir = $ENV{XDG_STATE_HOME} || $ENV{HOME} . '/.local/state';
-$statedir .= '/changed';
-`mkdir -p "$statedir"`;
+statedir=${XDG_STATE_HOME:-$HOME/.local/state}/changed
+mkdir -p "$statedir"
 
-my $dir  = shift || cwd();
-my $last = $statedir . '/' . `slugify "$dir"`;
-chomp($last);
+dir=${1:-$(pwd -P)}
+last=$statedir/$(slugify "$dir")
 
-not -d $dir and die "$dir isn't a directory";
-$dir !~ m,/$, and $dir = $dir . '/';
+[ -d "$dir" ] || { echo "$dir isn't a directory" >&2; exit 1; }
+[[ $dir == */ ]] || dir=$dir/
 
-my $out;
-if ( not -e "$last" ) {
-    $out = `find "$dir" -type f -not -path '*testdata*'`;
-}
-else {
-    $out = `find "$dir" -newer "$last" -type f -not -path '*testdata*'`;
-}
-$out =~ s,//,/,g;
-print $out;
-`touch "$last"`;
+if [ -e "$last" ]; then
+	find "$dir" -newer "$last" -type f -not -path '*testdata*'
+else
+	find "$dir" -type f -not -path '*testdata*'
+fi | sed 's,//,/,g'
+touch "$last"

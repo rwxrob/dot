@@ -48,12 +48,11 @@ Under WSL2, [`config/wsl/setup`](config/wsl/setup) copies [`wslconfig`](config/w
 Before running any [`install-*`](install) script make sure the system has:
 
 - `/bin/sh` (POSIX 2018, no `ksh`-isms)
-- `/usr/bin/perl` (v5.26 which modern `git` depends on)
 - `git`
 - `curl`
 - `uname`
 
-Note that `perl`—required for any `git` install—is used more efficiently and powerfully than any of the usual handicapped alternatives: `sed`, `awk`, `grep`, `head`, `tail`, `cut`, `tr`, etc.
+The scripts stick to bash, POSIX `sh` and the standard tools (`sed`, `awk`, `grep`, `tr`, etc.) that every Ubuntu and macOS machine has. `perl` is discouraged: only `fishies`, `xmas`, `pae`, `ppae` and `ppie` still use it (it comes with `git` anyway).
 
 In true Unix fashion, many of the scripts in [`bin/`](bin) depend on one another and on the tools the [`install-*`](install) scripts provide.
 

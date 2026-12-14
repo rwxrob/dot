@@ -1,2 +1,3 @@
-#!/usr/bin/perl -pn
-s/; */;\n/g
+#!/bin/sh
+# Starts a new line after every semicolon (and any spaces that follow it).
+awk '{ gsub(/; */, ";\n"); print }' "$@"
