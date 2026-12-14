@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/sh
 go test -coverprofile=/tmp/cover
 go tool cover -html=/tmp/cover -o /tmp/cover.html
 # mark the uncovered (cov0) and covered (cov8) spans so lynx can show them

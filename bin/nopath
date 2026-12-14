@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/sh
 cmd=$(which "$1")
 shift
 export PATH=

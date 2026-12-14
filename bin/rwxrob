@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/sh
 
 url="https://github.com/rwxrob/rwxrob/search?q=$(urlencode $*)"
 

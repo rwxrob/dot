@@ -1,2 +1,2 @@
-#!/usr/bin/env bash
+#!/bin/sh
 exec gh issue edit --add-label "$1" "$2"

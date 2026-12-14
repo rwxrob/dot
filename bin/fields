@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/sh
 
 # Prints the chosen fields of each line of standard input, joined by spaces.
 #

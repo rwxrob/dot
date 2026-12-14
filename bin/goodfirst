@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/sh
 #!/bin/bash
 
 exec gh issue create --label "enhancement,help wanted,good first issue"

@@ -1,2 +1,2 @@
-#!/usr/bin/env bash
+#!/bin/sh
 exec basenc -d -w 0 --base2lsbf < /dev/stdin

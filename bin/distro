@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/sh
 
 # Will detect one of the following OS family and distro combinations:
 #
