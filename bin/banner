@@ -34,7 +34,14 @@ while :; do
 		printf '%s' "$clear"
 	fi
 	size=$now
+	art=$(printf '%s\n' "$what" | figl)
+	height=$(printf '%s\n' "$art" | wc -l)
+	# blank lines above the text put it in the vertical center of the pane
+	rows=${now%% *}
+	pad=0
+	[[ $rows =~ ^[0-9]+$ ]] && ((rows > height)) && pad=$(((rows - height) / 2))
 	printf '%s' "$top"
-	printf '%s\n' "$what" | figl | lolcat -f
+	for ((i = 0; i < pad; i++)); do echo; done
+	printf '%s\n' "$art" | lolcat -f
 	sleep 1
 done
