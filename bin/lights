@@ -59,9 +59,9 @@ trap 'resized=1' WINCH
 
 printf '\e[?25l' # hide the cursor
 
-while [ "$stop" = 0 ]; do
+while [[ "$stop" = 0 ]]; do
 	clear=
-	if [ "$resized" = 1 ]; then
+	if [[ "$resized" = 1 ]]; then
 		resized=0
 		rows=$(height)
 		clear=$'\e[2J'

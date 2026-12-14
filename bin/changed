@@ -9,10 +9,10 @@ mkdir -p "$statedir"
 dir=${1:-$(pwd -P)}
 last=$statedir/$(slugify "$dir")
 
-[ -d "$dir" ] || { echo "$dir isn't a directory" >&2; exit 1; }
+[[ -d "$dir" ]] || { echo "$dir isn't a directory" >&2; exit 1; }
 [[ $dir == */ ]] || dir=$dir/
 
-if [ -e "$last" ]; then
+if [[ -e "$last" ]]; then
 	find "$dir" -newer "$last" -type f -not -path '*testdata*'
 else
 	find "$dir" -type f -not -path '*testdata*'

@@ -3,7 +3,7 @@
 # Prints test stubs for the functions and methods in a Go file.
 
 arg=${1/.go/}
-[ -f "$arg.go" ] || { echo "File not found: $arg.go" >&2; exit 1; }
+[[ -f "$arg.go" ]] || { echo "File not found: $arg.go" >&2; exit 1; }
 
 while IFS= read -r line; do
 	[[ $line =~ ^func\ +(\([[:alnum:]_]+\ +\*?([[:alnum:]_]+)\))?\ *([[:alnum:]_]+) ]] || continue

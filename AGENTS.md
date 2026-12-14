@@ -52,6 +52,7 @@
 - Run `./check` before committing; it must pass (syntax, `shellcheck` errors, `rumdl`, and the rules it enforces). `git add` new files first, since it only sees what git knows about
 - Never create a dependency on anything a standard Ubuntu or macOS machine lacks, unless it is absolutely necessary; if bash or POSIX `sh` (with the standard tools) can do the job, use that, not Perl, Python, Ruby or anything installed from elsewhere. A script that needs an extra tool must say so, and the tool gets its own `install-*` script
 - Perl is discouraged: write new scripts in bash or POSIX `sh`, and `sed` and `awk` are acceptable. Only `fishies`, `xmas`, `pae`, `ppae` and `ppie` (and `bin/deprecated/`) stay in Perl on purpose
+- In bash scripts (`#!/usr/bin/env bash`), always use the safer `[[` and `]]` instead of `[` and `]`; POSIX `sh` scripts have no `[[`, so they keep `[` and `]`
 - Never use `CDPATH`; `cdd` in `config/bash/bashrc` (roots in `$CDD`) does that job without changing plain `cd`
 - Paths use lowercase `repos`, never `Repos` (macOS ignores the difference, Linux does not)
 - `bin/open` shadows the system `open`, so it must stay a drop-in: every option and path passes straight through

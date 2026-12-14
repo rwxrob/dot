@@ -15,7 +15,7 @@ curon=$'\e[?25h'
 top=$'\e[H'
 
 what=$*
-if [ -z "$what" ]; then
+if [[ -z "$what" ]]; then
 	read -r -p "Text: " what
 fi
 
@@ -30,7 +30,7 @@ size=
 while :; do
 	# clear after a resize, or the text centered for the old width stays behind
 	now=$({ stty size </dev/tty; } 2>/dev/null)
-	if [ -z "$size" ] || [ "$now" != "$size" ]; then
+	if [[ -z "$size" ]] || [[ "$now" != "$size" ]]; then
 		printf '%s' "$clear"
 	fi
 	size=$now

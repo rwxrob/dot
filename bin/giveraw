@@ -15,7 +15,7 @@ raw_url=${raw_url%.git} # Corrected to use %.git
 
 # Add HEAD and the file path
 file_path=$1
-if [ -z "$file_path" ]; then
+if [[ -z "$file_path" ]]; then
 	echo "Usage: $0 <file-path>"
 	exit 1
 fi

@@ -11,12 +11,12 @@ command -v "$proggy" >/dev/null 2>&1 || { echo "$proggy not found" >&2; exit 1; 
 command -v lolcat >/dev/null 2>&1 || { echo 'lolcat not found' >&2; exit 1; }
 
 what=$*
-if [ -z "$what" ]; then
+if [[ -z "$what" ]]; then
 	read -r -p "Text: " what
 fi
 
 # lights stays short, so it goes on top (this pane) with the text under it
-if [ "$proggy" = lights ]; then
+if [[ "$proggy" = lights ]]; then
 	top=${TMUX_PANE:?not inside tmux}
 	bottom=$(tmux split-window -v -t "$top" -P -F '#{pane_id}')
 	tmux resize-pane -t "$top" -y 9
