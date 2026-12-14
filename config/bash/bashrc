@@ -460,6 +460,8 @@ alias env='env -u LESS_TERMCAP_mb -u LESS_TERMCAP_md -u LESS_TERMCAP_me -u LESS_
 alias more="less -R"
 alias gitl="git log -n 5 --graph --decorate --oneline"
 alias reload='exec $SHELL -l'
+alias sed='sed -E' # extended regular expressions, as awk has
+alias grep='grep -F' # fixed strings; egrep (a system command) is the regex one
 alias tunap='netstat -tunap'
 alias tulnp='ss -tulnp'
 
