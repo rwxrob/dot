@@ -3,6 +3,7 @@
 ## General
 
 - Automatically update this AGENTS.md file when new preferences, conventions, or context are established for this repo
+- This repo is a model for teaching others how to create and manage their own dot files repos, so favor clarity, portability and good habits over cleverness: explain the why in comments and docs, keep everything personal (identity, keys, machine settings) out of the tracked files and in the untracked, per-machine places this file describes, and keep it easy for a newcomer to read, copy and adapt
 
 ## OpenCode global rules
 
