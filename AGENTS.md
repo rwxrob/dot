@@ -37,6 +37,10 @@
 - GitHub shortcuts are `gh` aliases in `config/gh/config.yml` (`gh new`, `gh ls`, `gh del`, `gh ai`, `gh mood`, `gh squash`, `gh protect`), not shell aliases; a shell function only where the directory must change. `gh del` must always ask for confirmation, and an alias must not reuse a built-in command name
 - Scripts and `gh` aliases that need the GitHub owner should ask `gh api user -q .login` or use `$GITUSER`, not `$USER`
 
+## Timers
+
+- `timebox` counts down (90 minutes by default) and then covers every monitor with a flashing alert and a looping alarm; under WSL2 it does this through `powershell.exe`, elsewhere it rings the terminal bell. The alert closes only on a mouse click, never on a key, because Esc and Enter are too easy to hit in vim. Test it with a short time such as `timebox 5s`, and never run a test in the background, which ignores Ctrl-C and leaves the alert to fire later
+
 ## Cryptography
 
 - Assume post-quantum algorithms are needed for everything: choose a post-quantum or hybrid option (such as `mlkem768x25519-sha256` or `ssh-mldsa44-ed25519`) wherever the tools and services in use support it, never generate RSA keys, and never turn a post-quantum default off

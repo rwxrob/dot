@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+# Counts down in the terminal, then takes over the screen with a flashing
+# alert and a looping alarm until you click it, like a game notification.
+#
+#   timebox [TIME [MESSAGE]]
+#
+# TIME is a number of minutes (default 90), or a number ending in s or m, so
+# `timebox 5s` is a quick test. Press Ctrl-C to cancel.
+#
+# The alert is shown on WSL2 through PowerShell, covering every monitor and
+# sounding at the Windows volume. It closes only on a mouse click, because the
+# keys are too easy to hit by accident (Esc in vim, for one). Anywhere else
+# it rings the terminal bell until interrupted.
+
+time=${1:-90}
+message=${2:-Time is up}
+
+case $time in
+*s) seconds=${time%s} ;;
+*m) seconds=$((${time%m} * 60)) ;;
+*) seconds=$((time * 60)) ;;
+esac 2>/dev/null
+if [[ ! $seconds =~ ^[0-9]+$ ]] || ((seconds < 1)); then
+	echo "usage: timebox [TIME [MESSAGE]]  (TIME: minutes, or Ns or Nm)" >&2
+	exit 2
+fi
+
+alert_wsl2() {
+	local ps encoded system
+	system=$(wslpath -u 'C:\Windows')
+	read -r -d '' ps <<'EOF' || true
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+$screen = [Windows.Forms.SystemInformation]::VirtualScreen
+$form = New-Object Windows.Forms.Form
+$form.FormBorderStyle = 'None'
+$form.StartPosition = 'Manual'
+$form.Bounds = $screen
+$form.TopMost = $true
+$form.ShowInTaskbar = $false
+$form.BackColor = [Drawing.Color]::Red
+$label = New-Object Windows.Forms.Label
+$label.Text = '@MESSAGE@' + [Environment]::NewLine + '(click to dismiss)'
+$label.Dock = 'Fill'
+$label.TextAlign = 'MiddleCenter'
+$label.ForeColor = [Drawing.Color]::White
+$label.Font = New-Object Drawing.Font('Segoe UI', 64, [Drawing.FontStyle]::Bold)
+$form.Controls.Add($label)
+$sound = 'C:\Windows\Media\Alarm05.wav'
+$player = $null
+if (Test-Path $sound) {
+  $player = New-Object Media.SoundPlayer $sound
+  $player.PlayLooping()
+}
+$flash = New-Object Windows.Forms.Timer
+$flash.Interval = 400
+$flash.Add_Tick({
+  if ($form.BackColor -eq [Drawing.Color]::Red) { $form.BackColor = [Drawing.Color]::Black }
+  else { $form.BackColor = [Drawing.Color]::Red }
+  if ($null -eq $player) { [Media.SystemSounds]::Exclamation.Play() }
+  $form.TopMost = $true
+  $form.Activate()
+})
+$flash.Start()
+$close = { $form.Close() }
+$form.Add_Click($close)
+$label.Add_Click($close)
+$form.Add_Shown({ $form.Activate() })
+[void]$form.ShowDialog()
+$flash.Stop()
+if ($null -ne $player) { $player.Stop() }
+EOF
+	ps=${ps//@MESSAGE@/${message//\'/\'\'}}
+	encoded=$(printf '%s' "$ps" | iconv -f utf-8 -t utf-16le | base64 -w0)
+	# run from a Windows folder so Windows never sees a WSL path as its
+	# current directory
+	(cd "$system" && "$system/System32/WindowsPowerShell/v1.0/powershell.exe" \
+		-NoProfile -Sta -EncodedCommand "$encoded" </dev/null)
+}
+
+alert_bell() {
+	while true; do
+		printf '\a%s\n' "$message"
+		sleep 1
+	done
+}
+
+trap 'printf "\n"; echo "timebox: cancelled" >&2; exit 130' INT
+
+end=$((SECONDS + seconds))
+while ((SECONDS < end)); do
+	left=$((end - SECONDS))
+	printf '\r\033[K%02d:%02d:%02d left' $((left / 3600)) $((left % 3600 / 60)) $((left % 60))
+	sleep 1
+done
+printf '\r\033[K%s\n' "$message"
+
+if grep -qs WSL2 /proc/sys/kernel/osrelease; then
+	alert_wsl2 || alert_bell
+else
+	alert_bell
+fi

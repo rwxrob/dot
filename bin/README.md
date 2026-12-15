@@ -242,6 +242,7 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[telln](telln)| Call `tell` and add a newline (needs `tell`, not in this repo) |
 |[termstuff](termstuff)| Dump variables for terminal ANSI escapes |
 |[tf](tf)| Shortcut for `terraform` |
+|[timebox](timebox)| Count down (default 90 minutes), then flash the screen and sound an alarm until clicked |
 |[tmatrix](tmatrix)| Run `~/.local/bin/tmatrix` in magenta |
 |[tmuxin](tmuxin)| Start TMUX nested inside TMUX |
 |[tmuxinplain](tmuxinplain)| Start nested TMUX with the plain config |
