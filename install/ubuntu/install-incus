@@ -1,0 +1,63 @@
+#!/bin/sh
+set -e
+
+# Incus (https://linuxcontainers.org/incus/) from Ubuntu's own packages, set up
+# so virtual machines and containers can be made from the command line.
+# Optional, and not part of install-all. Safe to run again.
+#
+# What it does:
+#   1. checks the machine (Ubuntu with systemd, and hardware virtualization)
+#   2. installs the incus package, which brings QEMU for virtual machines
+#   3. runs a minimal first-time setup: a storage pool and a NAT bridge
+#      (incusbr0), only if that has not been done
+#   4. adds you to the incus-admin group, so incus works without sudo
+#
+# The group change applies to new logins. Until then, run `newgrp incus-admin`
+# or use sudo.
+#
+# The minimal setup uses plain directories for storage. That works everywhere
+# but copies whole disks when you snapshot a machine; ZFS or Btrfs make
+# snapshots instant, and can be set up later with `incus storage create`.
+
+die() {
+	echo "install-incus: $*" >&2
+	exit 1
+}
+
+[ "$(uname -s)" = Linux ] || die "unsupported system: $(uname -s)"
+command -v apt-get >/dev/null || die "apt-get is required (Ubuntu or Debian)"
+
+# Incus runs as a systemd service, so under WSL2 systemd must be enabled
+[ "$(ps -p 1 -o comm= 2>/dev/null)" = systemd ] ||
+	die "systemd is not running (under WSL2, set systemd=true in /etc/wsl.conf and restart WSL)"
+
+# Containers work without it; virtual machines need it
+if [ ! -e /dev/kvm ]; then
+	echo "install-incus: warning: /dev/kvm is missing, so only containers will work, not virtual machines" >&2
+fi
+
+# Docker adds firewall rules that can stop Incus machines from reaching the
+# network
+if command -v docker >/dev/null; then
+	echo "install-incus: note: Docker is installed; its firewall rules can block Incus networking" >&2
+fi
+
+sudo apt-get update
+sudo apt-get install -y incus
+
+# a first-time setup is needed only once; a storage pool means it was done
+if [ -z "$(sudo incus storage list --format csv 2>/dev/null)" ]; then
+	sudo incus admin init --minimal
+else
+	echo "install-incus: Incus is already initialized"
+fi
+
+user=${SUDO_USER:-$(id -un)}
+if id -nG "$user" | tr ' ' '\n' | grep -qx incus-admin; then
+	echo "install-incus: $user is already in incus-admin"
+else
+	sudo adduser "$user" incus-admin
+	echo "install-incus: added $user to incus-admin; log in again or run 'newgrp incus-admin'"
+fi
+
+sudo incus version
