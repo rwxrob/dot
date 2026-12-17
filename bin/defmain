@@ -6,7 +6,8 @@
 
 # WARNING: does not affect any open PRs against the master branch.
 
-read -p 'Have you read every line of this script and understand exactly what it does? ' confirm
+printf 'Have you read every line of this script and understand exactly what it does? '
+read -r confirm
 if [ "${confirm}" != yes ]; then
   echo "exiting."
   exit
