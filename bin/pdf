@@ -26,7 +26,7 @@ esac
 pdfpath="$PDFS/$1"
 
 # always open using GL in dark (inverted) mode
-if [ -r "$pdfpath" ];then
+if [[ -r "$pdfpath" ]]; then
   #mupdf-gl -I "$pdfpath"  &>/dev/null &
   open "$pdfpath"
 fi

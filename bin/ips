@@ -8,7 +8,7 @@ getnics () {
 
 
 # complete -W "$(ips)" ips
-if [ -z "$1" ]; then
+if [[ -z "$1" ]]; then
   getnics
   exit 0
 fi
