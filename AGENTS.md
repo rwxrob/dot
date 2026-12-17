@@ -58,7 +58,6 @@
 - Paths use lowercase `repos`, never `Repos` (macOS ignores the difference, Linux does not)
 - `bin/open` shadows the system `open`, so it must stay a drop-in: every option and path passes straight through
 - Use `#!/usr/bin/env bash` (`/usr/bin/bash` does not exist on macOS)
-- In Perl, write `` `command -v NAME 2>/dev/null` ``: without the redirect Perl runs it with no shell, which fails on Linux because `command` is a builtin
 - CPAN modules go in `~/perl5` (never `sudo cpan`); what `fishies` needs is installed by `install/{ubuntu,mac}/install-fishies`
 - `figl` (used by `banner`) needs the fonts in `$REPOS/github.com/rwxrob/fonts`; the `install-fishies` scripts clone it if missing, and `figl` asks before cloning it at a terminal; scripts that use those fonts run `figl </dev/null` first, before drawing anything
 - `pbcopy` and `pbpaste` are scripts in `bin/` (not aliases, so scripts can use them) for macOS, WSL2, Wayland and X11; on macOS they pass straight through to the system ones
