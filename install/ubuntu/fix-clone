@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 [[ ! $# == 1 ]] && echo "usage: $0 NEWHOSTNAME" && exit 0
 hostname=$1

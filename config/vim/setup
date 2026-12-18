@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 here=$(cd -- "$(dirname -- "$0")" && { realpath . 2>/dev/null || pwd; })
 
 if [[ -z "$(which vim)" || -z "$(which vimtutor)" ]]; then
