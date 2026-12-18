@@ -81,5 +81,14 @@ if command -v podman >/dev/null 2>&1 && [ -r "$HOME/.local/share/podman/completi
 	ln -sf "$HOME/.local/share/podman/completion" "$out/podman"
 fi
 
+# the Twitch CLI has no completion command, so its file is written by hand
+# and linked from this repo
+here=$(cd "$(dirname "$(realpath "$0")")" && pwd)
+if command -v twitch >/dev/null 2>&1; then
+	ln -sf "$here/completions/twitch" "$out/twitch"
+else
+	skipped="$skipped twitch"
+fi
+
 echo "wrote $made completion files to $out"
 [ -z "$skipped" ] || echo "skipped (not installed):$skipped"
