@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+# Installs the official Twitch CLI (https://github.com/twitchdev/twitch-cli),
+# for working with the Twitch API, as `twitch` with Homebrew. Safe to run again
+# to upgrade. On Ubuntu use ubuntu/install-twitch.
+#
+# Then run `twitch configure` and give it the client ID and secret of your own
+# application from https://dev.twitch.tv/console. Keep them out of this repo.
+
+command -v brew >/dev/null || {
+	echo "install-twitch: Homebrew is required (https://brew.sh)" >&2
+	exit 1
+}
+
+brew install twitchdev/twitch/twitch-cli
+twitch version

@@ -46,7 +46,7 @@
 ## Pruning
 
 - Prune conservatively: move retired scripts to `bin/deprecated/` (off `PATH`) instead of deleting them, and remove their rows from `bin/README.md`
-- The Twitch scripts are retired; nomadirl replaces them, so do not add Twitch tooling back
+- The Twitch scripts are retired; nomadirl replaces them, so do not add Twitch tooling back, except the official Twitch CLI (`install-twitch`), which is for working with the Twitch API
 
 ## Checks and repo rules
 
