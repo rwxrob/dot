@@ -1,0 +1,35 @@
+# bash completion for the Twitch CLI (https://github.com/twitchdev/twitch-cli).
+#
+# The CLI has no `twitch completion bash` command (so config/bash/gen-completions
+# cannot generate this one), but it is built with Cobra, whose hidden
+# `__complete` command answers for any command line: it prints one candidate
+# per line (optionally followed by a TAB and a description) and ends with a line
+# like `:4`, a sum of these directive flags:
+#   2 do not add a space after the candidate   4 do not offer file names
+
+_twitch() {
+	local line out directive cand
+	local -a words
+
+	# everything typed up to the cursor, with a last (empty) word when the
+	# cursor follows a space; --flag=value stays in one piece, unlike COMP_WORDS
+	line=${COMP_LINE:0:COMP_POINT}
+	read -ra words <<<"$line"
+	[[ $line == *[[:space:]] ]] && words+=("")
+
+	out=$("${words[0]}" __complete "${words[@]:1}" 2>/dev/null) || return
+	directive=${out##*$'\n':}
+	[[ $directive =~ ^[0-9]+$ ]] || directive=0
+
+	COMPREPLY=()
+	while IFS= read -r cand; do
+		[[ -z "$cand" || "$cand" == :[0-9]* ]] && continue
+		COMPREPLY+=("${cand%%$'\t'*}")
+	done <<<"${out%$'\n':*}"
+
+	((directive & 2)) && compopt -o nospace
+	((directive & 4)) && compopt +o default
+	return 0
+}
+
+complete -o default -F _twitch twitch
