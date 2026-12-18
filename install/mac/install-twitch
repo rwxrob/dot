@@ -3,7 +3,8 @@ set -e
 
 # Installs the official Twitch CLI (https://github.com/twitchdev/twitch-cli),
 # for working with the Twitch API, as `twitch` with Homebrew. Safe to run again
-# to upgrade. On Ubuntu use ubuntu/install-twitch.
+# to upgrade. On Ubuntu use ubuntu/install-twitch. It also links the bash
+# completion for `twitch`.
 #
 # Then run `twitch configure` and give it the client ID and secret of your own
 # application from https://dev.twitch.tv/console. Keep them out of this repo.
@@ -14,4 +15,10 @@ command -v brew >/dev/null || {
 }
 
 brew install twitchdev/twitch/twitch-cli
+# Tab completion: link the hand-written file from this repo, where
+# bash-completion v2 loads it on the first TAB (see config/bash/completions/twitch)
+here=$(cd "$(dirname "$(realpath "$0")")" && pwd)
+comp=${BASH_COMPLETION_USER_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion}/completions
+mkdir -p "$comp"
+ln -sf "$(cd "$here/../../config/bash/completions" && pwd)/twitch" "$comp/twitch"
 twitch version

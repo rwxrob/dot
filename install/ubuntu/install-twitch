@@ -31,6 +31,13 @@ ver=${tag#v}
 file="twitch-cli_${ver}_Linux_${arch}.tar.gz"
 base="https://github.com/twitchdev/twitch-cli/releases/download/$tag"
 
+# tab completion: link the hand-written file from this repo, where
+# bash-completion v2 loads it on the first TAB (see config/bash/completions/twitch)
+here=$(cd "$(dirname "$(realpath "$0")")" && pwd)
+comp=${BASH_COMPLETION_USER_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion}/completions
+mkdir -p "$comp"
+ln -sf "$(cd "$here/../../config/bash/completions" && pwd)/twitch" "$comp/twitch"
+
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
 cd "$dir"
