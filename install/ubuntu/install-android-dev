@@ -163,6 +163,9 @@ else
 	say "creating virtual phone $AVD_NAME ($device)"
 	echo no | avdmanager create avd -n "$AVD_NAME" -k "$image" -d "$device"
 fi
+# avdmanager defaults to no physical keyboard, so typing on your computer would
+# do nothing in the emulator window
+sed -i 's/^hw\.keyboard *= *no$/hw.keyboard = yes/' "$ANDROID_AVD_HOME/$AVD_NAME.avd/config.ini"
 
 # --------------------------- Android Studio ------------------------------
 
