@@ -1,0 +1,205 @@
+#!/bin/sh
+set -e
+
+# Android app development, set up around the KVM-accelerated emulator.
+# Optional, and not part of install-all. Safe to run again.
+#
+# What it does:
+#   1. checks the machine: Ubuntu, and /dev/kvm (the emulator is far too slow
+#      without it, so a missing /dev/kvm stops the install)
+#   2. asks you to accept Google's license terms (or reads
+#      ANDROID_ACCEPT_LICENSES=yes), once, up front
+#   3. installs the libraries the emulator and Android Studio need, from apt
+#   4. adds you to the kvm group, so the emulator can use /dev/kvm
+#   5. installs JDK 21 (Temurin) in ~/.local/share/jdk-21
+#   6. installs the Android SDK in ~/.local/share/android-sdk: platform-tools
+#      (adb), the emulator, platform and build-tools, and an x86_64 system image
+#   7. makes one virtual phone named after AVD_NAME, if it does not exist yet
+#   8. installs Android Studio in ~/.local/share/android-studio, checked against
+#      the checksum Google publishes, and links it as `android-studio`
+#   9. writes ~/.config/dot/android-env, which puts all of it on PATH
+#
+# Everything except the apt packages and the group change lives in your home
+# directory, so nothing here touches system Java. Android Studio updates itself
+# from inside the IDE; run this again only to repair or add the missing pieces.
+#
+# The group change applies to new logins. Under WSL2 that means closing every
+# terminal and running `wsl --shutdown` from Windows (this script never does
+# that, since it stops every running distribution). Until then the emulator
+# cannot open /dev/kvm.
+#
+# Use it:
+#   . ~/.config/dot/android-env
+#   android-studio &                 # the IDE
+#   emulator -avd activeirl          # the virtual phone, in its own window
+#   adb devices                      # list what is running
+
+# change these to use another Android version or phone name
+API=36
+BUILD_TOOLS=36.0.0
+AVD_NAME=${AVD_NAME:-activeirl}
+
+die() {
+	echo "install-android-dev: $*" >&2
+	exit 1
+}
+
+say() {
+	echo "install-android-dev: $*"
+}
+
+[ "$(uname -s)" = Linux ] || die "unsupported system: $(uname -s)"
+[ "$(uname -m)" = x86_64 ] || die "the x86_64 emulator image needs an x86_64 machine (this is $(uname -m))"
+command -v apt-get >/dev/null || die "apt-get is required (Ubuntu or Debian)"
+
+[ -e /dev/kvm ] ||
+	die "/dev/kvm is missing; the emulator needs it (in a VM, turn on nested virtualization; under WSL2 use Windows 11 with a recent kernel)"
+
+# ------------------------------ licenses ---------------------------------
+# asked before anything long runs, so nothing stops to ask halfway
+
+if [ "${ANDROID_ACCEPT_LICENSES:-}" != yes ]; then
+	[ -t 0 ] || die "run this from a terminal, or set ANDROID_ACCEPT_LICENSES=yes to accept the Android SDK and Android Studio terms (https://developer.android.com/studio/terms)"
+	echo "This installs the Android SDK and Android Studio, which Google licenses under"
+	echo "https://developer.android.com/studio/terms and the SDK license agreements."
+	printf 'Do you accept them? [y/N] '
+	read -r answer
+	case $answer in
+	y | Y | yes | YES) ;;
+	*) die "licenses not accepted; nothing was installed" ;;
+	esac
+fi
+
+# the sudo password is asked once, here, and kept fresh
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+# shellcheck source=install/keep-sudo
+. "$here/../keep-sudo"
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+# ------------------------------- apt -------------------------------------
+
+# first package name that exists, since some were renamed (for example
+# libasound2 became libasound2t64 in Ubuntu 24.04)
+pick() {
+	for p in "$@"; do
+		if apt-cache show "$p" >/dev/null 2>&1; then
+			echo "$p"
+			return
+		fi
+	done
+}
+
+sudo apt-get update
+alsa=$(pick libasound2t64 libasound2)
+# no quotes around $alsa on purpose: empty means "skip it"
+# shellcheck disable=SC2086
+sudo apt-get install -y curl unzip tar libpulse0 libgl1 libnss3 libxcomposite1 \
+	libxcursor1 libxi6 libxtst6 libxrender1 libxkbcommon-x11-0 libxcb-cursor0 \
+	libfreetype6 fontconfig $alsa
+
+# ------------------------------- kvm -------------------------------------
+
+user=${SUDO_USER:-$(id -un)}
+if id -nG "$user" | tr ' ' '\n' | grep -qx kvm; then
+	say "$user is already in the kvm group"
+else
+	sudo adduser "$user" kvm
+	say "added $user to the kvm group; this applies to new logins (under WSL2: close all terminals and run 'wsl --shutdown' from Windows)"
+fi
+
+# ------------------------------- JDK -------------------------------------
+
+share=$HOME/.local/share
+jdk=$share/jdk-21
+if [ -x "$jdk/bin/java" ]; then
+	say "JDK already in $jdk"
+else
+	say "downloading JDK 21"
+	mkdir -p "$jdk"
+	curl -fsSL -o "$tmp/jdk.tgz" "https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jdk/hotspot/normal/eclipse"
+	tar -xzf "$tmp/jdk.tgz" -C "$jdk" --strip-components=1
+fi
+
+# ------------------------------- SDK -------------------------------------
+
+sdk=$share/android-sdk
+if [ -x "$sdk/cmdline-tools/latest/bin/sdkmanager" ]; then
+	say "command-line tools already in $sdk"
+else
+	say "downloading the Android command-line tools"
+	mkdir -p "$sdk/cmdline-tools" "$tmp/cmdline"
+	curl -fsSL -o "$tmp/cmdline.zip" "https://dl.google.com/android/repository/commandlinetools-linux_latest.zip"
+	unzip -q "$tmp/cmdline.zip" -d "$tmp/cmdline"
+	mv "$tmp/cmdline/cmdline-tools" "$sdk/cmdline-tools/latest"
+fi
+
+export JAVA_HOME="$jdk"
+export ANDROID_HOME="$sdk"
+PATH=$jdk/bin:$sdk/cmdline-tools/latest/bin:$sdk/platform-tools:$sdk/emulator:$PATH
+export PATH
+
+# the licenses were accepted above; this records that for sdkmanager
+yes | sdkmanager --licenses >/dev/null 2>&1 || true
+
+image="system-images;android-$API;google_apis;x86_64"
+say "installing SDK packages (the system image is large)"
+sdkmanager "platform-tools" "emulator" "platforms;android-$API" \
+	"build-tools;$BUILD_TOOLS" "$image"
+
+# ------------------------------- AVD -------------------------------------
+
+if avdmanager list avd -c 2>/dev/null | grep -qx "$AVD_NAME"; then
+	say "virtual phone $AVD_NAME already exists"
+else
+	device=medium_phone
+	avdmanager list device -c 2>/dev/null | grep -qx pixel_8 && device=pixel_8
+	say "creating virtual phone $AVD_NAME ($device)"
+	echo no | avdmanager create avd -n "$AVD_NAME" -k "$image" -d "$device"
+fi
+
+# --------------------------- Android Studio ------------------------------
+
+studio=$share/android-studio
+if [ -x "$studio/bin/studio.sh" ]; then
+	say "Android Studio already in $studio (it updates itself from inside the IDE)"
+else
+	say "finding the latest stable Android Studio"
+	page=$(curl -fsSL https://developer.android.com/studio)
+	url=$(printf '%s\n' "$page" |
+		grep -o -E 'https://[A-Za-z0-9./_-]*android-studio-[A-Za-z0-9._-]*-linux\.tar\.gz' | head -n 1)
+	[ -n "$url" ] || die "cannot find the Android Studio download on developer.android.com/studio"
+	say "downloading $url"
+	curl -fsSL -o "$tmp/studio.tgz" "$url"
+	sum=$(sha256sum "$tmp/studio.tgz" | cut -d ' ' -f 1)
+	printf '%s\n' "$page" | grep -q "$sum" ||
+		die "the download's checksum $sum is not listed on developer.android.com/studio"
+	mkdir -p "$studio"
+	tar -xzf "$tmp/studio.tgz" -C "$studio" --strip-components=1
+fi
+mkdir -p "$HOME/.local/bin"
+ln -sf "$studio/bin/studio.sh" "$HOME/.local/bin/android-studio"
+
+# ------------------------------- env -------------------------------------
+
+env=$HOME/.config/dot/android-env
+mkdir -p "$(dirname "$env")"
+cat >"$env" <<EOF
+# Written by install-android-dev; machine-local, never committed.
+# Use it with: . ~/.config/dot/android-env
+export JAVA_HOME="$jdk"
+export ANDROID_HOME="$sdk"
+export PATH=$jdk/bin:$sdk/cmdline-tools/latest/bin:$sdk/platform-tools:$sdk/emulator:\$PATH
+EOF
+say "wrote $env"
+
+# informational: this reports whether the emulator can use KVM right now
+if "$sdk/emulator/emulator" -accel-check 2>&1 | sed 's/^/install-android-dev: /'; then
+	:
+fi
+
+say "done. Next:"
+say "  . ~/.config/dot/android-env"
+say "  android-studio &            # the IDE"
+say "  emulator -avd $AVD_NAME     # the virtual phone"
