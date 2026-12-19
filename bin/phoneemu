@@ -20,7 +20,7 @@ source "$env"
 
 avd=${1:-activeirl}
 
-if pgrep -f -- "-avd $avd( |\$)" >/dev/null; then
+if pgrep -f -- "^[^ ]*(emulator|qemu-system[^ ]*) .*-avd $avd( |\$)" >/dev/null; then
 	echo "phoneemu: $avd is already running"
 	exit 0
 fi
