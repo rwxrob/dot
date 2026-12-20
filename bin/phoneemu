@@ -4,15 +4,7 @@
 # in its own window, without tying up the terminal. Does nothing if that phone
 # is already running. Give another AVD name to start a different one.
 #
-#   phoneemu [avd-name]            (default: activeirl)
-#   phoneemu --height 0.6 [name]   (remember a new window height, then start)
-#
-# The window height is a fraction of the screen height (default 0.75). It is
-# kept in ~/.config/dot/phoneemu-height (machine-local, never committed), and
-# PHONEEMU_HEIGHT=0.5 phoneemu overrides it for one run. The emulator does not
-# keep a window you resize by dragging (it saves "automatic" on exit), so the
-# size is set at every start instead. This only works under WSL2, where the
-# screen height comes from Windows; elsewhere the emulator picks its own size.
+#   phoneemu [avd-name]       (default: activeirl)
 #
 # The emulator's output goes to ~/.local/state/phoneemu.log.
 
@@ -26,18 +18,6 @@ fi
 # shellcheck source=/dev/null
 source "$env"
 
-heightfile=$HOME/.config/dot/phoneemu-height
-if [[ "${1:-}" == --height ]]; then
-	[[ "${2:-}" =~ ^0?\.[0-9]+$|^1(\.0+)?$ ]] || {
-		echo "phoneemu: --height needs a fraction like 0.6" >&2
-		exit 1
-	}
-	mkdir -p "$(dirname "$heightfile")"
-	echo "$2" >"$heightfile"
-	echo "phoneemu: remembered height $2"
-	shift 2
-fi
-
 avd=${1:-activeirl}
 
 if pgrep -f -- "^[^ ]*(emulator|qemu-system[^ ]*) .*-avd $avd( |\$)" >/dev/null; then
@@ -45,26 +25,7 @@ if pgrep -f -- "^[^ ]*(emulator|qemu-system[^ ]*) .*-avd $avd( |\$)" >/dev/null;
 	exit 0
 fi
 
-# The emulator's own -scale option is obsolete; it takes the window size from
-# window.scale in the phone's emulator-user.ini, so set that.
-frac=${PHONEEMU_HEIGHT:-}
-[[ -n "$frac" || ! -r "$heightfile" ]] || frac=$(<"$heightfile")
-frac=${frac:-0.75}
-avddir=$ANDROID_AVD_HOME/$avd.avd
-ini=$avddir/emulator-user.ini
-if [[ -f "$ini" && -f "$avddir/config.ini" ]] &&
-	grep -q WSL2 /proc/sys/kernel/osrelease 2>/dev/null; then
-	lcd=$(sed -n 's/^hw\.lcd\.height *= *//p' "$avddir/config.ini")
-	screen=$(powershell.exe -NoProfile -Command \
-		'Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Height' \
-		2>/dev/null | tr -d '\r')
-	if [[ "$lcd" =~ ^[0-9]+$ && "$screen" =~ ^[0-9]+$ ]]; then
-		scale=$(awk -v s="$screen" -v l="$lcd" -v f="$frac" 'BEGIN { printf "%.6f", s * f / l }')
-		sed -i "s/^window\.scale *=.*/window.scale = $scale/" "$ini"
-	fi
-fi
-
 log=${XDG_STATE_HOME:-$HOME/.local/state}/phoneemu.log
 mkdir -p "$(dirname "$log")"
 setsid nohup emulator -avd "$avd" -no-boot-anim >"$log" 2>&1 &
-echo "phoneemu: starting $avd at $frac of the screen height (log: $log)"
+echo "phoneemu: starting $avd (log: $log)"
