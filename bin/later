@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# usage: later WHEN COMMAND [ARGS...]
+#        later                    (list the waiting jobs)
+#
+# Runs COMMAND once, WHEN from now or at a time of day, using a transient
+# systemd user timer, so there is no `at` daemon to install and run.
+#
+#   later 30m notify-send "tea is ready"
+#   later 2h make backup
+#   later 15:00 ./report
+#   later "tomorrow 09:00" ./standup
+#
+# WHEN is a delay (a number and one of s, m, h or d) or anything GNU `date -d`
+# understands. A bare time that has already passed today means tomorrow.
+#
+# Needs Linux with systemd (on by default in Ubuntu under WSL2). Output goes
+# to the journal: journalctl --user -u UNIT
+# Cancel a job with: systemctl --user stop UNIT.timer
+# (`later` with no arguments lists the units.)
+
+die() {
+	echo "later: $*" >&2
+	exit 1
+}
+
+command -v systemd-run >/dev/null || die "needs systemd (systemd-run not found)"
+
+if [[ $# -eq 0 ]]; then
+	exec systemctl --user list-timers --all 'later-*'
+fi
+
+[[ $# -ge 2 ]] || die "usage: later WHEN COMMAND [ARGS...]"
+
+when=$1
+shift
+
+unit=later-$(date +%s)-$$
+
+# an absolute date is used instead of a bare time, because a bare calendar
+# time in systemd repeats every day and this must run only once
+if [[ $when =~ ^[0-9]+[smhd]$ ]]; then
+	timing=(--on-active="$when")
+else
+	at=$(date -d "$when" +%s 2>/dev/null) || die "cannot understand time: $when"
+	bare='^[0-9:apm. ]+$' # a clock time with no date, like 15:00 or 3pm
+	if ((at <= $(date +%s))) && [[ $when =~ $bare ]]; then
+		at=$(date -d "tomorrow $when" +%s)
+	fi
+	((at > $(date +%s))) || die "that time has already passed: $when"
+	timing=(--on-calendar="$(date -d "@$at" '+%Y-%m-%d %H:%M:%S')")
+fi
+
+# --collect removes the unit once it has run; the timer keeps no state
+exec systemd-run --user --collect --unit="$unit" "${timing[@]}" \
+	--working-directory="$PWD" --setenv=PATH="$PATH" -- "$@"

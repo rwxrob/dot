@@ -132,6 +132,7 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[lastbookmark](lastbookmark)| Print the end of the `lynx` bookmarks file as Markdown |
 |[lastdown](lastdown)| Print the latest download |
 |[lastpic](lastpic)| Print the latest picture, including screenshots |
+|[later](later)| Run a command once, after a delay or at a time of day, with a systemd timer: `later 30m CMD` |
 |[latest](latest)| Print the latest version tag in the repo |
 |[latest-gh-release](latest-gh-release)| Print the tag of a GitHub repo's latest listed release |
 |[lh](lh)| List the level 2 and deeper headings of a Markdown file |
