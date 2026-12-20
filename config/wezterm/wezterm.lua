@@ -35,6 +35,10 @@ send_composed_key_when_right_alt_is_pressed = true,
   colors = {
     cursor_bg = '#928374',
     cursor_border = '#928374',
+    -- High contrast selection so mouse-selected text reads clearly on a
+    -- livestream: black text on a bright yellow background.
+    selection_fg = '#000000',
+    selection_bg = '#fabd2f',
   },
   term = "xterm-256color",
 --  window_decorations = "RESIZE",
