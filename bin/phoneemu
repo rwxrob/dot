@@ -5,6 +5,7 @@
 # is already running. Give another AVD name to start a different one.
 #
 #   phoneemu [avd-name]       (default: activeirl)
+#   PHONEEMU_HEIGHT=0.5 phoneemu     (window height as a fraction of the screen)
 #
 # The emulator's output goes to ~/.local/state/phoneemu.log.
 
@@ -23,6 +24,25 @@ avd=${1:-activeirl}
 if pgrep -f -- "^[^ ]*(emulator|qemu-system[^ ]*) .*-avd $avd( |\$)" >/dev/null; then
 	echo "phoneemu: $avd is already running"
 	exit 0
+fi
+
+# Open the window PHONEEMU_HEIGHT (default 0.75) of the screen's height. The
+# emulator's own -scale option is obsolete; it keeps the window size as
+# window.scale in the phone's emulator-user.ini (-1 means automatic), so set
+# that. The screen height comes from Windows under WSL2; elsewhere the emulator
+# picks its own size.
+frac=${PHONEEMU_HEIGHT:-0.75}
+avddir=$ANDROID_AVD_HOME/$avd.avd
+if [[ -f "$avddir/emulator-user.ini" && -f "$avddir/config.ini" ]] &&
+	grep -q WSL2 /proc/sys/kernel/osrelease 2>/dev/null; then
+	lcd=$(sed -n 's/^hw\.lcd\.height *= *//p' "$avddir/config.ini")
+	screen=$(powershell.exe -NoProfile -Command \
+		'Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Height' \
+		2>/dev/null | tr -d '\r')
+	if [[ "$lcd" =~ ^[0-9]+$ && "$screen" =~ ^[0-9]+$ ]]; then
+		scale=$(awk -v s="$screen" -v l="$lcd" -v f="$frac" 'BEGIN { printf "%.6f", s * f / l }')
+		sed -i "s/^window\.scale *=.*/window.scale = $scale/" "$avddir/emulator-user.ini"
+	fi
 fi
 
 log=${XDG_STATE_HOME:-$HOME/.local/state}/phoneemu.log
