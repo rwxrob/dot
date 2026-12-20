@@ -182,7 +182,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[pdf](pdf)| List or open PDFs in `$PDFS` |
 |[pdgit](pdgit)| Print the directory at or above here that contains `.git` |
 |[pdhas](pdhas)| Search this and parent directories for a file and print its path |
-|[phoneemu](phoneemu)| Start the virtual Android phone in its own window, without tying up the terminal |
 |[pkghas](pkghas)| Find which Debian package owns a file |
 |[powerzones](powerzones)| Print cycling power zones from your FTP, weight and height |
 |[ppae](ppae)| Shortcut for `perl -paE` |
@@ -235,7 +234,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[startminikube](startminikube)| Start Minikube with the QEMU driver |
 |[startvms](startvms)| Start three headless VirtualBox VMs |
 |[stripesc](stripesc)| Strip all ANSI terminal escape sequences |
-|[studio](studio)| Start Android Studio without tying up the terminal; arguments open a project |
 |[swag](swag)| Play the `swag` cutscene full screen |
 |[symlink](symlink)| Force a symbolic link: `symlink LINK TARGET` |
 |[sysderrors](sysderrors)| List failed systemd units (uses `sudo`) |
