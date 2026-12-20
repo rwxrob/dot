@@ -194,6 +194,9 @@ function! s:Colors()
   hi Todo ctermbg=236 ctermfg=darkred
   hi IncSearch ctermbg=236 cterm=NONE ctermfg=darkred
   hi MatchParen ctermbg=236 ctermfg=darkred
+  " high contrast selection (black on bright yellow) for livestreams;
+  " same colors as WezTerm, tmux and OpenCode selections
+  hi Visual ctermfg=black ctermbg=214 cterm=NONE guifg=#000000 guibg=#fabd2f gui=NONE
   hi SignColumn ctermbg=NONE " make gutter less annoying
   hi WinBar ctermfg=black ctermbg=NONE cterm=NONE
 endfunction
