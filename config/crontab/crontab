@@ -1,0 +1,20 @@
+# Each job line has five time fields, then the command to run:
+#
+#  ┌───────────── minute        (0-59)
+#  │ ┌─────────── hour          (0-23)
+#  │ │ ┌───────── day of month  (1-31)
+#  │ │ │ ┌─────── month         (1-12 or jan-dec)
+#  │ │ │ │ ┌───── day of week   (0-7 or sun-sat; 0 and 7 are Sunday)
+#  │ │ │ │ │
+#  * * * * *  command to run
+#
+# Special characters:
+#   *      every value          */5    every 5th value
+#   1,15   a list of values     9-17   a range of values
+#
+# Examples:
+#   30 7 * * 1-5   /path/to/script   7:30 every weekday
+#   0 */2 * * *    /path/to/script   every 2 hours, on the hour
+#   0 0 1 * *      /path/to/script   midnight on the 1st of each month
+
+* * * * * echo hello
