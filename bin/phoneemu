@@ -5,7 +5,7 @@
 # is already running. Give another AVD name to start a different one.
 #
 #   phoneemu [avd-name]       (default: activeirl)
-#   PHONEEMU_HEIGHT=0.5 phoneemu     (window height as a fraction of the screen)
+#   PHONEEMU_HEIGHT=0.5 phoneemu     (resize: window height as a fraction of the screen)
 #
 # The emulator's output goes to ~/.local/state/phoneemu.log.
 
@@ -26,22 +26,25 @@ if pgrep -f -- "^[^ ]*(emulator|qemu-system[^ ]*) .*-avd $avd( |\$)" >/dev/null;
 	exit 0
 fi
 
-# Open the window PHONEEMU_HEIGHT (default 0.75) of the screen's height. The
-# emulator's own -scale option is obsolete; it keeps the window size as
-# window.scale in the phone's emulator-user.ini (-1 means automatic), so set
-# that. The screen height comes from Windows under WSL2; elsewhere the emulator
-# picks its own size.
-frac=${PHONEEMU_HEIGHT:-0.75}
+# Remember the window size: the emulator saves it as window.scale in the phone's
+# emulator-user.ini when it closes (-1 means never sized). So only set a size
+# when none was saved yet (3/4 of the screen height, found through Windows under
+# WSL2), or when PHONEEMU_HEIGHT is given, as a fraction of the screen height.
+# The emulator's own -scale option is obsolete.
 avddir=$ANDROID_AVD_HOME/$avd.avd
-if [[ -f "$avddir/emulator-user.ini" && -f "$avddir/config.ini" ]] &&
+ini=$avddir/emulator-user.ini
+saved=$(sed -n 's/^window\.scale *= *//p' "$ini" 2>/dev/null)
+if [[ -f "$ini" && -f "$avddir/config.ini" ]] &&
+	[[ -n "${PHONEEMU_HEIGHT:-}" || "$saved" == -1* ]] &&
 	grep -q WSL2 /proc/sys/kernel/osrelease 2>/dev/null; then
+	frac=${PHONEEMU_HEIGHT:-0.75}
 	lcd=$(sed -n 's/^hw\.lcd\.height *= *//p' "$avddir/config.ini")
 	screen=$(powershell.exe -NoProfile -Command \
 		'Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Height' \
 		2>/dev/null | tr -d '\r')
 	if [[ "$lcd" =~ ^[0-9]+$ && "$screen" =~ ^[0-9]+$ ]]; then
 		scale=$(awk -v s="$screen" -v l="$lcd" -v f="$frac" 'BEGIN { printf "%.6f", s * f / l }')
-		sed -i "s/^window\.scale *=.*/window.scale = $scale/" "$avddir/emulator-user.ini"
+		sed -i "s/^window\.scale *=.*/window.scale = $scale/" "$ini"
 	fi
 fi
 
