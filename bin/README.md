@@ -218,7 +218,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[weather](weather)| Show the weather from `wttr.in` |
 |[wiki](wiki)| Search Wikipedia in `lynx` |
 |[win2nixpath](win2nixpath)| Convert Windows paths on input to WSL `/mnt` paths |
-|[x](x)| Shortcut for `clip` (not in this repo) |
 |[xmas](xmas)| Random, colorful ASCII Christmas animations |
 |[yqdiff](yqdiff)| This script reliably compares the differences between two YAML files |
 |[yt-transcribe](yt-transcribe)| Download English auto-subtitles for a video into the downloads folder |
