@@ -6,8 +6,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 | Script | Description |
 | - | - |
 |[ageof](ageof)| Prints seconds since first argument was last modified |
-|[allcow](allcow)| Cycle through display of all different cows |
-|[allfigl](allfigl)| Cycle through display of all different figlet fonts |
 |[ask](ask)| Run `opencode` from `~/.local/share/ask`, continuing the last session |
 |[banner](banner)| Colorful text banner in `figlet` futura font |
 |[bannerfishies](bannerfishies)| Banner with fishies in TMUX pane |
@@ -143,7 +141,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[push](push)| Run `git push` and report failure |
 |[pwdname](pwdname)| Print the name of the current directory |
 |[quotes](quotes)| Opens the default quotes file with vim. Prompts to commit. |
-|[randcol](randcol)| Print a random basic terminal color code |
 |[regrepos](regrepos)| List repositories in a local container registry |
 |[remotetags](remotetags)| List tags on the `origin` remote |
 |[resolvtog](resolvtog)| Toggle commented `NET:` blocks in `/etc/resolv.conf` (uses `sudo`) |
