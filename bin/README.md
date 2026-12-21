@@ -172,7 +172,7 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[onchange](onchange)| Run a command repeatedly while `changed` reports changes |
 |[opacity](opacity)| Set the Alacritty background opacity |
 |[open](open)| Drop-in for the system `open`: passes options and paths through, adds `https://` to bare URLs |
-|[openlastvid](openlastvid)| Open an MKV found in `~/Movies` (the last listed, not necessarily the newest) |
+|[openlastvid](openlastvid)| Open the newest MKV in `$VIDEOS` (or `~/Movies`, `~/Videos`) on macOS or Linux |
 |[origins](origins)| List the URLs of the `origin` remote |
 |[outline1](outline1)| Keep only input lines that start with `*` |
 |[pae](pae)| Shortcut for `perl -aE` |

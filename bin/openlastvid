@@ -1,4 +1,26 @@
-#!/bin/sh
-# TODO make aware of linux or mac
-last=$(find ~/Movies/ -name '*.mkv' |tail -1)
+#!/usr/bin/env bash
+# usage: openlastvid
+# Opens the newest .mkv recording; works on macOS and Linux.
+
+# $VIDEOS wins (bashrc sets it to ~/Movies), then the usual per-OS folders
+dir=${VIDEOS:-}
+if [[ -z "$dir" || ! -d "$dir" ]]; then
+	for dir in "$HOME/Movies" "$HOME/Videos"; do
+		[[ -d "$dir" ]] && break
+	done
+fi
+[[ -d "$dir" ]] || {
+	echo "openlastvid: no videos folder found" >&2
+	exit 1
+}
+
+last=
+for f in "$dir"/*.mkv; do
+	[[ -e "$f" ]] || continue
+	[[ -z "$last" || "$f" -nt "$last" ]] && last=$f
+done
+[[ -n "$last" ]] || {
+	echo "openlastvid: no .mkv files in $dir" >&2
+	exit 1
+}
 exec open "$last"

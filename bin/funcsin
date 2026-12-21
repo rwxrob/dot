@@ -1,7 +1,8 @@
-#!/bin/sh
+#!/usr/bin/env bash
+# usage: funcsin FILE
+# Lists the shell function names in a file, without starting any process.
 
-#TODO rewrite without subprocs
-
-egrep '^[-_[:alpha:]]+ ?\(' $1 | while read line; do
-  echo ${line%%[ (]*}
-done
+re='^([-_[:alpha:]]+) ?\('
+while IFS= read -r line; do
+	[[ "$line" =~ $re ]] && echo "${BASH_REMATCH[1]}"
+done <"$1"
