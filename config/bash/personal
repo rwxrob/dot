@@ -42,8 +42,8 @@ _have neo && alias neo="neo -D -c gold"
 
 # my own commands that complete themselves (nothing runs until you press TAB)
 owncomp=(
-	pdf zet yt gl auth pomo config live sshkey x clip
-	./build build b ./k8sapp k8sapp ./setup ./cmd run ./run
+	zet yt auth pomo config live clip
+	./build build b ./setup ./cmd ./run
 	foo ./foo cmds ./cmds z bon openapi obs vault var sunrise multicall
 	kimono tag cm ytwee xmas gooc
 )
