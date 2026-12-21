@@ -17,21 +17,14 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[later](later)| Run a command once, after a delay or at a time of day, with a systemd timer: `later 30m CMD` |
 |[lights](lights)| Blinking holiday lights in the terminal |
 |[lynx](lynx)| Run `lynx` with a custom user agent and your config |
-|[nopath](nopath)| Run a command with an empty `PATH` |
-|[path](path)| Print each `PATH` entry on its own line |
 |[pbcopy](pbcopy)| Copy standard input to the clipboard on macOS, WSL2 and desktop Linux |
 |[pbpaste](pbpaste)| Print the clipboard on macOS, WSL2 and desktop Linux |
 |[ppp](ppp)| Print `/tmp/buf` (see `ddd` and `yyy`) |
-|[preview](preview)| Serve `./docs` or the current directory with `browser-sync` |
 |[pubkey](pubkey)| Print your Ed25519 SSH public key |
-|[semver-sort](semver-sort)| Sorts simple semantic versions. |
 |[urlencode](urlencode)| URL-encode arguments or input lines |
 |[userdir](userdir)| Print the real downloads or pictures folder (on the Windows side under WSL2) |
 |[vic](vic)| Edit a command found in PATH (names the tmux window when inside tmux) |
-|[vimcheat](vimcheat)| Print a short Vim text object cheat sheet |
 |[watchcow](watchcow)| Show a new fortune from a cow every 10 seconds |
-|[win2nixpath](win2nixpath)| Convert Windows paths on input to WSL `/mnt` paths |
 |[xmas](xmas)| Random, colorful ASCII Christmas animations |
-|[yqdiff](yqdiff)| This script reliably compares the differences between two YAML files |
 |[yt-transcribe](yt-transcribe)| Download English auto-subtitles for a video into the downloads folder |
 |[yyy](yyy)| Copy input to `/tmp/buf` and the clipboard (if `pbcopy` exists) while printing it |
