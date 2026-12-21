@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+# ffmpeg, which the clip and recording scripts (mkv2mp4, tohd) call. It is
+# apt's own package, but gets its own script so it can be installed alone.
+
+if command -v ffmpeg >/dev/null; then
+	echo "install-ffmpeg: already installed"
+	exit 0
+fi
+
+sudo apt-get -y install ffmpeg

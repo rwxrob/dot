@@ -16,7 +16,8 @@ The only things that ask you anything are the `sudo` password, **once, at the ve
 | [`ubuntu/install-tools`](ubuntu/install-tools) | `gh`, `jira`, `dtctl`, `pandoc` and `pomo` |
 | [`ubuntu/install-containers`](ubuntu/install-containers) | `kubectl`, `helm` and `k9s` |
 | [`ubuntu/install-terminal-fun`](ubuntu/install-terminal-fun) | `cowsay`, `fortune`, the fishies aquarium and `neo` |
-| [`ubuntu/install-media`](ubuntu/install-media) | `mpv` and `ffmpeg` |
+| [`ubuntu/install-media`](ubuntu/install-media) | `mpv` and `ffmpeg` (through `install-ffmpeg`) |
+| [`ubuntu/install-ffmpeg`](ubuntu/install-ffmpeg), [`mac/install-ffmpeg`](mac/install-ffmpeg) | `ffmpeg` alone, with `apt` or `brew` (not part of `install-core`) |
 
 On macOS, `install-core` runs Homebrew, Neovim, [`mac/install-jira-cli`](mac/install-jira-cli) and [`mac/install-sshpass`](mac/install-sshpass) (Ubuntu gets `sshpass` from apt); the other groups are Ubuntu only so far.
 
