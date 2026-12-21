@@ -1,7 +1,8 @@
 # Scripts
 
 Small standalone commands that go on your `PATH` (`bashrc` adds this
-directory). Retired scripts live in [`deprecated`](deprecated).
+directory). Retired scripts live in [`deprecated`](deprecated), mostly because
+agentic AI now does what they did (see its README).
 
 | Script | Description |
 | - | - |
