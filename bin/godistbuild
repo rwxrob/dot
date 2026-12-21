@@ -8,18 +8,18 @@ godistbuild () {
   declare log="$dir/build.log"
   rm -rf "$dir"
   mkdir "$dir"
-  cd "$dir"
-  >| $log # truncate
+  cd "$dir" || return
+  : >| "$log" # truncate
   for dist in $(go tool dist list); do
     [[ ! -d $dist ]] && mkdir -p $dist
     declare os=${dist%/*}
     declare arch=${dist#*/}
     echo "BUILDING: $os-$arch" | tee -a $log
-    cd $dist
+    cd "$dist" || return
     GOOS=$os GOARCH=$arch go build $relpath  >> $log 2>&1
     echo >> $log
-    cd - &>/dev/null
+    cd - &>/dev/null || return
   done
 }
 
-godistbuild $*
+godistbuild "$@"
