@@ -3,4 +3,7 @@ set -e
 
 # Video and audio tools the clip and recording scripts call.
 
-sudo apt-get -y install mpv ffmpeg
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+
+sudo apt-get -y install mpv
+"$here/install-ffmpeg"

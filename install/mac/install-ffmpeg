@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+# ffmpeg, which the clip and recording scripts (mkv2mp4, tohd) call.
+
+if command -v ffmpeg >/dev/null; then
+	echo "install-ffmpeg: already installed"
+	exit 0
+fi
+
+brew install ffmpeg
