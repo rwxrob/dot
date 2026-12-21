@@ -555,7 +555,6 @@ fi
 
 if _have terraform; then
 	complete -C "$(command -v terraform)" terraform
-	complete -C "$(command -v terraform)" tf
 fi
 
 # -------------------- personalized configuration --------------------
