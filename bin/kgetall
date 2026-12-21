@@ -3,7 +3,7 @@
 x.getall() {
   _filter "$@" && return $?
   for i in "$@"; do
-    k get all -n "$i" > "$i".yaml 2>&1
+    kubectl get all -n "$i" > "$i".yaml 2>&1
   done
 }
 
