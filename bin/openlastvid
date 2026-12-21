@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # usage: openlastvid
-# Opens the newest .mkv recording; works on macOS and Linux.
+# Opens the newest video (mkv, mp4, mov, webm and the like); works on macOS
+# and Linux.
 
 # $VIDEOS wins (bashrc sets it to ~/Movies), then the usual per-OS folders
 dir=${VIDEOS:-}
@@ -14,13 +15,14 @@ fi
 	exit 1
 }
 
+# match extensions in any letter case, and only for this loop
+shopt -s nocaseglob nullglob
 last=
-for f in "$dir"/*.mkv; do
-	[[ -e "$f" ]] || continue
+for f in "$dir"/*.{mkv,mp4,mov,m4v,webm,avi,flv,wmv,mpg,mpeg,ts}; do
 	[[ -z "$last" || "$f" -nt "$last" ]] && last=$f
 done
 [[ -n "$last" ]] || {
-	echo "openlastvid: no .mkv files in $dir" >&2
+	echo "openlastvid: no videos in $dir" >&2
 	exit 1
 }
 exec open "$last"
