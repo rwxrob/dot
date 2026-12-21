@@ -1,4 +1,5 @@
 #!/bin/sh
+set -e
 
 if [ -z "$(which pip3)"  ]; then
   echo "Warning, doesn't look like you have pip3 installed."

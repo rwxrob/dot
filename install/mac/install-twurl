@@ -1,2 +1,3 @@
 #!/bin/sh
+set -e
 sudo gem install twurl
