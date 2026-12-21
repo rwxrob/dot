@@ -23,7 +23,7 @@ printf '%s%s' "$clear" "$curoff"
 
 while :; do
 	printf '%s%s%s' "$curoff" "$clear" "$top"
-	fortune | cowsay -W 50 -f "$cow" | indent 15 | lolcat -ft | cat
+	fortune | cowsay -W 50 -f "$cow" | sed "s/^/               /" | lolcat -ft | cat
 	sleep 10 &
 	wait $!
 done
