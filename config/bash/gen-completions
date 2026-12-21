@@ -53,20 +53,6 @@ if [ -f "$out/kubectl" ] && command -v kubectl >/dev/null 2>&1; then
 	kubectl cnpg completion bash >>"$out/kubectl" 2>/dev/null || true
 fi
 
-# aliases need their own file since the loader looks up the typed name
-if [ -f "$out/kubectl" ]; then
-	cat >"$out/k" <<-'EOM'
-		. "${BASH_SOURCE[0]%/*}/kubectl"
-		complete -o default -F __start_kubectl k
-	EOM
-fi
-if [ -f "$out/minikube" ]; then
-	cat >"$out/mk" <<-'EOM'
-		. "${BASH_SOURCE[0]%/*}/minikube"
-		complete -o default -F __start_minikube mk
-	EOM
-fi
-
 # ansible tools all use argcomplete
 if command -v register-python-argcomplete3 >/dev/null 2>&1; then
 	for c in ansible ansible-config ansible-console ansible-doc \

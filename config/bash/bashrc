@@ -449,7 +449,6 @@ alias tree='tree -a -I .git'
 alias ip='ip -c'
 alias '?'=ask
 alias '??'=duck
-alias '???'=google
 alias '????'=bing
 alias ls='ls -h --color=auto'
 alias free='free -h'
