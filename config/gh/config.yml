@@ -9,8 +9,6 @@ aliases:
     ls: repo list -L 5000
     # asks you to type the name; never add --yes or go back to calling the API
     del: repo delete
-    # Copilot with AGENTS.md as context (bin/ghc)
-    ai: '!ghc'
     squash: pr merge --squash --delete-branch
     # gh protect [OWNER/REPO]: squash-only merging and a ruleset requiring PRs,
     # signed commits and linear history on the default branch (current repo if

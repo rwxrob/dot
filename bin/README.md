@@ -11,7 +11,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[bannerfishies](bannerfishies)| Banner with fishies in TMUX pane |
 |[bannerlights](bannerlights)| `lights` in a TMUX pane on top with a banner under it |
 |[bannerneo](bannerneo)| Banner with `neo` in TMUX pane |
-|[bannerwatchcow](bannerwatchcow)| Banner with `watchcow` in TMUX pane |
 |[batc](batc)| Find command in PATH and send to `bat` |
 |[battery](battery)| Print battery usage on Linux or macOS |
 |[bullets](bullets)| Joins all fields of line with bullets |
@@ -20,13 +19,11 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[countincol](countincol)| Print lines, then the sum of their second column |
 |[countmin](countmin)| Print lines, then the total of their `(Nm)` minutes |
 |[countweeks](countweeks)| Print lines, then the total of their `(N weeks)` notes |
-|[cronoji](cronoji)| Print the clock emoji nearest the current time |
 |[datepath](datepath)| Print a date (anything `date -d` accepts) as a `YYYY/MM/DD` path |
 |[ddd](ddd)| Save standard input to `/tmp/buf` (see `ppp`) |
 |[defmain](defmain)| Uses a custom gh defmain alias to rename simple repos with no open PRs |
 |[distro](distro)| Detect the OS family and distro |
 |[dockerclean](dockerclean)| Remove all stopped Docker containers (uses `sudo`) |
-|[doh](doh)| Print Homer Simpson ASCII art with "DOH!" |
 |[dprune](dprune)| Remove all unused Docker data and images without asking |
 |[dquote](dquote)| Wrap each input line in double quotes and add a comma |
 |[dstopall](dstopall)| Stop all running Docker containers |
@@ -39,9 +36,7 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[fishies](fishies)| Aquarium animation in ASCII art (Asciiquarium with a transparent background) |
 |[fixapost](fixapost)| Replace curly quotes and apostrophes with straight ones |
 |[fmttable](fmttable)| Filter that formats Markdown tables to be readable as text |
-|[ghc](ghc)| Start GitHub Copilot CLI, giving it `AGENTS.md` if present |
 |[ghtable](ghtable)| Turn pipe-separated lines into a Markdown table with centered columns |
-|[gidof](gidof)| Print the group ID that owns a file |
 |[giveraw](giveraw)| Print the raw GitHub URL of a file in the current repo |
 |[gmi](gmi)| Run `go mod init` using the `github.com` path of the current directory, then tidy |
 |[goc](goc)| Show Go test coverage in `lynx` |
@@ -51,7 +46,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[goduckyourself](goduckyourself)| Print a DuckDuckGo search URL for the arguments |
 |[goentrtest](goentrtest)| Rerun `go test` with `entr` when files change |
 |[goi](goi)| Run `go install` on a file or the current directory |
-|[google](google)| Search Google in lynx |
 |[gor](gor)| Run `main.go`, `generate.go` or the arguments with `go run` |
 |[got](got)| Clear the screen and run `go test -race` |
 |[gott](gott)| Watch Go tests: rerun them on every change and name the TMUX window |
@@ -67,7 +61,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[hrule](hrule)| Print a horizontal rule of `#` or another character |
 |[hsep](hsep)| Print a title centered in a `#` rule |
 |[htitle](htitle)| Print a title centered in a `//` comment rule |
-|[humm](humm)| Print Homer Simpson ASCII art with "Hummm" |
 |[indent](indent)| Indent input lines by N spaces |
 |[inow](inow)| Print the current time in Markdown italics |
 |[ips](ips)| List network interfaces, or print the IPv4 address of one |
@@ -78,15 +71,9 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[justhelm](justhelm)| Show environment variables containing `helm` |
 |[k8sapp](k8sapp)| Run `./k8sapp` from the current directory |
 |[k8sroot](k8sroot)| Copy the Kubernetes admin config to `~/.kube/config` (uses `sudo`) |
-|[keyoff](keyoff)| Stop the on-screen key display (KeyCastr or `screenkey`) |
-|[keyon](keyon)| Start the on-screen key display (KeyCastr or `screenkey`) |
 |[kgetall](kgetall)| Save `kubectl get all` for each namespace to a `.yaml` file |
-|[kgp](kgp)| List Kubernetes pods |
 |[krap](krap)| Run `./krap` from the current directory |
-|[kurl](kurl)| Fetch a URL verbosely with `curl`, saving the output and paging it |
-|[kwait](kwait)| Wait for all pods to be ready |
 |[landscape](landscape)| Open the CNCF landscape |
-|[lastbookmark](lastbookmark)| Print the end of the `lynx` bookmarks file as Markdown |
 |[lastdown](lastdown)| Print the latest download |
 |[lastpic](lastpic)| Print the latest picture, including screenshots |
 |[later](later)| Run a command once, after a delay or at a time of day, with a systemd timer: `later 30m CMD` |
@@ -96,14 +83,9 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[lights](lights)| Blinking holiday lights in the terminal |
 |[listening](listening)| List listening network ports |
 |[livecal](livecal)| Open Google Calendar |
-|[lslinks](lslinks)| List symbolic links below the current directory |
 |[lynx](lynx)| Run `lynx` with a custom user agent and your config |
-|[lynxa](lynxa)| Print the last N lynx bookmarks as a Markdown list |
-|[lynxar](lynxar)| Print the last N lynx bookmarks as Markdown reference links |
 |[mark](mark)| Render simple Markdown with terminal colors |
-|[md](md)| Render `README.md` in `lynx` using `pandoc` |
 |[mimetype](mimetype)| Print the MIME type of a file |
-|[mk](mk)| Shortcut for `minikube` |
 |[mkv2mp4](mkv2mp4)| Copy an MKV video into an MP4 file without re-encoding |
 |[mvlast](mvlast)| Move the latest download here |
 |[mvlastpic](mvlastpic)| Move the latest picture here |
@@ -129,7 +111,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[pdf](pdf)| List or open PDFs in `$PDFS` |
 |[pdgit](pdgit)| Print the directory at or above here that contains `.git` |
 |[pdhas](pdhas)| Search this and parent directories for a file and print its path |
-|[pkghas](pkghas)| Find which Debian package owns a file |
 |[ppp](ppp)| Print `/tmp/buf` (see `ddd` and `yyy`) |
 |[ppplast](ppplast)| Print the contents of the latest download |
 |[pr](pr)| Replace the body of a GitHub pull request |
@@ -139,7 +120,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[printfargs](printfargs)| Print numbered shell parameter names for the arguments given |
 |[pubkey](pubkey)| Print your Ed25519 SSH public key |
 |[push](push)| Run `git push` and report failure |
-|[pwdname](pwdname)| Print the name of the current directory |
 |[quotes](quotes)| Opens the default quotes file with vim. Prompts to commit. |
 |[regrepos](regrepos)| List repositories in a local container registry |
 |[remotetags](remotetags)| List tags on the `origin` remote |
@@ -150,14 +130,11 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[savedot](savedot)| Add, commit and push the `dot` directory below here |
 |[scan](scan)| Scan every port on an IP with `nmap`, then probe the open ones |
 |[scentr](scentr)| Run `shellcheck` on a script (default `build`) each time it changes |
-|[screenkey](screenkey)| Start `screenkey` positioned for streaming |
-|[searx](searx)| Search a SearX instance in `lynx` |
 |[sec2dur](sec2dur)| Convert seconds to `days.hours.minutes.seconds` |
 |[semispace2nl](semispace2nl)| Split input at semicolons into separate lines |
 |[semver-sort](semver-sort)| Sorts simple semantic versions. |
 |[sentencecase](sentencecase)| Sentence-case what follows the first word on lines containing `=` |
 |[showcursor](showcursor)| Show the terminal cursor again |
-|[skeys](skeys)| Toggle the on-screen key display |
 |[slugify](slugify)| Convert arguments or stdin lines to slugs |
 |[ssection](ssection)| Replace the section between two regex-matched lines with new text |
 |[sshkey](sshkey)| Generate, list and print SSH keys |
@@ -171,7 +148,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[tf](tf)| Shortcut for `terraform` |
 |[tmuxin](tmuxin)| Start TMUX nested inside TMUX |
 |[tmuxinplain](tmuxinplain)| Start nested TMUX with the plain config |
-|[toduck](toduck)| Fill empty Markdown links with DuckDuckGo searches |
 |[toemoji](toemoji)| Replace `:name:` codes with emoji |
 |[tohd](tohd)| Scale a video to 1920x1080 |
 |[tolower](tolower)| Lowercase standard input |
@@ -181,7 +157,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[trimfirst](trimfirst)| Remove first line of all files given as arguments |
 |[trimlast](trimlast)| Remove last line of all files given as arguments |
 |[txt](txt)| Render standard input Markdown as plain text with pandoc |
-|[uidof](uidof)| Print owner UID of file |
 |[unbase](unbase)| Base64-decode the value in `key: value` lines |
 |[untag](untag)| Remove a git tag locally and remotely |
 |[upre](upre)| Remove a prefix (default: #) |
@@ -192,7 +167,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[vimpluginstall](vimpluginstall)| Install Vim plugins, then quit |
 |[watchcow](watchcow)| Show a new fortune from a cow every 10 seconds |
 |[wd](wd)| Print the current and parent directory names |
-|[wiki](wiki)| Search Wikipedia in `lynx` |
 |[win2nixpath](win2nixpath)| Convert Windows paths on input to WSL `/mnt` paths |
 |[xmas](xmas)| Random, colorful ASCII Christmas animations |
 |[yqdiff](yqdiff)| This script reliably compares the differences between two YAML files |
