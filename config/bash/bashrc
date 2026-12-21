@@ -320,6 +320,7 @@ cdd() {
 _cdd_expand() {
 	local short="$1" pre post dir found=""
 	local cache="${XDG_CACHE_HOME:-$HOME/.cache}/cdd/paths"
+	# shellcheck disable=SC2088 # a literal ~/ prefix is what we want to match
 	[[ "$short" == "~/"* ]] && short="$HOME/${short#??}"
 	pre="${short%%…*}" post="${short#*…}"
 	[[ -r "$cache" ]] || return 1
@@ -336,6 +337,7 @@ _cdd_expand() {
 _cdd_quote() {
 	local rest="$1" lead="" a b
 	plain="$1" # for the caller: the same text before quoting
+	# shellcheck disable=SC2088 # literal ~/ on purpose, never expanded
 	[[ "$rest" == "~/"* ]] && lead="~/" rest="${rest#??}"
 	if [[ "$rest" == *…* ]]; then
 		a="${rest%%…*}" b="${rest#*…}"
@@ -356,6 +358,7 @@ _cdd_fit() {
 	_cdd_quote "$dir"
 	((${#REPLY} <= max)) && return
 	short="$dir"
+	# shellcheck disable=SC2088 # literal ~/ is the display form
 	[[ "$dir" == "$HOME/"* ]] && short="~/${dir#"$HOME/"}"
 	_cdd_quote "$short"
 	((${#REPLY} <= max)) && return
@@ -395,6 +398,7 @@ _cdd_complete() {
 		done
 		_cdd_fit "$path" $((${COLUMNS:-80} - ${#prompt} - 6)) || return 0
 		short="$REPLY"
+		# shellcheck disable=SC2034 # full is kept for parity; unused for now
 		printf -v full '%q' "$path"
 		# only shorten if cdd can find its way back; otherwise keep the name
 		if [[ "$short" == *…* ]]; then

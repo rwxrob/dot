@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+# NAME and EMAIL are kept as a record of the account; nothing reads them yet
+# shellcheck disable=SC2034
+
 NAME='Rob Muhlestein'
 USER=rwxrob
 EMAIL='rwx@robs.io'
@@ -7,7 +10,8 @@ TOKEN=$(auth token gitlab)
 
 delete () {
     local project=$1
-    local url="https://gitlab.com/api/v4/projects/$(urlencode $project)"
+    local url
+    url="https://gitlab.com/api/v4/projects/$(urlencode "$project")"
     curl -s \
       -X DELETE "${url}" \
       -H "Content-Type: application/json" \
@@ -19,7 +23,8 @@ list () {
     local url="https://gitlab.com/api/v4/projects"
     local -i page
     while true; do 
-      local -a repos=$(curl -s \
+      local -a repos
+      repos=$(curl -s \
       -X GET "${url}?membership=true&per_page=100&page=$page" \
       -H "Content-Type: application/json" \
       -H "Authorization: Bearer ${TOKEN}" | \
@@ -34,7 +39,8 @@ list () {
 
 create () {
   local data='{"name":"'$1'"}'
-  local res=$(post /api/v4/projects "${data}")
+  local res
+  res=$(post /api/v4/projects "${data}")
   jq -r '.path_with_namespace' <<<"$res"
 }
 
@@ -55,7 +61,8 @@ graphql () {
 }
 
 ping () {
-  local res=$(graphql 'query {currentUser {name}}')
+  local res
+  res=$(graphql 'query {currentUser {name}}')
   echo $res
 }
 
