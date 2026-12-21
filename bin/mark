@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+# defsol is deliberately not set here: it may come from the environment and
+# expands to nothing otherwise; the curly quotes are literal output
+# shellcheck disable=SC2154,SC1112
+
 export black=$'\e[30m'
 export red=$'\e[31m'
 export green=$'\e[32m'
