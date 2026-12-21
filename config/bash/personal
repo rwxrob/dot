@@ -25,7 +25,6 @@ export CDD=".:$GHREPOS:$REPOS:$HOME"
 alias todo='vi ~/.todo'
 alias sshh='sshpass -f $HOME/.sshpass ssh '
 alias km="kimono"
-alias x=clip
 alias gp="git push"
 alias gptags="git push origin --tags"
 # ghnew NAME: gh new (see config/gh/config.yml), then cd into the clone; a
