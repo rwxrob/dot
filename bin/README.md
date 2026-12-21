@@ -47,7 +47,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[fixapost](fixapost)| Replace curly quotes and apostrophes with straight ones |
 |[fmttable](fmttable)| Filter that formats Markdown tables to be readable as text |
 |[frombase2](frombase2)| Decode binary digits from standard input |
-|[funcsin](funcsin)| List the shell function names in a file |
 |[ghc](ghc)| Start GitHub Copilot CLI, giving it `AGENTS.md` if present |
 |[ghtable](ghtable)| Turn pipe-separated lines into a Markdown table with centered columns |
 |[gidof](gidof)| Print the group ID that owns a file |
@@ -135,7 +134,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[oci-chart-version-tags](oci-chart-version-tags)| List a chart's version tags in an OCI registry |
 |[onchange](onchange)| Run a command repeatedly while `changed` reports changes |
 |[open](open)| Drop-in for the system `open`: passes options and paths through, adds `https://` to bare URLs |
-|[openlastvid](openlastvid)| Open an MKV found in `~/Movies` (the last listed, not necessarily the newest) |
 |[origins](origins)| List the URLs of the `origin` remote |
 |[outline1](outline1)| Keep only input lines that start with `*` |
 |[path](path)| Print each `PATH` entry on its own line |
