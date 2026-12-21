@@ -29,7 +29,6 @@ directory). Retired scripts live in [`deprecated`](deprecated).
 |[userdir](userdir)| Print the real downloads or pictures folder (on the Windows side under WSL2) |
 |[vic](vic)| Edit a command found in PATH (names the tmux window when inside tmux) |
 |[vimcheat](vimcheat)| Print a short Vim text object cheat sheet |
-|[vimpluginstall](vimpluginstall)| Install Vim plugins, then quit |
 |[watchcow](watchcow)| Show a new fortune from a cow every 10 seconds |
 |[win2nixpath](win2nixpath)| Convert Windows paths on input to WSL `/mnt` paths |
 |[xmas](xmas)| Random, colorful ASCII Christmas animations |
