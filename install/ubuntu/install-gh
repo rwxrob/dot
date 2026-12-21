@@ -1,4 +1,5 @@
 #!/bin/sh
+set -e
 
 curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | \
   sudo dd of=/etc/apt/trusted.gpg.d/githubcli-archive-keyring.gpg

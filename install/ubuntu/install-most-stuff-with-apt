@@ -1,4 +1,5 @@
 #!/bin/sh
+set -e
 
 # Only what apt provides; install/install-core runs this first and then the
 # installers for what apt lacks or has too old.
