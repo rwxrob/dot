@@ -89,7 +89,7 @@ forbid() {
 	local out
 	out=$(printf '%s\0' "${files[@]}" |
 		xargs -0 grep -nIE -e "$2" -- /dev/null 2>/dev/null |
-		grep -vE '^(check|AGENTS\.md|README\.md):')
+		grep -vE '^(check|(.*/)?AGENTS\.md|README\.md):')
 	[[ -n "$out" ]] && fail "$1" "$out"
 }
 

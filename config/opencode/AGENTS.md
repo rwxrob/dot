@@ -18,6 +18,13 @@ snapshot of this file.
 The user reads the command lines you run to understand and check your work, so
 a command must do the same thing for them as for you.
 
+- A command you run is the same as if the user ran it as their own user from a
+  shell that is not interactive and not a login shell (it runs as
+  `/bin/bash -c '<command>'`). No rc files are read and no aliases exist, so it
+  can differ from the same words typed at the user's interactive prompt. For
+  example their interactive `grep` is aliased to `grep -F`, and yours is a
+  regular `grep`. When it matters, say so, and show a command that behaves the
+  same in both (`command grep` or `\grep`; `grep -E` fails with the alias).
 - Every shell command you run must behave identically when the user types it at
   their own terminal: same program, same arguments, same result. Do not rely on
   anything that exists only in your shell (a `PATH` entry, environment variable,
@@ -53,3 +60,40 @@ a command must do the same thing for them as for you.
   signed commits and linear history.
 - If an existing repo lacks these settings, say so. Do not change them without
   asking.
+- Never add a `Co-authored-by` trailer or any other AI co-authorship trailer
+  (Copilot included) to a commit message.
+- Never assume the login name (`$USER`) is the GitHub user, or that a repo lives
+  under `~/repos/github.com/<user>/`. Ask `gh api user -q .login`, or use
+  `$GITUSER` when it is set.
+- Anything that changes keys or GitHub (creating a key, adding a passphrase,
+  registering a signing key) happens only after a yes at a terminal.
+
+## Scripts and paths
+
+- Start bash scripts with `#!/usr/bin/env bash`, never `#!/usr/bin/bash`, which
+  does not exist on macOS.
+- In bash scripts always use `[[` and `]]`, not `[` and `]`. POSIX `sh` scripts
+  have no `[[`, so they keep `[` and `]`. Vendored upstream files stay as they
+  came.
+- Never create a dependency on anything a standard Ubuntu or macOS machine
+  lacks, unless it is absolutely necessary. If bash or POSIX `sh` with the
+  standard tools can do the job, use that, not Perl, Python, Ruby or anything
+  installed from elsewhere. `sed` and `awk` are fine; Perl is discouraged for
+  new scripts. Say so when a script needs an extra tool.
+- Never use `CDPATH`. A function that searches roots (like `cdd`) does that job
+  without changing plain `cd`.
+- Use lowercase `repos` in paths, never `Repos`: macOS ignores the difference
+  and Linux does not.
+- Lint and format Markdown with `rumdl`, using the project's configuration when
+  it has one.
+
+## Cryptography
+
+- Assume post-quantum algorithms are needed for everything. Choose a
+  post-quantum or hybrid option (such as `mlkem768x25519-sha256` or
+  `ssh-mldsa44-ed25519`) wherever the tools and services in use support it,
+  never generate RSA keys, and never turn a post-quantum default off.
+- The preferred key exchange is the ML-KEM-768 + X25519 hybrid
+  (`mlkem768x25519-sha256` in SSH, `X25519MLKEM768` in TLS).
+- Where there is no usable post-quantum option yet, use the best classical one
+  (Ed25519) and say plainly that it is not quantum-safe.
