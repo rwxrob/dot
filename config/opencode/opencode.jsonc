@@ -1,4 +1,5 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "claude-agent/sonnet"
+  "model": "claude-agent/sonnet",
+  "formatter": true
 }
