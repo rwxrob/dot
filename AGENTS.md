@@ -7,7 +7,7 @@
 
 ## OpenCode global rules
 
-- Rules for every OpenCode session live in `config/opencode/AGENTS.md`, symlinked to `~/.config/opencode/AGENTS.md` by `config/opencode/setup`; keep them generic to all repos, since this root file covers only this one
+- Rules for every OpenCode session live in `config/opencode/AGENTS.md`, symlinked to `~/.config/opencode/AGENTS.md` by `config/opencode/setup`; keep them generic to all repos, since this root file covers only this one. Rules that are not about this repo (commit trailers, bash style and portability, cryptography, GitHub identity, `CDPATH`, lowercase `repos`, Markdown tooling) live there, so look there before adding one here; vendored upstream files (like `config/docker/completion`) stay as they came
 
 ## OpenCode generic queries
 
@@ -17,7 +17,9 @@
 ## Command-line parity with OpenCode
 
 - Nothing OpenCode runs may behave differently from the same command typed in a terminal, so the command line in a transcript is the whole story; fix any difference here in the dotfiles (`PATH`, `bin/` wrappers, config), never by asking the agent to work around it
-- Never set anything only for OpenCode sessions (environment variables, `PATH` entries, aliases, functions); `bashrc` builds one environment for both
+- Anything an agent runs, `grep` and `rg` included, is the same as running it as the current user in a shell that is neither interactive nor a login shell: OpenCode runs `/bin/bash -c '<command>'`, so no rc file (`bashrc`, `profile`) is read, no alias exists, and the environment is inherited from the OpenCode service, not rebuilt; exported functions (`export -f`) do carry over
+- Never set anything only for OpenCode sessions (environment variables, `PATH` entries, aliases, functions); the agent never reads `bashrc`, so what it needs must be in the inherited environment, and an alias is always a difference from the agent
+- Known difference: `bashrc` has `alias grep='grep -F'`, so a typed `grep PATTERN` is a fixed-string search while the same words in an agent's pipeline are a regular expression; not fixed yet, so say so when it matters and use `command grep` or `\grep` in anything shared (`grep -E` fails with the alias, "conflicting matchers")
 - `bin/rg` makes a terminal `rg` run the ripgrep OpenCode extracts under `~/.cache/opencode/bin/ripgrep` with the agent's grep-tool defaults (`--no-config --hidden --no-messages --glob='!**/.git/**'`); `RG_RAW=1 rg` is the stock behavior, and scripts or plugins that need it must say so
 - `bin/files` lists files exactly as the agent's glob tool does; it sets `RG_RAW=1` because the agent's glob tool has none of the `rg` wrapper's defaults
 - `bashrc` only appends OpenCode's ripgrep directory to `PATH`, so it never comes before `bin/rg`; the wrapper finds the real ripgrep itself and must never run itself
@@ -47,23 +49,16 @@
 
 ## GitHub user and repo location
 
-- Never assume the login name (`$USER`) is the GitHub user or that the repo is under `~/repos/github.com/<user>/dot`
 - `config/bash/setup` records `GITUSER` and `DOTFILES` once in `~/.config/dot/env` (machine-local, never committed); `bashrc` sources it and only falls back to `$USER` if it is missing
 - The time zone is asked for during `config/bash/setup` (default: previous answer, else the computer's) and stored as `TZ` in that same env file; never hardcode it in `bashrc`
 - Author-specific bash settings (aliases, service IDs, `owncomp`) live in `config/bash/personal`, sourced automatically from `$DOTFILES`; keep `bashrc` generic. Color themes, the prompt, `PATH` and `set -o vi`, `CFLAGS`, `LC_COLLATE` and the Go settings (all intentional for everyone) stay in `bashrc`
 - Git `user.name` and `user.email` are personal: `config/git/setup` asks for them (defaults: previous answer, then GitHub via `gh`) and writes them to the untracked `~/.gitconfig`; never commit an identity to the repo. `gh`'s `config.yml` has no identity settings
-- Commit signing is SSH-based and configured per machine by `config/git/setup` (finds `~/.ssh/id_*.pub`, writes `user.signingkey`, `gpg.format`, `commit.gpgsign` and an `allowed_signers` file); it merges into an existing `~/.gitconfig` and only fills in missing keys, so working signing and deliberate choices are never overwritten; never hardcode a key path in the repo or commit a private key. Anything that changes keys or GitHub (create key, add passphrase, register signing key) only happens after a yes at a terminal
+- Commit signing is SSH-based and configured per machine by `config/git/setup` (finds `~/.ssh/id_*.pub`, writes `user.signingkey`, `gpg.format`, `commit.gpgsign` and an `allowed_signers` file); it merges into an existing `~/.gitconfig` and only fills in missing keys, so working signing and deliberate choices are never overwritten; never hardcode a key path in the repo or commit a private key.
 - If `gh` lacks `admin:ssh_signing_key`, `config/git/setup` offers to request it and register the key
 - There is no `SCRIPTS` variable: `bashrc` puts `$DOTFILES/bin` on `PATH`, and scripts that need their own directory find it with `realpath "$0"`; never reintroduce `$SCRIPTS` or depend on `~/Scripts`
 - New repos start on `main` (`config/git/setup` sets `init.defaultBranch`), and `gh new NAME` makes them private and clones them, without a README (`ghnew` in bash also changes into the clone)
 - GitHub shortcuts are `gh` aliases in `config/gh/config.yml` (`gh new`, `gh ls`, `gh del`, `gh mood`, `gh squash`, `gh protect`), not shell aliases; a shell function only where the directory must change. `gh del` must always ask for confirmation, and an alias must not reuse a built-in command name
 - Scripts and `gh` aliases that need the GitHub owner should ask `gh api user -q .login` or use `$GITUSER`, not `$USER`
-
-## Cryptography
-
-- Assume post-quantum algorithms are needed for everything: choose a post-quantum or hybrid option (such as `mlkem768x25519-sha256` or `ssh-mldsa44-ed25519`) wherever the tools and services in use support it, never generate RSA keys, and never turn a post-quantum default off
-- The preferred key exchange is the ML-KEM-768 + X25519 hybrid (`mlkem768x25519-sha256` in SSH, `X25519MLKEM768` in TLS)
-- Where there is no usable post-quantum option yet, use the best classical one (Ed25519) and say plainly that it is not quantum-safe
 
 ## Pruning
 
@@ -73,12 +68,9 @@
 ## Checks and repo rules
 
 - Run `./check` before committing; it must pass (syntax, `shellcheck` errors, `rumdl`, and the rules it enforces). `git add` new files first, since it only sees what git knows about
-- Never create a dependency on anything a standard Ubuntu or macOS machine lacks, unless it is absolutely necessary; if bash or POSIX `sh` (with the standard tools) can do the job, use that, not Perl, Python, Ruby or anything installed from elsewhere. A script that needs an extra tool must say so, and the tool gets its own `install-*` script
-- Perl is discouraged: write new scripts in bash or POSIX `sh`, and `sed` and `awk` are acceptable. Only `fishies` and `xmas` (and `bin/deprecated/`) stay in Perl on purpose
-- In bash scripts (`#!/usr/bin/env bash`), always use the safer `[[` and `]]` instead of `[` and `]`; POSIX `sh` scripts have no `[[`, so they keep `[` and `]`, and vendored upstream files (like `config/docker/completion`) stay as they came
-- Never use `CDPATH`; `cdd` in `config/bash/bashrc` (roots in `$CDD`) does that job without changing plain `cd`
-- Paths use lowercase `repos`, never `Repos` (macOS ignores the difference, Linux does not)
-- Use `#!/usr/bin/env bash` (`/usr/bin/bash` does not exist on macOS)
+- A script that needs a tool a standard Ubuntu or macOS machine lacks must say so, and the tool gets its own `install-*` script
+- Only `fishies` and `xmas` (and `bin/deprecated/`) stay in Perl on purpose
+- `cdd` in `config/bash/bashrc` (roots in `$CDD`) replaces `CDPATH` without changing plain `cd`
 - CPAN modules go in `~/perl5` (never `sudo cpan`); what `fishies` needs is installed by `install/{ubuntu,mac}/install-fishies`
 - `figl` (used by `banner`) needs the fonts in `$REPOS/github.com/rwxrob/fonts`; the `install-fishies` scripts clone it if missing, and `figl` asks before cloning it at a terminal; scripts that use those fonts run `figl </dev/null` first, before drawing anything
 - `pbcopy` and `pbpaste` are scripts in `bin/` (not aliases, so scripts can use them) for macOS, WSL2, Wayland and X11; on macOS they pass straight through to the system ones
@@ -87,7 +79,7 @@
 - Every script in `bin/` is executable and has exactly one row in `bin/README.md`
 - Scripts that need the Downloads or Pictures folder ask `userdir`, because under WSL2 they are on the Windows side (possibly in OneDrive) while `$DOWNLOADS` and `$PICTURES` hold the Linux defaults (`config/wsl/setup` links `~/Downloads` to the Windows folder; never replace a real `~/Downloads`)
 - OneDrive pictures only count when OneDrive is installed (its program exists, not merely a leftover folder or setting); without it `userdir` takes a Pictures folder that actually has pictures
-- Lint and format Markdown with `rumdl` (config in `config/vim/rumdl.toml`)
+- Markdown is linted and formatted with `rumdl` (config in `config/vim/rumdl.toml`)
 
 ## Vim
 
@@ -110,8 +102,3 @@
 ## Streaming and clips
 
 - Clips are always portrait with two regions: my face on top and the relevant section of the screen on the bottom; judge terminal font size and OBS layout for phone readability with that in mind
-
-## Commits
-
-- Never add `Co-authored-by: Copilot` or any Copilot trailer to commits
-- Never add any AI co-authorship trailers to commit messages
