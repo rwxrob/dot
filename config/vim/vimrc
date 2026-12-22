@@ -300,11 +300,16 @@ if filereadable(expand('~/.vim/autoload/plug.vim'))
         \}
   let g:ale_linter_aliases = {'bash': 'sh'}
 
+  " The fixers follow the formatters OpenCode runs by default (see
+  " config/opencode/opencode.jsonc), so a file looks the same whether an agent
+  " or this editor saved it last: shfmt for shell and ruff format for Python.
+  " Perl and Markdown have no OpenCode default (its prettier only runs when a
+  " project depends on it), so those two are only the editor's choice.
   let g:ale_fixers = {
         \'sh': ['shfmt'],
         \'bash': ['shfmt'],
         \'perl': ['perltidy'],
-        \'python': ['black'],
+        \'python': ['ruff_format'],
         \'markdown': ['rumdl'],
         \}
 
@@ -324,7 +329,8 @@ if filereadable(expand('~/.vim/autoload/plug.vim'))
   " golang
   let g:go_fmt_fail_silently = 0
   "let g:go_fmt_options = '-s'
-  let g:go_fmt_command = 'goimports'
+  " gofmt, as OpenCode runs it (goimports would also rewrite imports)
+  let g:go_fmt_command = 'gofmt'
   let g:go_fmt_autosave = 1
   let g:go_gopls_enabled = 1
   let g:go_highlight_types = 1

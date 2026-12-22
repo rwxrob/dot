@@ -1,5 +1,11 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "claude-agent/sonnet",
+
+  // Formatters are on with OpenCode's own defaults and nothing customized.
+  // The editor config (config/vim/vimrc) follows these defaults, not the other
+  // way around, so what an agent writes is formatted the way the editor
+  // formats it. A built-in only runs when its program is installed, which
+  // `./check` verifies.
   "formatter": true
 }

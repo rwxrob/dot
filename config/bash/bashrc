@@ -145,11 +145,13 @@ pathprepend \
 	/opt/homebrew/bin \
 	"$DOTFILES/bin"
 
-# Use the same ripgrep OpenCode downloads for its agent, so searches in a
-# terminal match what the agent sees. The directory name carries the version,
-# so a glob finds it (the last match is the newest).
+# The rg in $DOTFILES/bin runs the ripgrep OpenCode extracts for its agent, with
+# the agent's defaults, so searches in a terminal match what the agent sees.
+# This only appends that directory as a fallback, so it never comes before the
+# wrapper (the directory name carries the version, so the last match is the
+# newest).
 _rgdirs=("${XDG_CACHE_HOME:-$HOME/.cache}"/opencode/bin/ripgrep/*/)
-[[ -x "${_rgdirs[-1]}rg" ]] && pathprepend "${_rgdirs[-1]%/}"
+[[ -x "${_rgdirs[-1]}rg" ]] && pathappend "${_rgdirs[-1]%/}"
 unset _rgdirs
 
 pathappend \

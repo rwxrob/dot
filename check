@@ -69,6 +69,18 @@ else
 	fail "rumdl is not installed"
 fi
 
+# ------------------------------ formatters --------------------------
+
+# OpenCode formats every agent edit with its default formatters and the editor
+# (config/vim/vimrc) uses the same ones, but OpenCode skips a formatter without
+# a word when its program is missing, so a missing one has to fail here where
+# it is seen. (rumdl is also the Markdown linter checked above. OpenCode only
+# runs its Ruff formatter in a project that has a Ruff configuration.)
+for tool in shfmt gofmt ruff rumdl; do
+	type "$tool" &>/dev/null ||
+		fail "formatter not installed: $tool (OpenCode would skip it silently)"
+done
+
 # ------------------------------ repo rules --------------------------
 
 # forbid DESCRIPTION REGEX: no line of any file may match (docs that state
