@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+# OpenCode formats Python with `ruff format` (in a project with a Ruff
+# configuration) and skips a missing formatter without a word, so ./check
+# fails when ruff is absent.
+
+brew install ruff
+ruff --version

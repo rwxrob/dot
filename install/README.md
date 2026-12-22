@@ -11,7 +11,7 @@ The only things that ask you anything are the `sudo` password, **once, at the ve
 
 | Script | What it installs |
 | --- | --- |
-| [`install-core`](install-core) | apt packages (including `podman`, `buildah`, `skopeo`), then `yq`, `rumdl`, the latest Go, Neovim and what its config needs, and `bat` |
+| [`install-core`](install-core) | apt packages (including `podman`, `buildah`, `skopeo`), then `yq`, `rumdl`, the latest Go, Neovim and what its config needs (including `ruff`, through [`install-ruff`](ubuntu/install-ruff)), and `bat` |
 | [`ubuntu/install-ai`](ubuntu/install-ai) | OpenCode and Claude Agent (signs in through a browser) |
 | [`ubuntu/install-tools`](ubuntu/install-tools) | `gh`, `jira`, `dtctl`, `pandoc` and `pomo` |
 | [`ubuntu/install-containers`](ubuntu/install-containers) | `kubectl`, `helm` and `k9s` |

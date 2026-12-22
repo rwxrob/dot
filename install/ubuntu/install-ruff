@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+
+# ruff is not in Ubuntu's apt repos, so it comes from its latest official
+# release. OpenCode formats Python with `ruff format` (in a project with a Ruff
+# configuration), and it skips a missing formatter without a word, so ./check
+# fails when ruff is absent. Safe to run again to upgrade.
+
+die() {
+	echo "install-ruff: $*" >&2
+	exit 1
+}
+
+command -v curl >/dev/null || die "curl is required"
+
+case $(uname -m) in
+x86_64) arch=x86_64 ;;
+aarch64 | arm64) arch=aarch64 ;;
+*) die "unsupported architecture: $(uname -m)" ;;
+esac
+
+dir=$(mktemp -d)
+trap 'rm -rf "$dir"' EXIT
+
+ruff="ruff-$arch-unknown-linux-gnu"
+echo "Installing ruff"
+curl -fsSL -o "$dir/ruff.tar.gz" \
+	"https://github.com/astral-sh/ruff/releases/latest/download/$ruff.tar.gz"
+tar -xzf "$dir/ruff.tar.gz" -C "$dir"
+sudo install -m 755 "$dir/$ruff/ruff" /usr/local/bin/ruff
+ruff --version

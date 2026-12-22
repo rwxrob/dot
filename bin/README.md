@@ -4,6 +4,13 @@ Small standalone commands that go on your `PATH` (`bashrc` adds this
 directory). Retired scripts live in [`deprecated`](deprecated), mostly because
 agentic AI now does what they did (see its README).
 
+**Command-line parity.** What the OpenCode agent runs must behave exactly like
+the same command typed in your terminal, so the command line in a transcript
+is the whole story. [`rg`](rg) and [`files`](files) exist for that: the first
+runs the ripgrep OpenCode extracts, with the agent's grep-tool defaults; the
+second lists files the way the agent's glob tool does. `RG_RAW=1 rg` is the
+stock ripgrep for scripts and plugins that need it.
+
 | Script | Description |
 | - | - |
 |[ask](ask)| Run `opencode` from `~/.local/share/ask`, continuing the last session |
@@ -14,6 +21,7 @@ agentic AI now does what they did (see its README).
 |[ddd](ddd)| Save standard input to `/tmp/buf` (see `ppp`) |
 |[duck](duck)| Search DuckDuckGo in `lynx` and name the TMUX window after the query |
 |[figl](figl)| `figlet` with a default font and centering through `lolcat`; offers to clone missing fonts |
+|[files](files)| List files with exactly the `rg` arguments the OpenCode agent's glob tool uses |
 |[fishies](fishies)| Aquarium animation in ASCII art (Asciiquarium with a transparent background) |
 |[later](later)| Run a command once, after a delay or at a time of day, with a systemd timer: `later 30m CMD` |
 |[lights](lights)| Blinking holiday lights in the terminal |
@@ -22,6 +30,7 @@ agentic AI now does what they did (see its README).
 |[pbpaste](pbpaste)| Print the clipboard on macOS, WSL2 and desktop Linux |
 |[ppp](ppp)| Print `/tmp/buf` (see `ddd` and `yyy`) |
 |[pubkey](pubkey)| Print your Ed25519 SSH public key |
+|[rg](rg)| `rg` (ripgrep) with the OpenCode agent's grep tool defaults and its version of ripgrep; `RG_RAW=1 rg` for stock behavior |
 |[urlencode](urlencode)| URL-encode arguments or input lines |
 |[userdir](userdir)| Print the real downloads or pictures folder (on the Windows side under WSL2) |
 |[vic](vic)| Edit a command found in PATH (names the tmux window when inside tmux) |

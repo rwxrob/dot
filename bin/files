@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# usage: files [-H] [-L] [GLOB]
+#
+# Command-line parity: what OpenCode runs must behave exactly like the same
+# command typed in your terminal. This is the part of that for listing files.
+#
+# Lists files with exactly the ripgrep arguments the OpenCode agent's glob tool
+# uses, so the list is what the agent sees:
+#
+#   rg --no-config --files [--hidden] [--follow] --glob=GLOB
+#      [--glob=!**/.*] --glob=!**/.git/** .
+#
+# GLOB defaults to '*' and follows the .gitignore rules ripgrep always
+# follows. Paths are printed relative to the current directory, from which the
+# search starts. Like the agent, hidden files and directories are skipped, and
+# .git always is.
+#
+#   -H  include hidden files and directories (agent: "hidden": true)
+#   -L  follow symbolic links (agent: "follow": true)
+#
+# The agent stops at 100 files and gives up after 30 seconds, which this does
+# not. Quote the glob so that the shell does not expand it first.
+#
+# Note that plain `rg --files` is not the same: the rg command in this
+# directory searches hidden files by default, as the agent's grep tool does.
+
+die() {
+	echo "files: $*" >&2
+	exit 2
+}
+
+command -v rg >/dev/null 2>&1 || die "rg not found (OpenCode extracts its own under ~/.cache/opencode/bin/ripgrep)"
+
+hidden=() follow=() nohidden=('--glob=!**/.*')
+
+while (($#)); do
+	case $1 in
+	-H)
+		hidden=(--hidden)
+		nohidden=()
+		;;
+	-L) follow=(--follow) ;;
+	-h | --help)
+		sed -n '2,/^$/{/^#/s/^# \{0,1\}//p}' "$0"
+		exit 0
+		;;
+	--)
+		shift
+		break
+		;;
+	-*) die "unknown option $1 (see files -h)" ;;
+	*) break ;;
+	esac
+	shift
+done
+
+(($# <= 1)) || die "usage: files [-H] [-L] [GLOB] (quote the glob)"
+pattern=${1:-*}
+
+# the agent's glob tool has none of the rg wrapper's defaults
+export RG_RAW=1
+exec rg --no-config --files "${hidden[@]}" "${follow[@]}" \
+	"--glob=$pattern" "${nohidden[@]}" '--glob=!**/.git/**' .

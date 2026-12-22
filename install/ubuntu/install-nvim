@@ -3,8 +3,8 @@ set -e
 
 # Neovim and everything config/vim expects of it. The apt versions of Neovim
 # and tree-sitter-cli are too old for the nvim-treesitter plugin, so they (and
-# ruff and lua-language-server, which apt lacks) come from their latest
-# official releases. Safe to run again to upgrade.
+# lua-language-server, which apt lacks) come from their latest official
+# releases; ruff has its own script, install-ruff. Safe to run again to upgrade.
 
 die() {
 	echo "install-nvim: $*" >&2
@@ -14,14 +14,14 @@ die() {
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 
 case $(uname -m) in
-x86_64) nvim_arch=x86_64 short_arch=x64 rust_arch=x86_64 ;;
-aarch64 | arm64) nvim_arch=arm64 short_arch=arm64 rust_arch=aarch64 ;;
+x86_64) nvim_arch=x86_64 short_arch=x64 ;;
+aarch64 | arm64) nvim_arch=arm64 short_arch=arm64 ;;
 *) die "unsupported architecture: $(uname -m)" ;;
 esac
 
 sudo apt-get update
 sudo apt-get -y install build-essential curl tar gzip git jq python3 pipx \
-	golang-go shellcheck shfmt lua-check perltidy libperl-critic-perl black
+	golang-go shellcheck shfmt lua-check perltidy libperl-critic-perl
 
 # true if there is a Linux copy; under WSL, PATH also has the Windows programs
 have_linux() {
@@ -56,11 +56,7 @@ fetch "https://github.com/tree-sitter/tree-sitter/releases/latest/download/tree-
 gunzip "$dir/tree-sitter.gz"
 sudo install -m 755 "$dir/tree-sitter" /usr/local/bin/tree-sitter
 
-echo "Installing ruff"
-ruff="ruff-$rust_arch-unknown-linux-gnu"
-fetch "https://github.com/astral-sh/ruff/releases/latest/download/$ruff.tar.gz" ruff.tar.gz
-tar -xzf "$dir/ruff.tar.gz" -C "$dir"
-sudo install -m 755 "$dir/$ruff/ruff" /usr/local/bin/ruff
+"$here/install-ruff"
 
 echo "Installing lua-language-server"
 # its file names include the version, which the latest-release URL ends with

@@ -14,6 +14,28 @@
 - `bin/ask` (and the `?` alias) always runs from `~/.local/share/ask` so there is one ongoing session
 - The standing rules for that session live in `config/opencode/ask/AGENTS.md`, symlinked there by `config/opencode/setup`; edit the repo copy, never the symlink target
 
+## Command-line parity with OpenCode
+
+- Nothing OpenCode runs may behave differently from the same command typed in a terminal, so the command line in a transcript is the whole story; fix any difference here in the dotfiles (`PATH`, `bin/` wrappers, config), never by asking the agent to work around it
+- Never set anything only for OpenCode sessions (environment variables, `PATH` entries, aliases, functions); `bashrc` builds one environment for both
+- `bin/rg` makes a terminal `rg` run the ripgrep OpenCode extracts under `~/.cache/opencode/bin/ripgrep` with the agent's grep-tool defaults (`--no-config --hidden --no-messages --glob='!**/.git/**'`); `RG_RAW=1 rg` is the stock behavior, and scripts or plugins that need it must say so
+- `bin/files` lists files exactly as the agent's glob tool does; it sets `RG_RAW=1` because the agent's glob tool has none of the `rg` wrapper's defaults
+- `bashrc` only appends OpenCode's ripgrep directory to `PATH`, so it never comes before `bin/rg`; the wrapper finds the real ripgrep itself and must never run itself
+- The agent's `grep` and `glob` tools are not command lines, so the 100-result cap and 30-second timeout are the one thing a terminal does not reproduce; say so in the scripts' headers instead of faking it
+- New wrappers that exist only to match the agent belong in `bin/` and need a header that says exactly which agent behavior they copy
+
+## Always-on formatters
+
+- General rule: the dotfiles and every tool set up by them always match OpenCode's defaults for `"formatter": true`; when a formatter, its flags or its program differ between the editor, a script, an installer or `check` and OpenCode's default, change ours, never OpenCode's
+- Formatters stay on for every agent edit, so code arrives formatted consistently and can be read as structure, not style; `config/opencode/opencode.jsonc` just sets `"formatter": true`
+- OpenCode's built-in formatters are the reference and the dotfiles follow them, never the reverse: do not add, replace or disable built-ins in `opencode.jsonc`; change the editor (`config/vim/vimrc`) when it disagrees
+- The ones that apply here are `shfmt -w` (shell), `gofmt -w` (Go) and `ruff format` (Python, only in a project with a Ruff configuration); the editor's ALE fixers and `g:go_fmt_command` use the same
+- Perl (`perltidy`) and Markdown (`rumdl`) have no OpenCode default (its `prettier` runs only in a project that depends on it), so they are the editor's own choice and agents do not format them
+- OpenCode V2 runs no language servers or linters (it accepts `lsp` config and ignores it), so linting is done by running the project's own commands (`./check` here), never assumed from the editor's ALE linters
+- OpenCode skips a formatter without a word when its program is missing, so `./check` fails for each one that is not installed; keep its list in step with the defaults above
+- `config/vim/rumdl.toml` uses sentence case for headings, so a proper noun must be in `ignore-words` or the formatter lowercases it; add the word when a heading loses a capital
+- Formatting on agent writes has not been confirmed end to end: a test in a session started before this config showed no change; verify in a fresh session (write a messy `.sh` and look at it) before relying on it
+
 ## Quiet terminals
 
 - New terminal sessions print no login messages: `config/bash/setup` links `config/bash/hushlogin` to `~/.hushlogin`, and startup files should add no chatter of their own
