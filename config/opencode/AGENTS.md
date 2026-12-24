@@ -95,6 +95,13 @@ a command must do the same thing for them as for you.
   and Linux does not.
 - Lint and format Markdown with `rumdl`, using the project's configuration when
   it has one.
+- Never put number prefixes on Markdown file names to order them (`01-intro.md`,
+  `02-setup.md`). Name each file for what it holds and put the order in an index
+  (a `README.md` list, a table of contents, or the tool's own nav file). People
+  number files because directory listings sort by name, so the numbers keep the
+  order without any extra file. The cost is that every insert or move renames
+  files, which breaks links, churns git history and makes diffs noisy; an index
+  lets the order change by editing one list.
 
 ## Cryptography
 
