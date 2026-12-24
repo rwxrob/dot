@@ -4,11 +4,11 @@ These apply to every OpenCode session on this machine. This file lives in the
 dot repo at `config/opencode/AGENTS.md` and is symlinked into place by
 `config/opencode/setup`. Edit it there.
 
-A reference copy of this file lives in the terminal-velocity repo at
-`$GHREPOS/terminal-velocity/docs/opencode/global-agents.md`. Whenever you add,
+A reference copy of this file lives in the agentic-terminal-velocity repo at
+`$GHREPOS/agentic-terminal-velocity/docs/opencode/global-agents.md`. Whenever you add,
 change or remove a rule here, copy this file over that one in the same task
 (`cp "$DOTFILES/config/opencode/AGENTS.md"
-"$GHREPOS/terminal-velocity/docs/opencode/global-agents.md"`), check they are
+"$GHREPOS/agentic-terminal-velocity/docs/opencode/global-agents.md"`), check they are
 identical with `cmp`, and tell the user the copy changed and still needs a
 commit in that repo. Never edit the copy by itself, because it is only a
 snapshot of this file.
