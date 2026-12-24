@@ -9,7 +9,10 @@ the same command typed in your terminal, so the command line in a transcript
 is the whole story. [`rg`](rg) and [`files`](files) exist for that: the first
 runs the ripgrep OpenCode extracts, with the agent's grep-tool defaults; the
 second lists files the way the agent's glob tool does. `RG_RAW=1 rg` is the
-stock ripgrep for scripts and plugins that need it.
+stock ripgrep for scripts and plugins that need it. A command you see in an
+agent's pipeline (`grep` and `rg` included) is the same as running it as your
+user from a shell that is neither interactive nor a login shell, so aliases
+and rc files do not apply to it; `bash -c 'COMMAND'` reproduces that.
 
 | Script | Description |
 | - | - |

@@ -5,6 +5,11 @@
 # command typed in your terminal, so a command line in a transcript is the
 # whole story. This is the part of that for searching.
 #
+# An rg in an agent's pipeline is the same as running it as your user from a
+# shell that is not interactive and not a login shell (OpenCode runs
+# /bin/bash -c '<command>'): no rc file is read, no alias applies, and PATH is
+# inherited, which is how this script (in bin) is found at all.
+#
 # Ripgrep, set up the way the OpenCode agent's grep tool runs it, so a search
 # here finds what the agent finds. Everything is passed through, after
 # these defaults (so your own flags can override them, like --no-hidden):

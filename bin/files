@@ -4,6 +4,10 @@
 # Command-line parity: what OpenCode runs must behave exactly like the same
 # command typed in your terminal. This is the part of that for listing files.
 #
+# Like any command in an agent's pipeline, this runs as your user from a shell
+# that is not interactive and not a login shell (/bin/bash -c '<command>'), so
+# no rc file is read and no alias applies.
+#
 # Lists files with exactly the ripgrep arguments the OpenCode agent's glob tool
 # uses, so the list is what the agent sees:
 #
