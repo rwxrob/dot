@@ -26,6 +26,7 @@ stock ripgrep for scripts and plugins that need it.
 |[later](later)| Run a command once, after a delay or at a time of day, with a systemd timer: `later 30m CMD` |
 |[lights](lights)| Blinking holiday lights in the terminal |
 |[lynx](lynx)| Run `lynx` with a custom user agent and your config |
+|[open](open)| Drop-in for the system `open`: passes options and paths through, adds `https://` to bare URLs |
 |[pbcopy](pbcopy)| Copy standard input to the clipboard on macOS, WSL2 and desktop Linux |
 |[pbpaste](pbpaste)| Print the clipboard on macOS, WSL2 and desktop Linux |
 |[ppp](ppp)| Print `/tmp/buf` (see `ddd` and `yyy`) |
