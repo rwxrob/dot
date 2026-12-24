@@ -81,16 +81,19 @@ export GROFF_NO_SGR=1
 if _have bat; then
 	export BAT_THEME=gruvbox-dark
 	export MANPAGER="sh -c 'col -bx | bat -l man -p'"
-else
-	export LESS="-FXR"
-	export LESS_TERMCAP_md=$'\e[1;33m'       # start bold (yellow)
-	export LESS_TERMCAP_mb=$'\e[1;35m'       # start blinking (magenta)
-	export LESS_TERMCAP_me=$'\e[0m'          # end bold/blinking
-	export LESS_TERMCAP_so=$'\e[38;5;108;1m' # start standout (green bold)
-	export LESS_TERMCAP_se=$'\e[0m'          # end standout
-	export LESS_TERMCAP_us=$'\e[4m'          # start underline
-	export LESS_TERMCAP_ue=$'\e[0m'          # end underline
 fi
+
+# less (and so more, which is aliased to it) always passes colors through: -R
+# keeps color codes from ls, grep, git and the like, and the LESS_TERMCAP
+# colors paint man pages when bat is not the man pager
+export LESS="-FXR"
+export LESS_TERMCAP_md=$'\e[1;33m'       # start bold (yellow)
+export LESS_TERMCAP_mb=$'\e[1;35m'       # start blinking (magenta)
+export LESS_TERMCAP_me=$'\e[0m'          # end bold/blinking
+export LESS_TERMCAP_so=$'\e[38;5;108;1m' # start standout (green bold)
+export LESS_TERMCAP_se=$'\e[0m'          # end standout
+export LESS_TERMCAP_us=$'\e[4m'          # start underline
+export LESS_TERMCAP_ue=$'\e[0m'          # end underline
 
 if [[ -x /usr/bin/lesspipe ]]; then
 	export LESSOPEN="| /usr/bin/lesspipe %s"
