@@ -458,6 +458,10 @@ _have setxkbmap && test -n "$DISPLAY" &&
 
 # ------------------------------ aliases -----------------------------
 #      (use exec scripts instead, which work from vim and subprocs)
+#
+# Never alias grep or sed (no grep -F, sed -E): the same words in an agent's
+# pipeline read no aliases, and the regex dialect would silently differ. Other
+# aliases here, like ls -h and df -h, only change how output is shown.
 
 unalias -a
 alias tree='tree -C -a -I .git' # -C: always color, even through a pipe (less keeps it with -R)
@@ -477,8 +481,6 @@ alias env='env -u LESS_TERMCAP_mb -u LESS_TERMCAP_md -u LESS_TERMCAP_me -u LESS_
 alias more="less -R"
 alias gitl="git log -n 5 --graph --decorate --oneline"
 alias reload='exec $SHELL -l'
-alias sed='sed -E' # extended regular expressions, as awk has
-alias grep='grep -F' # fixed strings; egrep (a system command) is the regex one
 alias tunap='netstat -tunap'
 alias tulnp='ss -tulnp'
 
