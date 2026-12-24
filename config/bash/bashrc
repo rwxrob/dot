@@ -145,6 +145,9 @@ pathprepend \
 	/opt/homebrew/bin \
 	"$DOTFILES/bin"
 
+# (An agent's shell never reads this file: it runs /bin/bash -c as this user,
+# neither interactive nor a login shell, and inherits its PATH and exported
+# functions. These PATH lines are for terminals.)
 # The rg in $DOTFILES/bin runs the ripgrep OpenCode extracts for its agent, with
 # the agent's defaults, so searches in a terminal match what the agent sees.
 # This only appends that directory as a fallback, so it never comes before the
