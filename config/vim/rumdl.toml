@@ -77,4 +77,4 @@ style = "sentence-case"
 # Sentence case lowercases every word after the first, so proper nouns have to
 # be named or the formatter (run on save) turns "Perl" into "perl" in a heading.
 # Words with internal capitals (GitHub, macOS) are kept without being listed.
-ignore-words = ["Perl", "Python", "Unix", "Linux", "Vim", "Neovim", "Velocity"]
+ignore-words = ["Perl", "Python", "Unix", "Linux", "Vim", "Neovim", "Terminal", "Velocity"]
