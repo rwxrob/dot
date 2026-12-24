@@ -460,7 +460,7 @@ _have setxkbmap && test -n "$DISPLAY" &&
 #      (use exec scripts instead, which work from vim and subprocs)
 
 unalias -a
-alias tree='tree -a -I .git'
+alias tree='tree -C -a -I .git' # -C: always color, even through a pipe (less keeps it with -R)
 alias ip='ip -c'
 alias '?'=ask
 alias '??'=duck
