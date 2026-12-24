@@ -51,6 +51,15 @@ a command must do the same thing for them as for you.
 
 - Never commit or push directly to `main`. Work on a branch and open a pull
   request.
+- Never put slashes in branch names. Use a short, flat, lowercase name with
+  hyphens (`fix-login-redirect`, not `fix/login-redirect` or `feature/login`).
+  People use slashes because Gitflow and many team guides teach `feature/`,
+  `fix/` and `chore/` prefixes, because some graphical tools fold slashed names
+  into folders, and because it looks tidy. The cost outweighs that: a branch is
+  a file under `.git/refs/heads`, so `fix` and `fix/login` can never both exist;
+  the name breaks when used as a path, a URL piece, a tmux window name or a
+  file name unless it is converted; and prefixes tend to stand in for a
+  description that a good name and the pull request title already give.
 - Sign every commit. Never disable or bypass signing (such as with
   `--no-gpg-sign`); if signing fails, stop and say so.
 - Merge only through a pull request, using squash
