@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-#
-# Runs pip3 when there is no `pip` of its own (macOS, and Ubuntu without
-# python-is-python3). It is a script, not a shell function, so it means the same
-# in an agent's pipeline as at your prompt. Inside an activated virtual
-# environment the venv's own `pip` comes first on PATH and this is not used.
-
-exec pip3 "$@"

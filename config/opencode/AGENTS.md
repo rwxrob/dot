@@ -22,9 +22,9 @@ a command must do the same thing for them as for you.
   shell that is not interactive and not a login shell (it runs as
   `/bin/bash -c '<command>'`). No rc files are read and no aliases exist, so it
   can differ from the same words typed at the user's interactive prompt. The
-  user keeps aliases from changing what a standard command does, but if you
-  notice one that does, say so and show a command that behaves the same in both
-  (`command NAME` or `\NAME` skips an alias).
+  user never aliases `grep` or `sed`, so patterns mean the same in both, but
+  other aliases exist (such as `ls -h` and `df -h`) that only change how output
+  looks; `command NAME` or `\NAME` skips an alias.
 - Every shell command you run must behave identically when the user types it at
   their own terminal: same program, same arguments, same result. Do not rely on
   anything that exists only in your shell (a `PATH` entry, environment variable,

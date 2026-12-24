@@ -459,28 +459,39 @@ _have setxkbmap && test -n "$DISPLAY" &&
 # ------------------------------ aliases -----------------------------
 #      (use exec scripts instead, which work from vim and subprocs)
 #
-# An alias must never change what a standard command does (no grep -F, sed -E,
-# df -h and the like): the same words in an agent pipeline, which reads no
-# aliases, would mean something else. Color only when writing to a terminal
-# (--color=auto), and give a new name to any convenience that changes output.
+# Never alias grep or sed (no grep -F, sed -E): the same words in an agent's
+# pipeline read no aliases, and the regex dialect would silently differ. Other
+# aliases here, like ls -h and df -h, only change how output is shown.
 
 unalias -a
 alias tree='tree -C -a -I .git' # -C: always color, even through a pipe (less keeps it with -R)
-alias ip='ip -color=auto' # color only on a terminal, so a pipe sees plain text
+alias ip='ip -c'
 alias '?'=ask
 alias '??'=duck
-alias ls='ls --color=auto' # color only on a terminal, so a pipe sees plain text
+alias ls='ls -h --color=auto'
+alias free='free -h'
+alias df='df -h'
 alias chmox='chmod +x'
-alias diff='diff --color=auto' # color only on a terminal, so a pipe sees plain text
+alias diff='diff --color'
 alias temp='cd $(mktemp -d)'
 alias view='vi -R' # which is usually linked to vim
 alias clear='printf "\e[H\e[2J"'
 alias c='printf "\e[H\e[2J"'
+alias env='env -u LESS_TERMCAP_mb -u LESS_TERMCAP_md -u LESS_TERMCAP_me -u LESS_TERMCAP_so -u LESS_TERMCAP_se -u LESS_TERMCAP_us -u LESS_TERMCAP_ue'
 alias more="less -R"
 alias gitl="git log -n 5 --graph --decorate --oneline"
 alias reload='exec $SHELL -l'
 alias tunap='netstat -tunap'
 alias tulnp='ss -tulnp'
+
+# python/pip default to python3/pip3 except inside an activated venv,
+# where the venv's own tools must win (uv venvs have no pip3 at all)
+python() {
+	if [[ -n "$VIRTUAL_ENV" ]]; then command python "$@"; else command python3 "$@"; fi
+}
+pip() {
+	if [[ -n "$VIRTUAL_ENV" ]]; then command pip "$@"; else command pip3 "$@"; fi
+}
 
 set-editor() {
 	export EDITOR="$1"
