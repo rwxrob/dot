@@ -32,8 +32,10 @@ and rc files do not apply to it; `bash -c 'COMMAND'` reproduces that.
 |[open](open)| Drop-in for the system `open`: passes options and paths through, adds `https://` to bare URLs |
 |[pbcopy](pbcopy)| Copy standard input to the clipboard on macOS, WSL2 and desktop Linux |
 |[pbpaste](pbpaste)| Print the clipboard on macOS, WSL2 and desktop Linux |
+|[pip](pip)| Run `pip3` where there is no `pip` of its own (a script, so it means the same for agents)|
 |[ppp](ppp)| Print `/tmp/buf` (see `ddd` and `yyy`) |
 |[pubkey](pubkey)| Print your Ed25519 SSH public key |
+|[python](python)| Run `python3` where there is no `python` of its own (a script, so it means the same for agents)|
 |[rg](rg)| `rg` (ripgrep) with the OpenCode agent's grep tool defaults and its version of ripgrep; `RG_RAW=1 rg` for stock behavior |
 |[urlencode](urlencode)| URL-encode arguments or input lines |
 |[userdir](userdir)| Print the real downloads or pictures folder (on the Windows side under WSL2) |
