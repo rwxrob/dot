@@ -4,15 +4,6 @@ These apply to every OpenCode session on this machine. This file lives in the
 dot repo at `config/opencode/AGENTS.md` and is symlinked into place by
 `config/opencode/setup`. Edit it there.
 
-A reference copy of this file lives in the terminal-velocity repo at
-`$GHREPOS/terminal-velocity/docs/opencode/global-agents.md`. Whenever you add,
-change or remove a rule here, copy this file over that one in the same task
-(`cp "$DOTFILES/config/opencode/AGENTS.md"
-"$GHREPOS/terminal-velocity/docs/opencode/global-agents.md"`), check they are
-identical with `cmp`, and tell the user the copy changed and still needs a
-commit in that repo. Never edit the copy by itself, because it is only a
-snapshot of this file.
-
 ## Command-line parity
 
 The user reads the command lines you run to understand and check your work, so
@@ -95,6 +86,13 @@ a command must do the same thing for them as for you.
   and Linux does not.
 - Lint and format Markdown with `rumdl`, using the project's configuration when
   it has one.
+- Never put number prefixes on Markdown file names to order them (`01-intro.md`,
+  `02-setup.md`). Name each file for what it holds and put the order in an index
+  (a `README.md` list, a table of contents, or the tool's own nav file). People
+  number files because directory listings sort by name, so the numbers keep the
+  order without any extra file. The cost is that every insert or move renames
+  files, which breaks links, churns git history and makes diffs noisy; an index
+  lets the order change by editing one list.
 
 ## Cryptography
 
