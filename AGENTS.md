@@ -49,7 +49,7 @@
 
 ## GitHub user and repo location
 
-- `config/bash/setup` records `GITUSER` and `DOTFILES` once in `~/.config/dot/env` (machine-local, never committed); `bashrc` sources it and only falls back to `$USER` if it is missing
+- `config/bash/setup` records `GITUSER` and `DOTFILES` once in `~/.config/dot/env` (machine-local, never committed); `bashrc` sources it and only falls back to `$USER` if it is missing; a `GITUSER` already in the environment wins over the recorded one, and `bashrc` puts the `bin` of every repo under `$GHREPOS` (`~/repos/github.com/$GITUSER`) on `PATH`, only that one user's, never other owners' clones
 - The time zone is asked for during `config/bash/setup` (default: previous answer, else the computer's) and stored as `TZ` in that same env file; never hardcode it in `bashrc`
 - Author-specific bash settings (aliases, service IDs, `owncomp`) live in `config/bash/personal`, sourced automatically from `$DOTFILES`; keep `bashrc` generic. Color themes, the prompt, `PATH` and `set -o vi`, `CFLAGS`, `LC_COLLATE` and the Go settings (all intentional for everyone) stay in `bashrc`
 - Git `user.name` and `user.email` are personal: `config/git/setup` asks for them (defaults: previous answer, then GitHub via `gh`) and writes them to the untracked `~/.gitconfig`; never commit an identity to the repo. `gh`'s `config.yml` has no identity settings
