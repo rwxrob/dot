@@ -55,6 +55,11 @@ a command must do the same thing for them as for you.
   `--no-gpg-sign`); if signing fails, stop and say so.
 - Merge only through a pull request, using squash
   (`gh pr merge --squash --delete-branch`), and only when asked to.
+- When the user sends just `m`, it means: commit the work (signed), push the
+  branch, open a pull request and squash-merge it
+  (`gh pr merge --squash --delete-branch`). It counts as asking to merge, but
+  only for the work in the current session. Stop and say so if signing, checks
+  or the merge fail.
 - When creating a repo, run `gh protect OWNER/REPO` after the first push to
   enable squash-only merging and protect the default branch, including required
   signed commits and linear history.

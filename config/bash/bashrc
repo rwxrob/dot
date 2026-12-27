@@ -35,9 +35,13 @@ _have w3m && export HELP_BROWSER=w3m
 export USER="${USER:-$(whoami)}"
 
 # GITUSER, DOTFILES and TZ are recorded by config/bash/setup so the login name
-# never has to match the GitHub user; fall back to that assumption if absent
+# never has to match the GitHub user; fall back to that assumption if absent.
+# A GITUSER already in the environment beats the recorded one, so
+# GITUSER=someone bash picks another user's repos (see the path section).
+_gituser="${GITUSER-}"
 _source_if "${XDG_CONFIG_HOME:-$HOME/.config}/dot/env"
-export GITUSER="${GITUSER:-$USER}"
+export GITUSER="${_gituser:-${GITUSER:-$USER}}"
+unset _gituser
 export REPOS="$HOME/repos"
 export GHREPOS="$REPOS/github.com/$GITUSER"
 export DOTFILES="${DOTFILES:-$GHREPOS/dot}"
@@ -136,11 +140,19 @@ pathprepend() {
 	done
 } && export -f pathprepend
 
+# The bin directory of every repo you own is on the PATH ("$GHREPOS"/*/bin).
+# Only repos under your own GitHub user count, never the other owners' repos
+# you have cloned, because a PATH entry runs whatever is in it. The user is
+# $GITUSER, which is your login name unless config/bash/setup (or the
+# environment) says your GitHub name is something else; set GITUSER to name the
+# one authorized user. A repo without a bin directory is skipped.
+
 # remember last arg will be first in path
 pathprepend \
 	"$HOME/.local/bin" \
 	"$HOME/.local/go/bin" \
 	"$HOME/.opencode/bin" \
+	"$GHREPOS"/*/bin \
 	"$GHREPOS/cmd-"* \
 	/usr/local/go/bin \
 	/usr/local/opt/openjdk/bin \
