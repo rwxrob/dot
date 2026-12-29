@@ -49,7 +49,7 @@ setdefault() {
 	[ -n "$(git config --global --get "$1" 2>/dev/null)" ] || git config --global "$1" "$2"
 }
 
-# new repositories, including the ones ghnew creates, start on main
+# new repositories, including the ones gh new creates, start on main
 setdefault init.defaultBranch main
 
 if [ -t 0 ]; then
