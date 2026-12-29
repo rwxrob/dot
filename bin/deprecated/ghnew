@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+#
+# Retired: this was a function in config/bash/personal, not a script. It has to
+# be sourced (not run) because it changes the directory of your shell. Use
+# `gh new NAME` and then `cdd NAME` instead.
+#
+#   source bin/deprecated/ghnew
+#   ghnew NAME [gh flags]   # gh new NAME, then cd into the clone
+
+ghnew() {
+	[[ -n "$1" && "$1" != -* ]] || { echo "usage: ghnew NAME [gh flags]" >&2; return 2; }
+	gh new "$@" || return
+	cd -- "${1##*/}" || return
+}

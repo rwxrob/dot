@@ -4,7 +4,7 @@ prompt: enabled
 pager: less
 aliases:
     co: pr checkout
-    # gh new NAME [flags]: a private repo, cloned here (ghnew in bash also cds)
+    # gh new NAME [flags]: a private repo, cloned here
     new: repo create --private --clone
     ls: repo list -L 5000
     # asks you to type the name; never add --yes or go back to calling the API
