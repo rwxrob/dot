@@ -530,20 +530,6 @@ envx() {
 
 [[ -e "$HOME/.env" ]] && envx "$HOME/.env"
 
-new-from() {
-	local template="$1"
-	local name="$2"
-	! _have gh && echo "gh command not found" && return 1
-	[[ -z "$name" ]] && echo "usage: new-from <template> <name>" && return 1
-	[[ -z "$GHREPOS" ]] && echo "GHREPOS not set" && return 1
-	[[ ! -d "$GHREPOS" ]] && echo "Not found: $GHREPOS" && return 1
-	cd "$GHREPOS" || return 1
-	[[ -e "$name" ]] && echo "exists: $name" && return 1
-	gh repo create -p "$template" --public "$name"
-	gh repo clone "$name"
-	cd "$name" || return 1
-} && export -f new-from
-
 clone() {
 	local repo="$1" user
 	repo="${repo#https://github.com/}"
