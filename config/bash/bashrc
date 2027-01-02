@@ -491,6 +491,7 @@ alias clear='printf "\e[H\e[2J"'
 alias c='printf "\e[H\e[2J"'
 alias env='env -u LESS_TERMCAP_mb -u LESS_TERMCAP_md -u LESS_TERMCAP_me -u LESS_TERMCAP_so -u LESS_TERMCAP_se -u LESS_TERMCAP_us -u LESS_TERMCAP_ue'
 alias more="less -R"
+alias glow='glow -s dark' # a fixed style, because the default (auto) drops all color when piped to less or more
 alias gitl="git log -n 5 --graph --decorate --oneline"
 alias reload='exec $SHELL -l'
 alias tunap='netstat -tunap'
